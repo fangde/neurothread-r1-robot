@@ -1,0 +1,33 @@
+{
+  "device": "NVIDIA GeForce MX450",
+  "cuda_used": true,
+  "num_h8_elements": 4096,
+  "num_nodes": 4913,
+  "num_dofs": 14739,
+  "peak_vram_mb": 38.59,
+  "normal_0deg": {
+    "tilt_deg": 0.0,
+    "solve_time_s": 3.809,
+    "min_jacobian_det": 0.554,
+    "max_dimple_um": 128.41,
+    "dimple_asymmetry_um": 0.21,
+    "peak_cortex_vm_kpa": 4.89,
+    "peak_pia_vm_kpa": 893.35,
+    "peak_lateral_shear_xz_kpa": 293.63,
+    "adjacent_vessel_peak_vm_kpa": 12.669,
+    "adjacent_vessel_mean_vm_kpa": 5.1039
+  },
+  "oblique_15deg": {
+    "tilt_deg": 15.0,
+    "solve_time_s": 2.333,
+    "min_jacobian_det": 0.5327,
+    "max_dimple_um": 81.92,
+    "dimple_asymmetry_um": 7.87,
+    "peak_cortex_vm_kpa": 4.84,
+    "peak_pia_vm_kpa": 403.87,
+    "peak_lateral_shear_xz_kpa": 172.54,
+    "adjacent_vessel_peak_vm_kpa": 10.09,
+    "adjacent_vessel_mean_vm_kpa": 3.0864
+  },
+  "gimbal_vessel_stress_reduction_ratio": 0.8
+}

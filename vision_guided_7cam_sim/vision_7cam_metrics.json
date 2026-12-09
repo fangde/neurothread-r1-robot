@@ -1,0 +1,395 @@
+{
+  "markerless_pure_vision": true,
+  "visibility_summary": {
+    "working_standoff_mm": 10.0,
+    "craniotomy_diameter_mm": 23.0,
+    "unmodified_cad_audit": {
+      "standoff_mm": 4.5,
+      "unobstructed": [
+        "E2_Needle_MidRight",
+        "E3_Needle_HighRight",
+        "E4_Needle_HighLeft"
+      ],
+      "occluded_lines_of_sight": {
+        "F_Wide_Field": "0.16% cortex visible; blocked by Motor D / Kapton FPC at Y=-13 mm directly below (0,-10,148.2 mm)",
+        "G_L_Stereo_Left": "0.0% cortex visible; line of sight at (-37.3,-5.8,124.2 mm) grazes inner White Delrin clamp & LED barrel",
+        "G_R_Stereo_Right": "0.0% cortex visible; line of sight at (+37.3,-5.8,124.2 mm) grazes inner White Delrin clamp & LED barrel",
+        "E1_Needle_LowRight": "0.0% cortex visible at 4.5 mm depth; lens sits below 9.5 mm skull+scalp craniotomy wall"
+      },
+      "remediation_applied": "Moved F/G_L/G_R front-clear (-Y=-34..-36 mm) and set pre-entry working standoff to 10.0 mm so all 7 cameras have unobstructed cortical/needle FOV."
+    },
+    "cameras": {
+      "F_Wide_Field": {
+        "working_distance_mm": 165.12,
+        "fov_mm": [
+          76.21,
+          57.16
+        ],
+        "cortex_area_pct": 5.81,
+        "vessel_area_pct": 1.07,
+        "robot_occlusion_pct": 41.58,
+        "thread_pixels": 11,
+        "key_targets": {
+          "needle_tip": {
+            "in_fov": true,
+            "unoccluded": true,
+            "uv_norm": [
+              0.5062,
+              0.4519
+            ]
+          },
+          "l_pincher_hook": {
+            "in_fov": true,
+            "unoccluded": true,
+            "uv_norm": [
+              0.497,
+              0.4576
+            ]
+          },
+          "thread_loop": {
+            "in_fov": true,
+            "unoccluded": true,
+            "uv_norm": [
+              0.5019,
+              0.4517
+            ]
+          }
+        },
+        "label_cn": "F 中心广角全视野相机",
+        "group": "wide",
+        "resolution": [
+          1280,
+          960
+        ],
+        "focal_length_mm": 78.0,
+        "um_per_px": 59.54,
+        "render_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/vision_guided_7cam_sim/cam_views/cam_F_Wide_Field.png"
+      },
+      "G_L_Stereo_Left": {
+        "working_distance_mm": 147.16,
+        "fov_mm": [
+          42.38,
+          31.79
+        ],
+        "cortex_area_pct": 17.65,
+        "vessel_area_pct": 3.3,
+        "robot_occlusion_pct": 25.92,
+        "thread_pixels": 46,
+        "key_targets": {
+          "needle_tip": {
+            "in_fov": true,
+            "unoccluded": true,
+            "uv_norm": [
+              0.5166,
+              0.369
+            ]
+          },
+          "l_pincher_hook": {
+            "in_fov": true,
+            "unoccluded": true,
+            "uv_norm": [
+              0.5032,
+              0.3947
+            ]
+          },
+          "thread_loop": {
+            "in_fov": true,
+            "unoccluded": true,
+            "uv_norm": [
+              0.5104,
+              0.3739
+            ]
+          }
+        },
+        "label_cn": "G-L 左立体显微相机",
+        "group": "stereo",
+        "resolution": [
+          1280,
+          960
+        ],
+        "focal_length_mm": 125.0,
+        "um_per_px": 33.11,
+        "render_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/vision_guided_7cam_sim/cam_views/cam_G_L_Stereo_Left.png"
+      },
+      "G_R_Stereo_Right": {
+        "working_distance_mm": 147.38,
+        "fov_mm": [
+          42.45,
+          31.83
+        ],
+        "cortex_area_pct": 18.38,
+        "vessel_area_pct": 3.33,
+        "robot_occlusion_pct": 25.91,
+        "thread_pixels": 50,
+        "key_targets": {
+          "needle_tip": {
+            "in_fov": true,
+            "unoccluded": true,
+            "uv_norm": [
+              0.5029,
+              0.3891
+            ]
+          },
+          "l_pincher_hook": {
+            "in_fov": true,
+            "unoccluded": true,
+            "uv_norm": [
+              0.4896,
+              0.3911
+            ]
+          },
+          "thread_loop": {
+            "in_fov": true,
+            "unoccluded": true,
+            "uv_norm": [
+              0.4967,
+              0.3831
+            ]
+          }
+        },
+        "label_cn": "G-R 右立体显微相机",
+        "group": "stereo",
+        "resolution": [
+          1280,
+          960
+        ],
+        "focal_length_mm": 125.0,
+        "um_per_px": 33.16,
+        "render_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/vision_guided_7cam_sim/cam_views/cam_G_R_Stereo_Right.png"
+      },
+      "E1_Needle_LowRight": {
+        "working_distance_mm": 51.57,
+        "fov_mm": [
+          16.14,
+          12.11
+        ],
+        "cortex_area_pct": 50.27,
+        "vessel_area_pct": 10.33,
+        "robot_occlusion_pct": 3.08,
+        "thread_pixels": 265,
+        "key_targets": {
+          "needle_tip": {
+            "in_fov": true,
+            "unoccluded": true,
+            "uv_norm": [
+              0.5077,
+              0.2638
+            ]
+          },
+          "l_pincher_hook": {
+            "in_fov": true,
+            "unoccluded": true,
+            "uv_norm": [
+              0.4816,
+              0.3436
+            ]
+          },
+          "thread_loop": {
+            "in_fov": true,
+            "unoccluded": true,
+            "uv_norm": [
+              0.4955,
+              0.2443
+            ]
+          }
+        },
+        "label_cn": "E1 右下低角显微相机 (针尖/L钩特写)",
+        "group": "micro",
+        "resolution": [
+          960,
+          720
+        ],
+        "focal_length_mm": 115.0,
+        "um_per_px": 16.81,
+        "render_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/vision_guided_7cam_sim/cam_views/cam_E1_Needle_LowRight.png"
+      },
+      "E2_Needle_MidRight": {
+        "working_distance_mm": 74.7,
+        "fov_mm": [
+          17.93,
+          13.45
+        ],
+        "cortex_area_pct": 67.11,
+        "vessel_area_pct": 12.14,
+        "robot_occlusion_pct": 8.1,
+        "thread_pixels": 41,
+        "key_targets": {
+          "needle_tip": {
+            "in_fov": true,
+            "unoccluded": true,
+            "uv_norm": [
+              0.4653,
+              0.3432
+            ]
+          },
+          "l_pincher_hook": {
+            "in_fov": true,
+            "unoccluded": true,
+            "uv_norm": [
+              0.469,
+              0.3734
+            ]
+          },
+          "thread_loop": {
+            "in_fov": true,
+            "unoccluded": true,
+            "uv_norm": [
+              0.4668,
+              0.323
+            ]
+          }
+        },
+        "label_cn": "E2 右中倾斜显微相机",
+        "group": "micro",
+        "resolution": [
+          960,
+          720
+        ],
+        "focal_length_mm": 150.0,
+        "um_per_px": 18.68,
+        "render_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/vision_guided_7cam_sim/cam_views/cam_E2_Needle_MidRight.png"
+      },
+      "E3_Needle_HighRight": {
+        "working_distance_mm": 100.38,
+        "fov_mm": [
+          20.65,
+          15.49
+        ],
+        "cortex_area_pct": 68.39,
+        "vessel_area_pct": 13.75,
+        "robot_occlusion_pct": 20.17,
+        "thread_pixels": 13,
+        "key_targets": {
+          "needle_tip": {
+            "in_fov": true,
+            "unoccluded": true,
+            "uv_norm": [
+              0.4683,
+              0.3947
+            ]
+          },
+          "l_pincher_hook": {
+            "in_fov": true,
+            "unoccluded": true,
+            "uv_norm": [
+              0.4752,
+              0.3972
+            ]
+          },
+          "thread_loop": {
+            "in_fov": true,
+            "unoccluded": true,
+            "uv_norm": [
+              0.4713,
+              0.3752
+            ]
+          }
+        },
+        "label_cn": "E3 右上高角显微相机",
+        "group": "micro",
+        "resolution": [
+          960,
+          720
+        ],
+        "focal_length_mm": 175.0,
+        "um_per_px": 21.51,
+        "render_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/vision_guided_7cam_sim/cam_views/cam_E3_Needle_HighRight.png"
+      },
+      "E4_Needle_HighLeft": {
+        "working_distance_mm": 97.37,
+        "fov_mm": [
+          20.03,
+          15.02
+        ],
+        "cortex_area_pct": 68.4,
+        "vessel_area_pct": 11.22,
+        "robot_occlusion_pct": 19.62,
+        "thread_pixels": 100,
+        "key_targets": {
+          "needle_tip": {
+            "in_fov": true,
+            "unoccluded": false,
+            "uv_norm": [
+              0.5181,
+              0.3201
+            ]
+          },
+          "l_pincher_hook": {
+            "in_fov": true,
+            "unoccluded": true,
+            "uv_norm": [
+              0.5247,
+              0.4034
+            ]
+          },
+          "thread_loop": {
+            "in_fov": true,
+            "unoccluded": false,
+            "uv_norm": [
+              0.5213,
+              0.3366
+            ]
+          }
+        },
+        "label_cn": "E4 左上对向显微相机 (消遮挡三角)",
+        "group": "micro",
+        "resolution": [
+          960,
+          720
+        ],
+        "focal_length_mm": 175.0,
+        "um_per_px": 20.86,
+        "render_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/vision_guided_7cam_sim/cam_views/cam_E4_Needle_HighLeft.png"
+      }
+    },
+    "microdepth_rect_stereo": {
+      "dataset_spec": "MicroDepth Compatible Stereo Microscope",
+      "resolution": [
+        1280,
+        960
+      ],
+      "baseline_mm": 31.51,
+      "focal_length_mm": 115.0,
+      "fx_px_1280": 4088.889,
+      "working_distance_mm": 164.46,
+      "fov_mm": [
+        51.48,
+        38.61
+      ]
+    }
+  },
+  "microdepth_stereo_eval": {
+    "used_cv2_sgbm": true,
+    "baseline_mm": 31.51,
+    "fx_px_1280": 4088.89,
+    "expected_cortex_disparity_px_640": 391.7,
+    "disparity_search_range_px_640": [
+      288,
+      480
+    ],
+    "valid_cortex_coverage_pct": 54.37,
+    "depth_mae_um": 562.65,
+    "depth_median_err_um": 505.46,
+    "depth_rmse_um": 697.09,
+    "gt_cortex_depth_range_mm": [
+      160.58,
+      169.99
+    ]
+  },
+  "helicoid_hyperspectral_eval": {
+    "helicoid_reference": "Fabelo et al., IEEE Access 2019 (400-1000 nm, 826 VNIR bands)",
+    "michelson_vessel_contrast": {
+      "C_405nm": 0.9089,
+      "C_525nm": 0.8573,
+      "C_630nm": 0.3456,
+      "C_800nm": 0.3049
+    },
+    "vessel_segmentation_dice": 0.9046,
+    "vessel_segmentation_iou": 0.8259,
+    "vessel_segmentation_recall": 0.8259,
+    "um_per_px_640": 80.44,
+    "safe_targets_planned": 16,
+    "min_planned_vessel_clearance_um": 1780.6,
+    "mean_planned_vessel_clearance_um": 2268.6
+  }
+}

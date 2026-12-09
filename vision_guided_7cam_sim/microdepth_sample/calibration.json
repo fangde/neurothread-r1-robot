@@ -1,0 +1,15 @@
+{
+  "dataset_spec": "MicroDepth Compatible Stereo Microscope",
+  "resolution": [
+    1280,
+    960
+  ],
+  "baseline_mm": 31.51,
+  "focal_length_mm": 115.0,
+  "fx_px_1280": 4088.889,
+  "working_distance_mm": 164.46,
+  "fov_mm": [
+    51.48,
+    38.61
+  ]
+}

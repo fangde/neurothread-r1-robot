@@ -1,0 +1,21 @@
+{
+  "simulation_duration_s": 12.0,
+  "frames": 360,
+  "markerless_pure_vision": true,
+  "abbe_rcm_error_mean_um": 112.814,
+  "abbe_rcm_error_max_um": 699.412,
+  "pulsation_frequency_hz": 1.2,
+  "pulsation_amplitude_um": 150.0,
+  "pulsation_tracking_rms_um": 7.965,
+  "j6_peak_accel_mm_s2": 12426.9,
+  "peak_actuator_forces_torques": {
+    "J1_X_N": 45.15,
+    "J2_Y_N": 22.71,
+    "J3_Z_N_after_bias": 245.8,
+    "J4_Roll_Y_Nm": 3.102,
+    "J5_Pitch_X_Nm": 2.05,
+    "J6_VCA_N": 0.1722,
+    "J7_Piezo_N": 0.0701
+  },
+  "insertions_completed": 2
+}

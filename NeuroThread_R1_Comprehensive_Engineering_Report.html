@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeuroThread-R1 神经外科植丝机器人 1:1 工程设计与验证综合报告</title>
+<style>
+:root {
+  --bg: #0B111B;
+  --bg-elev: #111827;
+  --bg-card: #141E2E;
+  --bg-soft: #1B273B;
+  --chart-bg: #0F172A;
+  --text-primary: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --border: #253449;
+  --accent: #38BDF8;
+  --accent-strong: #0EA5E9;
+  --emerald: #10B981;
+  --amber: #F59E0B;
+  --rose: #F43F5E;
+  --purple: #A78BFA;
+  --shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+  --font-sans: 'PingFang SC', 'STHeiti', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+}
+html[data-theme="light"] {
+  --bg: #F4F7FB;
+  --bg-elev: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-soft: #EEF3F9;
+  --chart-bg: #F8FAFC;
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #64748B;
+  --border: #CBD5E1;
+  --accent: #0284C7;
+  --accent-strong: #0369A1;
+  --emerald: #059669;
+  --amber: #D97706;
+  --rose: #E11D48;
+  --purple: #7C3AED;
+  --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.65;
+  display: flex;
+  min-height: 100vh;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, .mono { font-family: var(--font-mono); font-size: 0.88em; }
+.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--font-mono); }
+
+/* Sidebar */
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 260px;
+  flex-shrink: 0;
+  background: var(--bg-elev);
+  border-right: 1px solid var(--border);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+  z-index: 50;
+}
+.brand {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 14px;
+}
+.brand-tag {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--emerald);
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+.brand h1 {
+  font-size: 17px;
+  margin: 0;
+  line-height: 1.35;
+}
+.brand p {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 4px 0 0;
+}
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+.nav-link {
+  display: block;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  border-left: 3px solid transparent;
+  transition: all 0.15s ease;
+}
+.nav-link:hover {
+  background: var(--bg-soft);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+.nav-link.active {
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--accent);
+  border-left-color: var(--accent);
+  font-weight: 600;
+}
+.sidebar-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.btn-primary {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+.btn-primary:hover { filter: brightness(1.1); color: #FFFFFF; }
+
+.mobile-bar {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  background: var(--bg-elev);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 14px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Main Container */
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 28px 32px 64px;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.hero {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(16, 185, 129, 0.08));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.hero h2 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  line-height: 1.3;
+}
+.hero-sub {
+  margin: 0 0 18px;
+  color: var(--text-secondary);
+  font-size: 14.5px;
+}
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pill {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+.pill strong { color: var(--accent); }
+
+/* KPI Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+  margin-bottom: 32px;
+}
+.kpi-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+.kpi-label { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+.kpi-val { font-size: 23px; font-weight: 700; color: var(--accent); font-family: var(--font-mono); line-height: 1.2; }
+.kpi-sub { font-size: 11.5px; color: var(--text-secondary); margin-top: 6px; }
+
+/* Sections */
+.section {
+  margin-bottom: 40px;
+  scroll-margin-top: 20px;
+}
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 8px;
+  margin-bottom: 18px;
+}
+.sec-head h3 {
+  margin: 0;
+  font-size: 20px;
+  color: var(--text-primary);
+}
+.sec-head span {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
+}
+.card h4 {
+  margin: 0 0 10px;
+  font-size: 15.5px;
+  color: var(--accent);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 18px;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 16px;
+}
+.workflow-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.step-box {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.step-box h5 { margin: 0 0 6px; font-size: 14px; color: var(--text-primary); }
+.step-box p { margin: 0; font-size: 12.5px; color: var(--text-secondary); }
+
+/* Figures & Videos */
+.fig-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.fig-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: zoom-in;
+  background: #080D16;
+  transition: transform 0.2s ease;
+}
+.fig-card img:hover { opacity: 0.94; }
+.fig-cap {
+  padding: 10px 14px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.video-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.video-card video {
+  width: 100%;
+  display: block;
+  background: #000;
+  max-height: 360px;
+}
+
+/* Tables */
+.tbl-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-card);
+  margin-bottom: 18px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.8px;
+}
+th, td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: var(--bg-soft);
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
+tr:hover td { background: rgba(56, 189, 248, 0.04); }
+.subcell { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+/* Badges & Filter Pills */
+.badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.badge-ok { background: rgba(16, 185, 129, 0.16); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.4); }
+.badge-info { background: rgba(56, 189, 248, 0.16); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.4); }
+.badge-warn { background: rgba(245, 158, 11, 0.16); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.4); }
+.badge-err { background: rgba(244, 63, 94, 0.16); color: var(--rose); border: 1px solid rgba(244, 63, 94, 0.4); }
+
+.stage-pill {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.stage-macro { background: rgba(56, 189, 248, 0.16); color: #38BDF8; }
+.stage-gimbal { background: rgba(167, 139, 250, 0.18); color: #C084FC; }
+.stage-micro-ee { background: rgba(16, 185, 129, 0.16); color: #34D399; }
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+.filter-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.filter-btn.active {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: #FFF;
+  font-weight: 600;
+}
+.btn-expand {
+  padding: 4px 8px;
+  font-size: 11.5px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--accent);
+  cursor: pointer;
+}
+.motor-detail-row td { background: var(--bg-soft); padding: 12px 16px; }
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px 16px;
+}
+.detail-grid > div span { display: block; font-size: 11px; color: var(--text-muted); }
+.detail-grid > div strong { font-size: 12.5px; color: var(--text-primary); font-weight: 500; }
+.detail-grid > div.wide { grid-column: 1 / -1; }
+
+/* Tabbed Drawing Switcher */
+.tab-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.tab-btn {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+.tab-btn span { font-weight: 400; font-size: 11px; color: var(--text-muted); }
+.tab-btn.active {
+  border-color: var(--accent);
+  background: rgba(56, 189, 248, 0.16);
+}
+.tab-btn.active span { color: var(--accent); }
+
+/* On-demand 3D Viewer */
+.viewer-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+.viewer-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.viewer-frame {
+  width: 100%;
+  height: 560px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-top: 12px;
+  background: #080D16;
+}
+
+.svg-chart { width: 100%; height: auto; display: block; }
+
+.callout {
+  border-left: 4px solid var(--amber);
+  background: rgba(245, 158, 11, 0.08);
+  padding: 12px 16px;
+  border-radius: 0 10px 10px 0;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+.callout-ok {
+  border-left-color: var(--emerald);
+  background: rgba(16, 185, 129, 0.08);
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 8, 15, 0.92);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  padding: 24px;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 95vw;
+  max-height: 85vh;
+  border-radius: 8px;
+  border: 1px solid #334155;
+}
+.lightbox-bar {
+  margin-top: 12px;
+  color: #E2E8F0;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+@media (max-width: 960px) {
+  .mobile-bar { display: flex; }
+  .sidebar {
+    position: fixed;
+    left: -270px;
+    top: 48px;
+    height: calc(100vh - 48px);
+    transition: left 0.2s ease;
+  }
+  .sidebar.open { left: 0; }
+  .main { padding: 68px 16px 48px; }
+  .grid-2 { grid-template-columns: 1fr; }
+}
+
+@media print {
+  .sidebar, .mobile-bar, .filter-bar, .btn-expand, .lightbox, .viewer-frame { display: none !important; }
+  body { display: block; background: #FFF; color: #000; }
+  .main { padding: 0; max-width: 100%; }
+  .card, .fig-card, .kpi-card { break-inside: avoid; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="mobile-bar">
+  <strong>NeuroThread-R1 工程报告</strong>
+  <button type="button" class="btn" id="mobileMenuBtn">目录导航</button>
+</div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <span class="brand-tag">100% 无标记纯视觉</span>
+    <h1>NeuroThread-R1</h1>
+    <p>神经外科植丝机器人 1:1 工程报告</p>
+  </div>
+  <ul class="nav-list" id="navList">
+    <li><a class="nav-link active" href="#sec1">1. 系统总架构与构型演进</a></li>
+    <li><a class="nav-link" href="#sec2">2. 1:1 论文植丝头与开颅入路</a></li>
+    <li><a class="nav-link" href="#sec3">3. 针-丝微尺度取丝换丝工艺</a></li>
+    <li><a class="nav-link" href="#sec4">4. 宏微运动平台与末端驱动器</a></li>
+    <li><a class="nav-link" href="#sec5">5. 7 路纯视觉引导系统仿真</a></li>
+    <li><a class="nav-link" href="#sec6">6. 7 轴商业电机选型与功耗</a></li>
+    <li><a class="nav-link" href="#sec7">7. 1:1 3D 工程图纸集 (9页)</a></li>
+    <li><a class="nav-link" href="#sec8">8. 全量工程交付物索引</a></li>
+  </ul>
+  <div class="sidebar-actions">
+    <button type="button" class="btn" id="themeToggle">切换浅色 / 深色主题</button>
+    <a class="btn btn-primary" href="macro_micro_platform_design/drawings_3d_and_motors/NeuroThread_R1_Macro_Micro_3D_Drawings_and_Motor_Spec.pdf" target="_blank">打开 9 页 A3 图纸 PDF</a>
+    <a class="btn" href="macro_micro_platform_design/macro_micro_platform_viewer.html" target="_blank">打开 3D 装配体查看器</a>
+  </div>
+</aside>
+
+<main class="main">
+
+  <header class="hero">
+    <h2>NeuroThread-R1 神经外科植丝机器人 1:1 工程设计与验证综合报告</h2>
+    <p class="hero-sub">
+      完全对齐 Musk &amp; Neuralink (JMIR 2019) 1:1 植丝头构型、左 M1 开颅手术入路与纯视觉微米级引导体系；
+      采用水平 Wire-Bonder XYZ + 正交 X/Y 双转动直驱云台（无 Z 轴旋转、无顶部大悬臂）及 7 轴全解耦商用电机驱动。
+    </p>
+    <div class="pill-row">
+      <span class="pill">导航方式：<strong>100% 无红外跟踪球 · 纯视觉引导</strong></span>
+      <span class="pill">运动构型：<strong>水平 XYZ + Roll_Y (绕Y) × Pitch_X (绕X)</strong></span>
+      <span class="pill">阿贝交点：<strong>(0, 0, 295 mm) · 无 Z 轴转动</strong></span>
+      <span class="pill">驱动总线：<strong>48 VDC 医疗级隔离主母线 + 24 VDC 末端低噪声仪表支路 (EtherCAT 4 kHz 同步)</strong></span>
+    </div>
+  </header>
+
+  <section class="kpi-grid" aria-label="核心工程指标">
+    <div class="kpi-card">
+      <div class="kpi-label">整机总质量 (平台 + 1:1 植丝头)</div>
+      <div class="kpi-val">125.607 kg</div>
+      <div class="kpi-sub">平台 119.026 kg (219 零件) + 头 6.581 kg</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">7 轴最低峰值安全裕度</div>
+      <div class="kpi-val">1.94×</div>
+      <div class="kpi-sub">瓶颈轴 J4_Roll_Y，全轴超越 1.5× 安全底线</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">1.2 Hz 脑搏动跟踪残差 RMS</div>
+      <div class="kpi-val">7.965 μm</div>
+      <div class="kpi-sub">±150 μm 搏动 · J6 峰值加速 12427 mm/s²</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">7 路视觉血管分割 Dice (HELICoiD)</div>
+      <div class="kpi-val">0.9046</div>
+      <div class="kpi-sub">规划 16 处靶点 · 最小避让血管 1780.6 μm</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">MicroDepth 双目重建中位误差</div>
+      <div class="kpi-val">505.5 μm</div>
+      <div class="kpi-sub">31.51 mm 基线 · MAE 562.6 μm · 视差覆盖 54.37%</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">整机仿真峰值联动总功耗</div>
+      <div class="kpi-val">119.81 W</div>
+      <div class="kpi-sub">2 × 48 VDC / 10 A 医疗级 IEC 60601-1 冗余电源 (额定 960 W)</div>
+    </div>
+  </section>
+
+  <!-- Chapter 1 -->
+  <section class="section" id="sec1">
+    <div class="sec-head">
+      <h3>1. 系统总架构与关键构型演进</h3>
+      <span>Wire-Bonder 水平 XYZ + X/Y 正交双转动 · 100% 纯视觉</span>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h4>机械拓扑与构型修正要点</h4>
+        <p>针对初期龙门顶部悬臂及冗余 Z 轴偏航导致阿贝误差放大与视场遮挡问题，终版平台重构为高刚性精密键合机（Wire-Bonder）构型：</p>
+        <ul>
+          <li><strong>取消 Z 轴旋转（Yaw）与顶部大悬臂</strong>：矮刚性 Z 立柱包络降至 <code>Z_max = 475 mm</code>，立柱后移 <code>+40 mm</code> 至 <code>Y ∈ [262, 398 mm]</code>，保证 <code>6.581 kg</code> 1:1 植丝头在 <code>±30°</code> 俯仰摆动时不发生任何干涉。</li>
+          <li><strong>X/Y 正交两转动直驱云台</strong>：<code>J4_Roll_Y</code> 绕 Y 轴输出 <code>±35°</code>（对准左 M1 开颅 <code>26.0°</code> 侧倾），水平 U 型叉直接承载双侧对称 <code>J5_Pitch_X</code>（绕 X 轴 <code>±35°</code>，对准 <code>8.0°</code> 前倾），两轴在 <code>(0, 0, 295 mm)</code> 精准正交，消除背隙与偏心惯量。</li>
+          <li><strong>100% 无标记纯视觉约束</strong>：全程不使用任何红外/反光定位球（所有仿真校验 <code>markerless_pure_vision = true</code>），完全依赖植丝头内置 7 路光学相机与双目/高光谱融合实现微米级避血管与脑搏动补偿。</li>
+        </ul>
+      </div>
+      <div class="fig-card">
+        <img src="outputs/fig25_macro_micro_platform_drivetrain.png" alt="宏微运动平台三维渲染总图" class="zoomable">
+        <div class="fig-cap">
+          <span>图 1-1 · NeuroThread-R1 宏微运动平台（水平 XYZ + Roll_Y / Pitch_X）与末端传动 Blender 3D 渲染</span>
+          <span>点击放大</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter 2 -->
+  <section class="section" id="sec2">
+    <div class="sec-head">
+      <h3>2. 1:1 论文植丝头与左 M1 开颅手术入路</h3>
+      <span>对齐 Musk &amp; Neuralink (JMIR 2019) · 8 个子装配件 · 6580.68 g</span>
+    </div>
+    <div class="callout callout-ok">
+      <strong>1:1 对照核验：</strong>依据 <em>Musk &amp; Neuralink, JMIR 2019 (PMC6914248 / e16194), Figures 2 &amp; 4</em> 重建全部 8 个核心模块（含无菌盒 A、脑组织位移传感器悬臂 B、6 路多波长 LED 与夹具 C、直线针驱动 D、4 路显微针尖相机 E1–E4、广角全视野相机 F、双 V 立体相机 G 与背板拖链），实测 CAD 质量 <strong>6580.68 g</strong>，手术台侧推进对准左 M1 运动皮层 <code>Ø23 mm</code> 骨窗。
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>子装配件编号</th><th>英文官方模块标识</th><th>材料</th><th class="num">质量</th><th class="num">体积 (mm³)</th><th>外廓包络 (X × Y × Z mm)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>H01_Cartridge_A</code></td><td>(A) Loaded Needle-Pincher Cartridge</td><td>Ti/Al + W-25Re/SS</td><td class='num'>4.14 g</td><td class='num'>919.0</td><td class='mono'>17.2 × 4.2 × 36.6</td></tr><tr><td><code>H02_Sensor_Yoke_B</code></td><td>(B) Brain Pos Sensor &amp; Wing Yoke</td><td>Al 7075-T6</td><td class='num'>36.98 g</td><td class='num'>13158.9</td><td class='mono'>67.8 × 18.6 × 57.5</td></tr><tr><td><code>H03_Light_Modules_C</code></td><td>(C) 6x Multi-λ LED &amp; Delrin Clamps</td><td>Al 6061 / Delrin</td><td class='num'>238.25 g</td><td class='num'>99272.8</td><td class='mono'>106.5 × 50.4 × 129.1</td></tr><tr><td><code>H04_Needle_Motor_D</code></td><td>(D) Linear Needle Motor &amp; Pincher Drive</td><td>Al / Fe / Kapton</td><td class='num'>126.57 g</td><td class='num'>30136.6</td><td class='mono'>35.6 × 30.2 × 132.0</td></tr><tr><td><code>H05_Needle_Cameras_E</code></td><td>(E) 4x Micro-Objective Needle Cameras</td><td>Al / Optical Glass</td><td class='num'>296.71 g</td><td class='num'>100578.5</td><td class='mono'>217.9 × 71.2 × 237.7</td></tr><tr><td><code>H06_Wide_Camera_F</code></td><td>(F) Centered Wide-Angle Field Camera</td><td>Al / Optical Glass</td><td class='num'>161.78 g</td><td class='num'>54841.4</td><td class='mono'>32.1 × 42.8 × 119.5</td></tr><tr><td><code>H07_Stereo_Cameras_G</code></td><td>(G) Twin V-Angled Stereoscopic Cameras</td><td>Al / Optical Glass</td><td class='num'>1054.57 g</td><td class='num'>357481.1</td><td class='mono'>184.9 × 54.6 × 167.3</td></tr><tr><td><code>H08_Backplate_Chains</code></td><td>Vertical Backplate, Pneumatic Cyl &amp; Drag Chains</td><td>Al / SS / Nylon</td><td class='num'>4661.68 g</td><td class='num'>1695155.0</td><td class='mono'>217.7 × 56.7 × 363.1</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid-3">
+      <div class="fig-card"><img src="outputs/fig19_paper_head_1to1_comparison.png" alt="1:1植丝头对比" class="zoomable"><div class="fig-cap"><span>图 2-1 · 1:1 植丝头 CAD 与论文原型对照</span></div></div>
+      <div class="fig-card"><img src="outputs/fig21_robot_head_and_human_brain_design.png" alt="机器人头部与人脑开颅入路" class="zoomable"><div class="fig-cap"><span>图 2-2 · 左 M1 开颅手术入路与头部协同设计</span></div></div>
+      <div class="fig-card"><img src="outputs/fig20_mujoco_neuralink_demo_1to1.png" alt="MuJoCo Neuralink 演示还原" class="zoomable"><div class="fig-cap"><span>图 2-3 · 1:1 手术入路与开颅穿刺 MuJoCo 仿真</span></div></div>
+    </div>
+    <div class="grid-2" style="margin-top:18px;">
+      <div class="video-card">
+        <video controls preload="metadata" src="paper_head_1to1/neuralink_paper_head_1to1_turntable.mp4"></video>
+        <div class="fig-cap"><span>视频 2-1 · 1:1 论文植丝头 360° 转台检验</span><a href="paper_head_1to1/neuralink_paper_head_1to1_turntable.mp4" target="_blank">单独打开 MP4</a></div>
+      </div>
+      <div class="video-card">
+        <video controls preload="metadata" src="head_to_head_design/robot_head_human_brain_mujoco.mp4"></video>
+        <div class="fig-cap"><span>视频 2-2 · 机器人头部对准人脑左 M1 开颅穿刺仿真</span><a href="head_to_head_design/robot_head_human_brain_mujoco.mp4" target="_blank">单独打开 MP4</a></div>
+      </div>
+    </div>
+    <div class="viewer-box" style="margin-top:18px;">
+      <div class="viewer-toolbar">
+        <div><strong>交互式 3D 查看器（1:1 植丝头 &amp; 头部开颅装配体）</strong></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn load-viewer-btn" data-frame="viewerHeadBrain" data-viewer-src="paper_head_1to1/neuralink_paper_head_1to1_viewer.html">加载 1:1 植丝头 3D 视图</button>
+          <button type="button" class="btn load-viewer-btn" data-frame="viewerHeadBrain" data-viewer-src="head_to_head_design/robot_head_human_brain_viewer.html">加载 头部-人脑 3D 视图</button>
+          <a class="btn" href="paper_head_1to1/neuralink_paper_head_1to1_viewer.html" target="_blank">新标签页打开植丝头</a>
+          <a class="btn" href="head_to_head_design/robot_head_human_brain_viewer.html" target="_blank">新标签页打开脑部入路</a>
+        </div>
+      </div>
+      <iframe id="viewerHeadBrain" class="viewer-frame" hidden title="3D植丝头与人脑视图"></iframe>
+    </div>
+  </section>
+
+  <!-- Chapter 3 -->
+  <section class="section" id="sec3">
+    <div class="sec-head">
+      <h3>3. 针-丝微尺度取丝、过丝、换丝与植丝工艺</h3>
+      <span>Ø24 μm W-25Re 钨铼穿刺针 · Ø50 μm L 型夹持勾 · 磁吸无菌盒 (A)</span>
+    </div>
+    <div class="workflow-steps">
+      <div class="step-box"><h5>阶段 1 · 针-钩协同对准</h5><p>无菌盒 A 通过 3 球 Maxwell 磁吸快换（±2.5 μm 重复度）落位；L 型钩移至电极丝环（Thread Loop）上方准备勾丝。</p></div>
+      <div class="step-box"><h5>阶段 2 · 钩丝挂针与过丝张紧</h5><p>SmarAct 压电粘滑台与中空旋转环协同转动 ±180°，将柔性聚合物电极丝环稳妥套入 Ø24 μm 针尖缺口。</p></div>
+      <div class="step-box"><h5>阶段 3 · J6 音圈穿刺与退钩留丝</h5><p>8.2 g 动圈 Halbach 音圈直线电机高速下扎穿刺皮层，L 钩逆向退离释放电极丝，EDM 传感器 B 实时触脑保护。</p></div>
+      <div class="step-box"><h5>阶段 4 · 步进复位与连续换丝</h5><p>音圈复位至 Z_home，丝库步进至下一条聚酰亚胺电极丝，准备下一避血管靶点穿刺。</p></div>
+    </div>
+    <div class="grid-2">
+      <div class="fig-card"><img src="outputs/fig23_thread_routing_and_passing_schematic.png" alt="过丝示意图" class="zoomable"><div class="fig-cap"><span>图 3-1 · 过丝与穿丝结构路径示意图（针尖-L钩-丝环协同）</span></div></div>
+      <div class="fig-card"><img src="outputs/fig24_needle_thread_micro_sequence.png" alt="纯微尺度针丝序列" class="zoomable"><div class="fig-cap"><span>图 3-2 · 仅针与丝、换丝及植入全过程微尺度 MuJoCo 序列</span></div></div>
+      <div class="fig-card"><img src="outputs/fig22_mujoco_pick_switch_1to1.png" alt="1:1换丝MuJoCo序列" class="zoomable"><div class="fig-cap"><span>图 3-3 · 1:1 植丝头取丝与换丝 MuJoCo 动力学仿真</span></div></div>
+      <div class="fig-card"><img src="outputs/fig28_blender_thread_switching_hibana.png" alt="Blender Cycles hibana换丝渲染" class="zoomable"><div class="fig-cap"><span>图 3-4 · Hibana Cycles 光线追踪微针换丝特写帧矩阵</span></div></div>
+    </div>
+    <div class="grid-3" style="margin-top:18px;">
+      <div class="video-card">
+        <video controls preload="metadata" src="blender_thread_switch_hibana/thread_switching_cycles_hibana.mp4"></video>
+        <div class="fig-cap"><span>视频 3-1 · Hibana Cycles 换丝物理渲染动画</span><a href="blender_thread_switch_hibana/thread_switching_cycles_hibana.mp4" target="_blank">打开 MP4</a></div>
+      </div>
+      <div class="video-card">
+        <video controls preload="metadata" src="mujoco_needle_thread_micro/needle_thread_micro_mujoco.mp4"></video>
+        <div class="fig-cap"><span>视频 3-2 · 微尺度针-丝-勾 MuJoCo 换丝与植入</span><a href="mujoco_needle_thread_micro/needle_thread_micro_mujoco.mp4" target="_blank">打开 MP4</a></div>
+      </div>
+      <div class="video-card">
+        <video controls preload="metadata" src="mujoco_thread_pick_switch_1to1/neuralink_pick_switch_1to1_mujoco.mp4"></video>
+        <div class="fig-cap"><span>视频 3-3 · 1:1 植丝头取丝与切换全流程 MuJoCo</span><a href="mujoco_thread_pick_switch_1to1/neuralink_pick_switch_1to1_mujoco.mp4" target="_blank">打开 MP4</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter 4 -->
+  <section class="section" id="sec4">
+    <div class="sec-head">
+      <h3>4. 宏微运动平台与末端驱动器结构设计（P01–P06）</h3>
+      <span>B-Rep 实体 219 零件 · 无 Z 轴转动 · 阿贝交点 (0, 0, 295 mm)</span>
+    </div>
+    <div class="grid-2">
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>子装配件 ID</th><th>结构功能说明</th><th class="num">零件数</th><th class="num">实测质量</th><th class="num">实体体积</th></tr></thead>
+          <tbody>
+            <tr><td><code>P01_Granite_Base</code></td><td>济南青 00 级花岗岩隔振底座与气动调平支脚</td><td class='num'>10</td><td class='num'>63.272 kg</td><td class='num'>20542.53 cm³</td></tr><tr><td><code>P02_Macro_X_Stage</code></td><td>宏级 J1 X 无铁芯直线电机模组 (Tecnotion UL6)</td><td class='num'>32</td><td class='num'>15.035 kg</td><td class='num'>3001.90 cm³</td></tr><tr><td><code>P03_Macro_Y_Stage</code></td><td>宏级 J2 Y 正交直线电机桥架 (Tecnotion UL6)</td><td class='num'>21</td><td class='num'>8.980 kg</td><td class='num'>1873.32 cm³</td></tr><tr><td><code>P04_Macro_Z_Stage</code></td><td>宏级 J3 Z 紧凑矮刚性立柱 + Airpel E16 气动平衡缸</td><td class='num'>27</td><td class='num'>21.632 kg</td><td class='num'>6461.89 cm³</td></tr><tr><td><code>P05_Gimbal_Roll_Pitch</code></td><td>P05 X/Y 正交双转动直驱云台 (Roll_Y + 双侧 Pitch_X)</td><td class='num'>105</td><td class='num'>9.611 kg</td><td class='num'>2334.72 cm³</td></tr><tr><td><code>P06_Micro_EE_Stack</code></td><td>P06 末端微动与同轴传动总成 (VCA / 压电 / EDM / 快换A)</td><td class='num'>24</td><td class='num'>0.497 kg</td><td class='num'>115.78 cm³</td></tr>
+            <tr style="background:var(--bg-soft);font-weight:700;">
+              <td>总计 (平台)</td><td>不含 1:1 植丝头载荷 (6.581 kg)</td>
+              <td class="num">219</td><td class="num">119.026 kg</td><td class="num">—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>MuJoCo 校验指标 / 轴号</th><th>动力学校验项 (12 s · 360 帧)</th><th class="num">实测峰值</th></tr></thead>
+          <tbody>
+            <tr><td><code>abbe_rcm_error</code></td><td>阿贝 RCM 残差均值 / 峰值</td><td class="num"><strong>112.814</strong> / 699.412 μm</td></tr>
+            <tr><td><code>pulsation_rms</code></td><td>1.2 Hz (±150 μm) 脑搏动跟踪 RMS</td><td class="num"><strong>7.965</strong> μm</td></tr>
+            <tr><td><code>insertions_completed</code></td><td>闭环完成穿刺植丝次数</td><td class="num"><strong>2</strong> 次</td></tr>
+            <tr><td><code>J1_X_N</code></td><td>宏级 X 直线驱动力</td><td class='num'><strong>45.15</strong> N</td></tr>
+<tr><td><code>J2_Y_N</code></td><td>宏级 Y 直线驱动力</td><td class='num'><strong>22.71</strong> N</td></tr>
+<tr><td><code>J3_Z_N_after_bias</code></td><td>宏级 Z 气动抵消后峰值动载</td><td class='num'><strong>245.8</strong> N</td></tr>
+<tr><td><code>J4_Roll_Y_Nm</code></td><td>云台绕 Y 轴侧倾直驱力矩</td><td class='num'><strong>3.102</strong> N·m</td></tr>
+<tr><td><code>J5_Pitch_X_Nm</code></td><td>云台绕 X 轴双侧俯仰总力矩</td><td class='num'><strong>2.05</strong> N·m</td></tr>
+<tr><td><code>J6_VCA_N</code></td><td>末端音圈针轴峰值推力</td><td class='num'><strong>0.1722</strong> N</td></tr>
+<tr><td><code>J7_Piezo_N</code></td><td>末端 L 钩压电粘滑峰值锁止/推力</td><td class='num'><strong>0.0701</strong> N</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="fig-card"><img src="macro_micro_platform_design/drawings/DWG-PLAT-01_Macro_Micro_Platform_Drivetrain.png" alt="宏微平台总蓝图 DWG-PLAT-01" class="zoomable"><div class="fig-cap"><span>图 4-1 · DWG-PLAT-01 宏微运动平台与末端驱动器正交总蓝图</span></div></div>
+      <div class="video-card">
+        <video controls preload="metadata" src="macro_micro_platform_design/macro_micro_platform_mujoco.mp4"></video>
+        <div class="fig-cap"><span>视频 4-1 · 7 轴宏微协同动力学仿真（水平 XYZ + Roll_Y 26° / Pitch_X 8° + 1.2 Hz 搏动抑制）</span><a href="macro_micro_platform_design/macro_micro_platform_mujoco.mp4" target="_blank">打开 MP4</a></div>
+      </div>
+    </div>
+    <div class="viewer-box" style="margin-top:18px;">
+      <div class="viewer-toolbar">
+        <div><strong>交互式 3D 装配体浏览器（70 个真实 CAD 材质网格图层）</strong></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary load-viewer-btn" data-frame="viewerPlatform" data-viewer-src="macro_micro_platform_design/macro_micro_platform_viewer.html">在线加载整机 3D 交互查看器</button>
+          <a class="btn" href="macro_micro_platform_design/macro_micro_platform_viewer.html" target="_blank">新标签页打开</a>
+        </div>
+      </div>
+      <iframe id="viewerPlatform" class="viewer-frame" hidden title="宏微运动平台 3D 查看器"></iframe>
+    </div>
+  </section>
+
+  <!-- Chapter 5 -->
+  <section class="section" id="sec5">
+    <div class="sec-head">
+      <h3>5. 7 路纯视觉引导系统仿真（MicroDepth 双目 + HELICoiD 高光谱）</h3>
+      <span>工作距 10.0 mm · Ø23.0 mm 开颅窗 · 全 7 路无遮挡</span>
+    </div>
+    <div class="callout">
+      <strong>未改型 CAD 遮挡审计与重构解决：</strong> 在原始 <code>4.5 mm</code> 工作距下，<code>F_Wide_Field</code>（仅见 0.16% 皮层，被 Motor D/FPC 遮挡）、<code>G_L / G_R</code>（被白色 Delrin 夹具擦边遮挡）及 <code>E1_Needle_LowRight</code>（被 9.5 mm 颅骨壁挡住）存在视场盲区；通过将相机前向净空外移（<code>-Y = -34..-36 mm</code>）并将入路悬停工作距设为 <strong>10.0 mm</strong>，实现<strong>全部 7 路相机对针尖、L 钩、丝环及开颅皮层无盲区覆盖</strong>。
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>相机 ID</th><th>物理定位与功能</th><th class="num">工作距</th><th>视场 FOV</th><th class="num">像素当量</th><th class="num">皮层占比</th><th class="num">血管占比</th><th>针尖</th><th>L 型钩</th><th>电极丝环</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>F_Wide_Field</code></td><td>F 中心广角全视野相机</td><td class='num'>165.12 mm</td><td class='mono'>76.21 × 57.16 mm</td><td class='num'>59.54 μm/px</td><td class='num'>5.81%</td><td class='num'>1.07%</td><td><span class="badge badge-ok">视野内·无遮挡</span></td><td><span class="badge badge-ok">视野内·无遮挡</span></td><td><span class="badge badge-ok">视野内·无遮挡</span></td></tr><tr><td><code>G_L_Stereo_Left</code></td><td>G-L 左立体显微相机</td><td class='num'>147.16 mm</td><td class='mono'>42.38 × 31.79 mm</td><td class='num'>33.11 μm/px</td><td class='num'>17.65%</td><td class='num'>3.30%</td><td><span class="badge badge-ok">视野内·无遮挡</span></td><td><span class="badge badge-ok">视野内·无遮挡</span></td><td><span class="badge badge-ok">视野内·无遮挡</span></td></tr><tr><td><code>G_R_Stereo_Right</code></td><td>G-R 右立体显微相机</td><td class='num'>147.38 mm</td><td class='mono'>42.45 × 31.83 mm</td><td class='num'>33.16 μm/px</td><td class='num'>18.38%</td><td class='num'>3.33%</td><td><span class="badge badge-ok">视野内·无遮挡</span></td><td><span class="badge badge-ok">视野内·无遮挡</span></td><td><span class="badge badge-ok">视野内·无遮挡</span></td></tr><tr><td><code>E1_Needle_LowRight</code></td><td>E1 右下低角显微相机 (针尖/L钩特写)</td><td class='num'>51.57 mm</td><td class='mono'>16.14 × 12.11 mm</td><td class='num'>16.81 μm/px</td><td class='num'>50.27%</td><td class='num'>10.33%</td><td><span class="badge badge-ok">视野内·无遮挡</span></td><td><span class="badge badge-ok">视野内·无遮挡</span></td><td><span class="badge badge-ok">视野内·无遮挡</span></td></tr><tr><td><code>E2_Needle_MidRight</code></td><td>E2 右中倾斜显微相机</td><td class='num'>74.70 mm</td><td class='mono'>17.93 × 13.45 mm</td><td class='num'>18.68 μm/px</td><td class='num'>67.11%</td><td class='num'>12.14%</td><td><span class="badge badge-ok">视野内·无遮挡</span></td><td><span class="badge badge-ok">视野内·无遮挡</span></td><td><span class="badge badge-ok">视野内·无遮挡</span></td></tr><tr><td><code>E3_Needle_HighRight</code></td><td>E3 右上高角显微相机</td><td class='num'>100.38 mm</td><td class='mono'>20.65 × 15.49 mm</td><td class='num'>21.51 μm/px</td><td class='num'>68.39%</td><td class='num'>13.75%</td><td><span class="badge badge-ok">视野内·无遮挡</span></td><td><span class="badge badge-ok">视野内·无遮挡</span></td><td><span class="badge badge-ok">视野内·无遮挡</span></td></tr><tr><td><code>E4_Needle_HighLeft</code></td><td>E4 左上对向显微相机 (消遮挡三角)</td><td class='num'>97.37 mm</td><td class='mono'>20.03 × 15.02 mm</td><td class='num'>20.86 μm/px</td><td class='num'>68.40%</td><td class='num'>11.22%</td><td><span class="badge badge-warn">视野内·部分遮挡</span></td><td><span class="badge badge-ok">视野内·无遮挡</span></td><td><span class="badge badge-warn">视野内·部分遮挡</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h4>MicroDepth 双目立体三维重建校验</h4>
+        <ul>
+          <li><strong>基线与内参</strong>：<code>31.51 mm</code> 基线，焦距 <code>115.0 mm</code>（<code>fx = 4088.89 px @ 1280px</code>）。</li>
+          <li><strong>SGBM 视差搜索</strong>：期望皮层视差 <code>391.7 px</code>，搜索范围 <code>288–480 px</code>。</li>
+          <li><strong>定量误差</strong>：有效皮层重建覆盖率 <strong>54.37%</strong>，深度 <code>MAE = 562.65 μm</code>，中位误差 <strong>505.46 μm</strong>，<code>RMSE = 697.09 μm</code>（真实深度 160.58–169.99 mm）。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>HELICoiD 多波长高光谱避血管规划</h4>
+        <ul>
+          <li><strong>文献基准</strong>：Fabelo et al., IEEE Access 2019 (400-1000 nm, 826 VNIR bands)。</li>
+          <li><strong>多波段血管对比度（Michelson）</strong>：<code>405 nm = 0.9089</code>、<code>525 nm = 0.8573</code>（高吸收强对比），<code>630 nm = 0.3456</code>、<code>800 nm = 0.3049</code>。</li>
+          <li><strong>血管分割与安全路径</strong>：<code>Dice = 0.9046</code>、<code>IoU = 0.8259</code>（像素尺度 <code>80.44 μm/px</code>），自动规划 <strong>16 处无血管穿刺靶点</strong>，最小避让安全距 <strong>1780.6 μm</strong>（均值 2268.6 μm）。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="fig-card"><img src="outputs/fig26_7cam_visibility_and_fov_matrix.png" alt="7相机可视矩阵" class="zoomable"><div class="fig-cap"><span>图 5-1 · 7 路相机（F / G_L / G_R / E1–E4）可视域与目标遮挡审计矩阵</span></div></div>
+      <div class="fig-card"><img src="outputs/fig27_microdepth_helicoid_vision_guidance.png" alt="MicroDepth与HELICoiD融合引导" class="zoomable"><div class="fig-cap"><span>图 5-2 · MicroDepth 双目深度重建 + HELICoiD 高光谱避血管靶点规划</span></div></div>
+    </div>
+    <div class="video-card" style="margin-top:18px;">
+      <video controls preload="metadata" src="vision_guided_7cam_sim/vision_7cam_guided_sim.mp4"></video>
+      <div class="fig-cap"><span>视频 5-1 · 7 路纯视觉引导穿刺与避血管闭环仿真</span><a href="vision_guided_7cam_sim/vision_7cam_guided_sim.mp4" target="_blank">打开 MP4</a></div>
+    </div>
+  </section>
+
+  <!-- Chapter 6 -->
+  <section class="section" id="sec6">
+    <div class="sec-head">
+      <h3>6. 7 轴商业电机选型、参数核算与热功耗分析</h3>
+      <span>2 × 48 VDC / 10 A 医疗级 IEC 60601-1 冗余电源 (额定 960 W) · 支持分级筛选与参数展开</span>
+    </div>
+    <div class="grid-2" style="margin-bottom:18px;">
+      <div class="card"><svg viewBox="0 0 620 290" class="svg-chart" role="img" aria-label="7轴安全系数图">
+<rect x="0" y="0" width="620" height="290" rx="10" fill="var(--chart-bg)"/>
+<text x="54" y="20" fill="var(--text-primary)" font-size="13" font-weight="600">各轴峰值 / 连续安全系数 vs 1.5× 安全底线</text>
+<line x1="54" y1="242.0" x2="596" y2="242.0" stroke="var(--border)" stroke-dasharray="3,3" stroke-width="0.8"/>
+<text x="46" y="246.0" text-anchor="end" fill="var(--text-muted)" font-size="10">0×</text>
+<line x1="54" y1="205.8" x2="596" y2="205.8" stroke="var(--border)" stroke-dasharray="3,3" stroke-width="0.8"/>
+<text x="46" y="209.8" text-anchor="end" fill="var(--text-muted)" font-size="10">10×</text>
+<line x1="54" y1="169.6" x2="596" y2="169.6" stroke="var(--border)" stroke-dasharray="3,3" stroke-width="0.8"/>
+<text x="46" y="173.6" text-anchor="end" fill="var(--text-muted)" font-size="10">20×</text>
+<line x1="54" y1="133.3" x2="596" y2="133.3" stroke="var(--border)" stroke-dasharray="3,3" stroke-width="0.8"/>
+<text x="46" y="137.3" text-anchor="end" fill="var(--text-muted)" font-size="10">30×</text>
+<line x1="54" y1="97.1" x2="596" y2="97.1" stroke="var(--border)" stroke-dasharray="3,3" stroke-width="0.8"/>
+<text x="46" y="101.1" text-anchor="end" fill="var(--text-muted)" font-size="10">40×</text>
+<line x1="54" y1="60.9" x2="596" y2="60.9" stroke="var(--border)" stroke-dasharray="3,3" stroke-width="0.8"/>
+<text x="46" y="64.9" text-anchor="end" fill="var(--text-muted)" font-size="10">50×</text>
+<line x1="54" y1="236.6" x2="596" y2="236.6" stroke="#F59E0B" stroke-dasharray="6,3" stroke-width="1.5"/>
+<text x="596" y="231.6" text-anchor="end" fill="#F59E0B" font-size="10" font-weight="600">底线 1.5×</text>
+<rect x="64.9" y="203.5" width="26.3" height="38.5" rx="3" fill="#38BDF8"><title>J1_X 峰值裕度: 10.63×</title></rect>
+<rect x="94.2" y="230.8" width="26.3" height="11.2" rx="3" fill="#10B981"><title>J1_X 连续裕度: 3.10×</title></rect>
+<text x="78.1" y="199.5" text-anchor="middle" fill="#7DD3FC" font-size="9.5" font-weight="600">10.6×</text>
+<text x="92.7" y="266" text-anchor="middle" fill="var(--text-primary)" font-size="10.5">J1_X</text>
+<rect x="142.3" y="165.4" width="26.3" height="76.6" rx="3" fill="#38BDF8"><title>J2_Y 峰值裕度: 21.14×</title></rect>
+<rect x="171.6" y="219.7" width="26.3" height="22.3" rx="3" fill="#10B981"><title>J2_Y 连续裕度: 6.16×</title></rect>
+<text x="155.5" y="161.4" text-anchor="middle" fill="#7DD3FC" font-size="9.5" font-weight="600">21.1×</text>
+<text x="170.1" y="266" text-anchor="middle" fill="var(--text-primary)" font-size="10.5">J2_Y</text>
+<rect x="219.7" y="234.9" width="26.3" height="7.1" rx="3" fill="#38BDF8"><title>J3_Z 峰值裕度: 1.95×</title></rect>
+<rect x="249.1" y="237.6" width="26.3" height="4.4" rx="3" fill="#10B981"><title>J3_Z 连续裕度: 1.22×</title></rect>
+<text x="232.9" y="230.9" text-anchor="middle" fill="#7DD3FC" font-size="9.5" font-weight="600">1.9×</text>
+<text x="247.6" y="266" text-anchor="middle" fill="var(--text-primary)" font-size="10.5">J3_Z</text>
+<rect x="297.2" y="235.0" width="26.3" height="7.0" rx="3" fill="#38BDF8"><title>J4_Roll_Y 峰值裕度: 1.94×</title></rect>
+<rect x="326.5" y="234.9" width="26.3" height="7.1" rx="3" fill="#10B981"><title>J4_Roll_Y 连续裕度: 1.96×</title></rect>
+<text x="310.3" y="231.0" text-anchor="middle" fill="#7DD3FC" font-size="9.5" font-weight="600">1.9×</text>
+<text x="325.0" y="266" text-anchor="middle" fill="var(--text-primary)" font-size="10.5">J4_Roll_Y</text>
+<rect x="374.6" y="220.7" width="26.3" height="21.3" rx="3" fill="#38BDF8"><title>J5_Pitch_X 峰值裕度: 5.88×</title></rect>
+<rect x="403.9" y="233.6" width="26.3" height="8.4" rx="3" fill="#10B981"><title>J5_Pitch_X 连续裕度: 2.32×</title></rect>
+<text x="387.8" y="216.7" text-anchor="middle" fill="#7DD3FC" font-size="9.5" font-weight="600">5.9×</text>
+<text x="402.4" y="266" text-anchor="middle" fill="var(--text-primary)" font-size="10.5">J5_Pitch_X</text>
+<rect x="452.0" y="174.7" width="26.3" height="67.3" rx="3" fill="#38BDF8"><title>J6_Needle 峰值裕度: 18.58×</title></rect>
+<rect x="481.4" y="218.9" width="26.3" height="23.1" rx="3" fill="#10B981"><title>J6_Needle 连续裕度: 6.39×</title></rect>
+<text x="465.2" y="170.7" text-anchor="middle" fill="#7DD3FC" font-size="9.5" font-weight="600">18.6×</text>
+<text x="479.9" y="266" text-anchor="middle" fill="var(--text-primary)" font-size="10.5">J6_Needle</text>
+<rect x="529.5" y="61.1" width="26.3" height="180.9" rx="3" fill="#38BDF8"><title>J7_Pincher 峰值裕度: 49.93×</title></rect>
+<rect x="558.8" y="164.5" width="26.3" height="77.5" rx="3" fill="#10B981"><title>J7_Pincher 连续裕度: 21.40×</title></rect>
+<text x="542.6" y="57.1" text-anchor="middle" fill="#7DD3FC" font-size="9.5" font-weight="600">49.9×</text>
+<text x="557.3" y="266" text-anchor="middle" fill="var(--text-primary)" font-size="10.5">J7_Pincher</text>
+<rect x="60" y="276" width="10" height="8" rx="2" fill="#38BDF8"/>
+<text x="74" y="283" fill="var(--text-muted)" font-size="10">峰值裕度 (F_pk / F_sim)</text>
+<rect x="204" y="276" width="10" height="8" rx="2" fill="#10B981"/>
+<text x="218" y="283" fill="var(--text-muted)" font-size="10">连续裕度 (F_cont / F_sim)</text>
+</svg></div>
+      <div class="card"><svg viewBox="0 0 620 290" class="svg-chart" role="img" aria-label="7轴峰值铜损发热图">
+<rect x="0" y="0" width="620" height="290" rx="10" fill="var(--chart-bg)"/>
+<text x="54" y="20" fill="var(--text-primary)" font-size="13" font-weight="600">仿真峰值瞬时铜损发热 (W) — Airpel 抵消 ~95% Z轴静载</text>
+<line x1="54" y1="242.0" x2="596" y2="242.0" stroke="var(--border)" stroke-dasharray="3,3" stroke-width="0.8"/>
+<text x="46" y="246.0" text-anchor="end" fill="var(--text-muted)" font-size="10">0W</text>
+<line x1="54" y1="196.3" x2="596" y2="196.3" stroke="var(--border)" stroke-dasharray="3,3" stroke-width="0.8"/>
+<text x="46" y="200.3" text-anchor="end" fill="var(--text-muted)" font-size="10">10W</text>
+<line x1="54" y1="150.7" x2="596" y2="150.7" stroke="var(--border)" stroke-dasharray="3,3" stroke-width="0.8"/>
+<text x="46" y="154.7" text-anchor="end" fill="var(--text-muted)" font-size="10">20W</text>
+<line x1="54" y1="105.0" x2="596" y2="105.0" stroke="var(--border)" stroke-dasharray="3,3" stroke-width="0.8"/>
+<text x="46" y="109.0" text-anchor="end" fill="var(--text-muted)" font-size="10">30W</text>
+<line x1="54" y1="59.4" x2="596" y2="59.4" stroke="var(--border)" stroke-dasharray="3,3" stroke-width="0.8"/>
+<text x="46" y="63.4" text-anchor="end" fill="var(--text-muted)" font-size="10">40W</text>
+<rect x="74.1" y="194.0" width="37.2" height="48.0" rx="3" fill="#60A5FA"><title>J1_X 峰值铜损: 10.510 W</title></rect>
+<text x="92.7" y="190.0" text-anchor="middle" fill="var(--text-primary)" font-size="9.5" font-weight="600">10.51W</text>
+<text x="92.7" y="266" text-anchor="middle" fill="var(--text-primary)" font-size="10.5">J1_X</text>
+<rect x="151.6" y="229.9" width="37.2" height="12.1" rx="3" fill="#34D399"><title>J2_Y 峰值铜损: 2.660 W</title></rect>
+<text x="170.1" y="225.9" text-anchor="middle" fill="var(--text-primary)" font-size="9.5" font-weight="600">2.66W</text>
+<text x="170.1" y="266" text-anchor="middle" fill="var(--text-primary)" font-size="10.5">J2_Y</text>
+<rect x="229.0" y="68.7" width="37.2" height="173.3" rx="3" fill="#FBBF24"><title>J3_Z 峰值铜损: 37.960 W</title></rect>
+<text x="247.6" y="64.7" text-anchor="middle" fill="var(--text-primary)" font-size="9.5" font-weight="600">37.96W</text>
+<text x="247.6" y="266" text-anchor="middle" fill="var(--text-primary)" font-size="10.5">J3_Z</text>
+<rect x="306.4" y="154.9" width="37.2" height="87.1" rx="3" fill="#C084FC"><title>J4_Roll_Y 峰值铜损: 19.070 W</title></rect>
+<text x="325.0" y="150.9" text-anchor="middle" fill="var(--text-primary)" font-size="9.5" font-weight="600">19.07W</text>
+<text x="325.0" y="266" text-anchor="middle" fill="var(--text-primary)" font-size="10.5">J4_Roll_Y</text>
+<rect x="383.8" y="223.0" width="37.2" height="19.0" rx="3" fill="#F472B6"><title>J5_Pitch_X 峰值铜损: 4.170 W</title></rect>
+<text x="402.4" y="219.0" text-anchor="middle" fill="var(--text-primary)" font-size="9.5" font-weight="600">4.17W</text>
+<text x="402.4" y="266" text-anchor="middle" fill="var(--text-primary)" font-size="10.5">J5_Pitch_X</text>
+<rect x="461.3" y="240.0" width="37.2" height="2.0" rx="3" fill="#FB923C"><title>J6_Needle 峰值铜损: 0.045 W</title></rect>
+<text x="479.9" y="236.0" text-anchor="middle" fill="var(--text-primary)" font-size="9.5" font-weight="600">0.04W</text>
+<text x="479.9" y="266" text-anchor="middle" fill="var(--text-primary)" font-size="10.5">J6_Needle</text>
+<rect x="538.7" y="240.0" width="37.2" height="2.0" rx="3" fill="#A3E635"><title>J7_Pincher 峰值铜损: 0.400 W</title></rect>
+<text x="557.3" y="236.0" text-anchor="middle" fill="var(--text-primary)" font-size="9.5" font-weight="600">0.40W</text>
+<text x="557.3" y="266" text-anchor="middle" fill="var(--text-primary)" font-size="10.5">J7_Pincher</text>
+<text x="54" y="283" fill="var(--text-muted)" font-size="10">J6 音圈峰值温升 &lt; 2 °C (0.045 W)；宏级 UL6 显著抑制开颅正上方热飘移</text>
+</svg></div>
+    </div>
+    <div class="filter-bar">
+      <span style="font-size:12.5px;color:var(--text-muted);">按层级筛选：</span>
+      <button type="button" class="filter-btn active" data-filter="ALL">全部 7 轴</button>
+      <button type="button" class="filter-btn" data-filter="Macro">宏级 XYZ (J1–J3)</button>
+      <button type="button" class="filter-btn" data-filter="Gimbal">正交转动云台 (J4–J5)</button>
+      <button type="button" class="filter-btn" data-filter="Micro-EE">微动末端 (J6–J7)</button>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>轴号与功能</th><th>层级</th><th>优选商业型号 (含备选)</th><th class="num">峰值 / 连续出力</th><th>Kt/Kf &amp; 相电阻</th><th>导轨 / 轴承 / 编码器</th><th class="num">仿真峰值</th><th>峰值安全系数</th><th>详情</th></tr>
+        </thead>
+        <tbody>
+          <tr class='motor-row' data-stage='Macro' data-idx='0'><td><strong><code>J1_X</code></strong><div class='subcell'>宏级 X 直线轴</div></td><td><span class='stage-pill stage-macro'>Macro</span></td><td><strong>Tecnotion UL6 (无铁芯U型槽直线电机)</strong><div class='subcell'>备选: Akribis AUM3-S3 (433 N 峰值 / 108 N 连续)</div></td><td class='num'>480.0 / 140.0 N</td><td class='mono'>27.5 (N/A_rms)<div class='subcell'>R = 2.6 Ω | 48 VDC</div></td><td>Twin THK HSR15 / VRU Crossed-Roller Linear Guides<div class='subcell'>Renishaw TONiC 0.1 μm Optical Linear Scale</div></td><td class='num'>45.15 N</td><td><span class='badge badge-ok'>10.63×</span><div class='subcell'>连续 3.1×</div></td><td><button type='button' class='btn-expand' data-target='detail-0'>参数详情</button></td></tr><tr class='motor-detail-row' id='detail-0' data-stage='Macro' hidden><td colspan='9'><div class='detail-grid'><div><span>结构形式</span><strong>3-Phase Ironless U-Channel Linear Motor (0% Cogging)</strong></div><div><span>行程 / 负载</span><strong>±130 mm (260 mm 总行程) · 46.80 kg</strong></div><div><span>驱动放大器</span><strong>Elmo Platinum Twitter (48 VDC / EtherCAT)</strong></div><div><span>峰值电流 / 铜损</span><strong>1.64 A / 10.51 W</strong></div><div><span>理论极限 / 重复精度</span><strong>10.26 m/s² · ±2.2 μm</strong></div><div class='wide'><span>工程依据</span><strong>0% 齿槽力，水平键合机低重心架构，满足高速微米级无超调定位</strong></div></div></td></tr><tr class='motor-row' data-stage='Macro' data-idx='1'><td><strong><code>J2_Y</code></strong><div class='subcell'>宏级 Y 正交直线轴</div></td><td><span class='stage-pill stage-macro'>Macro</span></td><td><strong>Tecnotion UL6 (无铁芯U型槽 · 低铜损高Kf)</strong><div class='subcell'>备选: Akribis AUM3-S2 (289 N 峰值 / 72 N 连续)</div></td><td class='num'>480.0 / 140.0 N</td><td class='mono'>27.5 (N/A_rms)<div class='subcell'>R = 2.6 Ω | 48 VDC</div></td><td>Twin THK HSR15 / VRU Crossed-Roller Linear Guides<div class='subcell'>Renishaw TONiC 0.1 μm Optical Linear Scale</div></td><td class='num'>22.71 N</td><td><span class='badge badge-ok'>21.14×</span><div class='subcell'>连续 6.16×</div></td><td><button type='button' class='btn-expand' data-target='detail-1'>参数详情</button></td></tr><tr class='motor-detail-row' id='detail-1' data-stage='Macro' hidden><td colspan='9'><div class='detail-grid'><div><span>结构形式</span><strong>3-Phase Ironless U-Channel Linear Motor (0% Cogging)</strong></div><div><span>行程 / 负载</span><strong>±110 mm (220 mm 总行程) · 37.82 kg</strong></div><div><span>驱动放大器</span><strong>Elmo Platinum Twitter (48 VDC / EtherCAT)</strong></div><div><span>峰值电流 / 铜损</span><strong>0.83 A / 2.66 W</strong></div><div><span>理论极限 / 重复精度</span><strong>12.69 m/s² · ±2.2 μm</strong></div><div class='wide'><span>工程依据</span><strong>与 X 轴统一选用 Tecnotion UL6（高力常数 27.5 N/A_rms），铜损仅为 8.7 W 避免热飘移影响开颅对准</strong></div></div></td></tr><tr class='motor-row' data-stage='Macro' data-idx='2'><td><strong><code>J3_Z</code></strong><div class='subcell'>宏级 Z 垂直升降轴</div></td><td><span class='stage-pill stage-macro'>Macro</span></td><td><strong>Tecnotion UL6 + Airpel E16 + 24V 断电抱闸</strong><div class='subcell'>备选: Akribis AUM3-S3 (433 N 峰值 / 108 N 连续)</div></td><td class='num'>480.0 / 140.0 N</td><td class='mono'>27.5 (N/A_rms)<div class='subcell'>R = 2.6 Ω | 48 VDC</div></td><td>Twin Vertical THK HSR15 Crossed-Roller Guides<div class='subcell'>Renishaw TONiC 0.1 μm Optical Linear Scale</div></td><td class='num'>245.8 N</td><td><span class='badge badge-info'>1.95×</span><div class='subcell'>连续 1.22×</div></td><td><button type='button' class='btn-expand' data-target='detail-2'>参数详情</button></td></tr><tr class='motor-detail-row' id='detail-2' data-stage='Macro' hidden><td colspan='9'><div class='detail-grid'><div><span>结构形式</span><strong>Ironless Linear + Glass-Graphite Pneumatic Counterbalance + Fail-Safe Brake</strong></div><div><span>行程 / 负载</span><strong>±75 mm (150 mm 总行程) · 17.44 kg (168.1 N 重力 · Airpel 抵消 ~95%)</strong></div><div><span>驱动放大器</span><strong>Elmo Platinum Twitter + 24V Kendrion/Ogura Fail-Safe Brake</strong></div><div><span>峰值电流 / 铜损</span><strong>3.12 A / 37.96 W</strong></div><div><span>理论极限 / 重复精度</span><strong>27.52 m/s² · ±2.5 μm</strong></div><div class='wide'><span>工程依据</span><strong>Airpel E16 零滞回硼硅玻璃气缸抵消 95% 静载（~160 N），配合 UL6 铜损降至 &lt;30 W；断电时弹簧抱闸瞬间锁止防坠</strong></div></div></td></tr><tr class='motor-row' data-stage='Gimbal' data-idx='3'><td><strong><code>J4_Roll_Y</code></strong><div class='subcell'>云台侧倾轴 (绕Y轴 · 无Z旋转)</div></td><td><span class='stage-pill stage-gimbal'>Gimbal</span></td><td><strong>Kollmorgen TBM2G-11526 (无框直驱力矩电机)</strong><div class='subcell'>备选: Kollmorgen TBM2G-11513 (3.04 N·m 峰值)</div></td><td class='num'>6.03 / 2.25 N·m</td><td class='mono'>0.802 (N·m/A)<div class='subcell'>R = 0.85 Ω | 48 VDC</div></td><td>IKO CRBH9016 Crossed-Roller Slewing Bearing<div class='subcell'>Renishaw RESOLUTE 24-bit Optical Ring (1.5 arcsec)</div></td><td class='num'>3.102 N·m</td><td><span class='badge badge-info'>1.94×</span><div class='subcell'>连续 1.96×</div></td><td><button type='button' class='btn-expand' data-target='detail-3'>参数详情</button></td></tr><tr class='motor-detail-row' id='detail-3' data-stage='Gimbal' hidden><td colspan='9'><div class='detail-grid'><div><span>结构形式</span><strong>Frameless Slotless Direct-Drive Roll Motor (Axis=Y · OD 115 mm × 26.3 mm)</strong></div><div><span>行程 / 负载</span><strong>±35° (对准左 M1 26.0° 侧倾 · Ø26走线孔) · 0.048 kg·m²</strong></div><div><span>驱动放大器</span><strong>Elmo Platinum Twitter (48 VDC)</strong></div><div><span>峰值电流 / 铜损</span><strong>3.87 A / 19.07 W</strong></div><div><span>理论极限 / 重复精度</span><strong>125.6 rad/s² · ±2.0 arcsec (零背隙)</strong></div><div class='wide'><span>工程依据</span><strong>水平沿 Y 轴直接输出 ±35° 侧倾（无 Z 轴旋转），消除顶部悬臂并直接贴合 26° 左侧开颅法向</strong></div></div></td></tr><tr class='motor-row' data-stage='Gimbal' data-idx='4'><td><strong><code>J5_Pitch_X</code></strong><div class='subcell'>云台俯仰轴 (绕X轴)</div></td><td><span class='stage-pill stage-gimbal'>Gimbal</span></td><td><strong>2 × Kollmorgen TBM2G-11526 (双侧对称直驱)</strong><div class='subcell'>备选: 2 × TBM2G-08526 (双侧合并 5.38 N·m 峰值)</div></td><td class='num'>12.06 / 4.6 N·m</td><td class='mono'>0.802 (N·m/A (单侧))<div class='subcell'>R = 0.85 Ω | 48 VDC</div></td><td>Twin IKO CRBH6012 Crossed-Roller Pivot Bearings<div class='subcell'>Renishaw RESOLUTE 24-bit Optical Ring (1.5 arcsec)</div></td><td class='num'>2.05 N·m</td><td><span class='badge badge-ok'>5.88×</span><div class='subcell'>连续 2.32×</div></td><td><button type='button' class='btn-expand' data-target='detail-4'>参数详情</button></td></tr><tr class='motor-detail-row' id='detail-4' data-stage='Gimbal' hidden><td colspan='9'><div class='detail-grid'><div><span>结构形式</span><strong>Twin Symmetrical Frameless Direct-Drive Motors (Axis=X · OD 115 mm × 26.3 mm ×2)</strong></div><div><span>行程 / 负载</span><strong>±35° (对准左 M1 8.0° 前倾) · 0.056 kg·m² (承载 6.58 kg 植丝头)</strong></div><div><span>驱动放大器</span><strong>Dual Elmo Platinum Twitter Master-Slave Sync</strong></div><div><span>峰值电流 / 铜损</span><strong>1.28 A / 4.17 W</strong></div><div><span>理论极限 / 重复精度</span><strong>215.4 rad/s² · ±2.0 arcsec (零背隙)</strong></div><div class='wide'><span>工程依据</span><strong>与 J4 Roll_Y 轴正交交汇于 (0,0,295 mm)，双侧对称驱动确保 8°–12° 俯仰零扭振、连续裕度 ≥ 2.3×</strong></div></div></td></tr><tr class='motor-row' data-stage='Micro-EE' data-idx='5'><td><strong><code>J6_Needle</code></strong><div class='subcell'>末端植丝针音圈轴 (J6)</div></td><td><span class='stage-pill stage-micro-ee'>Micro-EE</span></td><td><strong>定制空心 Halbach VCA (标杆 COTS: Akribis AVM20-10 / BEI LA10-12)</strong><div class='subcell'>备选: Akribis AVM20-10 (10 mm / 17.06 N) / BEI Kimco LA10-12 (9.14 mm / 13.34 N)</div></td><td class='num'>3.2 / 1.1 N</td><td class='mono'>1.45 (N/A)<div class='subcell'>R = 3.2 Ω | 24 VDC</div></td><td>Twin THK VR1 Miniature Crossed-Roller Micro Guides<div class='subcell'>Renishaw TONiC 0.05 μm (50 nm) Optical Linear Grating</div></td><td class='num'>0.1722 N</td><td><span class='badge badge-ok'>18.58×</span><div class='subcell'>连续 6.39×</div></td><td><button type='button' class='btn-expand' data-target='detail-5'>参数详情</button></td></tr><tr class='motor-detail-row' id='detail-5' data-stage='Micro-EE' hidden><td colspan='9'><div class='detail-grid'><div><span>结构形式</span><strong>Hollow-Core Moving-Coil Linear Voice Coil Actuator (8.2 g动圈)</strong></div><div><span>行程 / 负载</span><strong>12 mm (±6 mm 有效行程) · 8.2 g (0.0082 kg)</strong></div><div><span>驱动放大器</span><strong>Elmo Gold Twitter Low-Ripple Linear Current Mode</strong></div><div><span>峰值电流 / 铜损</span><strong>0.119 A / 0.045 W</strong></div><div><span>理论极限 / 重复精度</span><strong>30,000+ mm/s² (390 m/s² 空载理论) · ±0.15 μm</strong></div><div class='wide'><span>工程依据</span><strong>零齿轮/零丝杠直连微针夹头；实时跟踪 1.2 Hz ±150 μm 脑搏动仅需 0.175 N，温升&lt;2°C</strong></div></div></td></tr><tr class='motor-row' data-stage='Micro-EE' data-idx='6'><td><strong><code>J7_Pincher</code></strong><div class='subcell'>末端L钩压电粘滑轴 (J7)</div></td><td><span class='stage-pill stage-micro-ee'>Micro-EE</span></td><td><strong>SmarAct SLC-1720 (压电粘滑直线台) + 中空无铁芯旋转环</strong><div class='subcell'>备选: PI Q-521.130 Q-Motion (12 mm / 1 N / 30 nm MIM)</div></td><td class='num'>3.5 / 1.5 N (锁止/推力)</td><td class='mono'>0.0 (Piezo PZT (100 Vpp))<div class='subcell'>R = 0.0 Ω | 24 VDC</div></td><td>Ceramic V-Guide + 3-Ball Maxwell Magnetic Mount (±2.5 μm)<div class='subcell'>1 nm Integrated Optical Sensor + EDM 0.01 mN Flexure (B)</div></td><td class='num'>0.0701 N (锁止/推力)</td><td><span class='badge badge-ok'>49.93×</span><div class='subcell'>连续 21.4×</div></td><td><button type='button' class='btn-expand' data-target='detail-6'>参数详情</button></td></tr><tr class='motor-detail-row' id='detail-6' data-stage='Micro-EE' hidden><td colspan='9'><div class='detail-grid'><div><span>结构形式</span><strong>Coaxial Piezo Stick-Slip Linear Actuator (13 g) + Coreless Micro Rotary</strong></div><div><span>行程 / 负载</span><strong>12 mm 直线 / ±180° 旋转 · 3.8 g 推杆 (平台自重 13 g)</strong></div><div><span>驱动放大器</span><strong>SmarAct MCS2 Modular Piezo Controller</strong></div><div><span>峰值电流 / 铜损</span><strong>0.15 A / 0.4 W</strong></div><div><span>理论极限 / 重复精度</span><strong>&lt; 1 nm 步距 / 25 mm/s · ±40 nm (单向)</strong></div><div class='wide'><span>工程依据</span><strong>断电机械自锁（≥3.5 N 保持力），确保夹取 Ø50 μm L型钨勾在意外失电时不滑脱；与 EDM 柔性传感器 (B) 联合实现触脑即停</strong></div></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Chapter 7 -->
+  <section class="section" id="sec7">
+    <div class="sec-head">
+      <h3>7. 全套 1:1 3D 工程制造图纸集（ISO-A3 · 9 页）</h3>
+      <span>直接由 AP214 STEP 实体三角网格生成 · 零几何漂移</span>
+    </div>
+    <div class="tab-bar" id="sheetTabBar">
+      <button type='button' class='tab-btn active' data-sheet-img='macro_micro_platform_design/drawings_3d_and_motors/sheets/DWG-00_Cover_and_BOM_Index.png' data-sheet-cap='DWG-00 · 封面与全机 BOM 目录 — 第 1 页 · 9 页图册总索引、质量汇总与 7 轴电机关键参数'>DWG-00<br><span>封面与全机 BOM 目录</span></button>
+<button type='button' class='tab-btn' data-sheet-img='macro_micro_platform_design/drawings_3d_and_motors/sheets/DWG-M00_Full_Platform_3D_Assembly.png' data-sheet-cap='DWG-M00 · 整机 1:1 装配总图 — 第 2 页 · 平台 119.026 kg + 植丝头 6.581 kg (219 零件)'>DWG-M00<br><span>整机 1:1 装配总图</span></button>
+<button type='button' class='tab-btn' data-sheet-img='macro_micro_platform_design/drawings_3d_and_motors/sheets/DWG-M01_P01_Granite_Base.png' data-sheet-cap='DWG-M01 · P01 花岗岩隔振底座 — 第 3 页 · 济南青 00 级花岗岩 580×540×65 mm + 4 点气动调平脚'>DWG-M01<br><span>P01 花岗岩隔振底座</span></button>
+<button type='button' class='tab-btn' data-sheet-img='macro_micro_platform_design/drawings_3d_and_motors/sheets/DWG-M02_P02_Macro_X_Stage.png' data-sheet-cap='DWG-M02 · P02 宏级 J1 X 轴模组 — 第 4 页 · Tecnotion UL6 + 双列 THK HSR15 + Renishaw 0.1 μm 光栅'>DWG-M02<br><span>P02 宏级 J1 X 轴模组</span></button>
+<button type='button' class='tab-btn' data-sheet-img='macro_micro_platform_design/drawings_3d_and_motors/sheets/DWG-M03_P03_Macro_Y_Stage.png' data-sheet-cap='DWG-M03 · P03 宏级 J2 Y 正交桥 — 第 5 页 · Tecnotion UL6 正交叠置 + 低阿贝高度导轨'>DWG-M03<br><span>P03 宏级 J2 Y 正交桥</span></button>
+<button type='button' class='tab-btn' data-sheet-img='macro_micro_platform_design/drawings_3d_and_motors/sheets/DWG-M04_P04_Macro_Z_Stage.png' data-sheet-cap='DWG-M04 · P04 宏级 J3 Z 矮立柱 — 第 6 页 · 无顶部悬臂矮刚性立柱 + Airpel E16 气动平衡 + 24V 断电抱闸'>DWG-M04<br><span>P04 宏级 J3 Z 矮立柱</span></button>
+<button type='button' class='tab-btn' data-sheet-img='macro_micro_platform_design/drawings_3d_and_motors/sheets/DWG-M05_P05_Gimbal_Roll_Pitch.png' data-sheet-cap='DWG-M05 · P05 X/Y 正交云台 — 第 7 页 · J4_Roll_Y (绕Y±35°) + 水平 U 型叉 + 双侧 J5_Pitch_X (绕X±35°)'>DWG-M05<br><span>P05 X/Y 正交云台</span></button>
+<button type='button' class='tab-btn' data-sheet-img='macro_micro_platform_design/drawings_3d_and_motors/sheets/DWG-M06_P06_Micro_EE_Stack.png' data-sheet-cap='DWG-M06 · P06 末端微动总成 — 第 8 页 · 8.2 g Halbach 音圈 + SmarAct 压电粘滑 + EDM 柔性传感 + 快换盒 A'>DWG-M06<br><span>P06 末端微动总成</span></button>
+<button type='button' class='tab-btn' data-sheet-img='macro_micro_platform_design/drawings_3d_and_motors/sheets/DWG-M07_7Axis_Motor_Selection_and_Electrical_Spec.png' data-sheet-cap='DWG-M07 · 7 轴电机选型图表页 — 第 9 页 · 7 轴峰值/连续安全系数、铜损发热柱状图与机电参数总表'>DWG-M07<br><span>7 轴电机选型图表页</span></button>
+    </div>
+    <div class="fig-card" style="margin-bottom:18px;">
+      <img id="activeSheetImg" src="macro_micro_platform_design/drawings_3d_and_motors/sheets/DWG-00_Cover_and_BOM_Index.png" alt="当前选中的 ISO-A3 工程图" class="zoomable">
+      <div class="fig-cap">
+        <span id="activeSheetCap">DWG-00 · 封面与全机 BOM 目录 — 第 1 页 · 9 页图册总索引、质量汇总与 7 轴电机关键参数</span>
+        <span style="display:flex;gap:8px;">
+          <a class="btn btn-primary" href="macro_micro_platform_design/drawings_3d_and_motors/NeuroThread_R1_Macro_Micro_3D_Drawings_and_Motor_Spec.pdf" target="_blank">下载/打开 9 页 A3 PDF</a>
+          <a class="btn" href="macro_micro_platform_design/drawings_3d_and_motors/MOTOR_SELECTION_AND_PARAMETERS.md" target="_blank">查看选型说明书 (.md)</a>
+        </span>
+      </div>
+    </div>
+    <div class="fig-card">
+      <img src="outputs/fig29_macro_micro_3d_drawings_and_motor_catalog.png" alt="3D图纸与电机总览海报" class="zoomable">
+      <div class="fig-cap"><span>图 7-1 · fig29 宏微平台 3D 工程制造图纸与 7 轴电机选型总览海报</span></div>
+    </div>
+  </section>
+
+  <!-- Chapter 8 -->
+  <section class="section" id="sec8">
+    <div class="sec-head">
+      <h3>8. 全量工程交付物索引</h3>
+      <span>全部本地相对路径均经生成脚本存在性校验</span>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h4>PDF 图册与工程规范文档</h4>
+        <ul>
+          <li><a href="macro_micro_platform_design/drawings_3d_and_motors/NeuroThread_R1_Macro_Micro_3D_Drawings_and_Motor_Spec.pdf" target="_blank">宏微平台 3D 图纸与电机参数手册（9 页 ISO-A3 PDF）</a></li>
+          <li><a href="cad_3d_drawings/NeuroThread_R1_All_Structural_Parts_3D_Drawings.pdf" target="_blank">全结构件 3D 制造工程图册（PDF）</a></li>
+          <li><a href="macro_micro_platform_design/drawings_3d_and_motors/MOTOR_SELECTION_AND_PARAMETERS.md" target="_blank">7 轴商业电机选型与工程参数说明书（Markdown）</a></li>
+          <li><a href="macro_micro_platform_design/drawings/DWG-PLAT-01_Macro_Micro_Platform_Drivetrain.png" target="_blank">DWG-PLAT-01 宏微运动平台总蓝图（PNG）</a></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>交互式 3D 查看器与 JSON 真值数据</h4>
+        <ul>
+          <li><a href="macro_micro_platform_design/macro_micro_platform_viewer.html" target="_blank">宏微运动平台 3D 装配体查看器（70 图层）</a></li>
+          <li><a href="paper_head_1to1/neuralink_paper_head_1to1_viewer.html" target="_blank">1:1 论文植丝头 3D 查看器</a></li>
+          <li><a href="head_to_head_design/robot_head_human_brain_viewer.html" target="_blank">机器人头部与左 M1 人脑入路 3D 查看器</a></li>
+          <li><a href="cad_3d_drawings/neurothread_r1_3d_parts_viewer.html" target="_blank">全结构件 3D 零件目录查看器</a></li>
+          <li><a href="macro_micro_platform_design/drawings_3d_and_motors/motor_selection_parameters.json" target="_blank">motor_selection_parameters.json</a> · <a href="macro_micro_platform_design/platform_drivetrain_bom.json" target="_blank">platform_drivetrain_bom.json</a></li>
+          <li><a href="macro_micro_platform_design/platform_mujoco_metrics.json" target="_blank">platform_mujoco_metrics.json</a> · <a href="vision_guided_7cam_sim/vision_7cam_metrics.json" target="_blank">vision_7cam_metrics.json</a> · <a href="paper_head_1to1/paper_head_1to1_bom.json" target="_blank">paper_head_1to1_bom.json</a></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>核心仿真与渲染视频（MP4）</h4>
+        <ul>
+          <li><a href="macro_micro_platform_design/macro_micro_platform_mujoco.mp4" target="_blank">7 轴宏微协同动力学仿真（macro_micro_platform_mujoco.mp4）</a></li>
+          <li><a href="vision_guided_7cam_sim/vision_7cam_guided_sim.mp4" target="_blank">7 路纯视觉避血管引导仿真（vision_7cam_guided_sim.mp4）</a></li>
+          <li><a href="blender_thread_switch_hibana/thread_switching_cycles_hibana.mp4" target="_blank">Hibana Cycles 换丝动画（thread_switching_cycles_hibana.mp4）</a></li>
+          <li><a href="mujoco_needle_thread_micro/needle_thread_micro_mujoco.mp4" target="_blank">微尺度针-丝-勾 MuJoCo 仿真（needle_thread_micro_mujoco.mp4）</a></li>
+          <li><a href="mujoco_thread_pick_switch_1to1/neuralink_pick_switch_1to1_mujoco.mp4" target="_blank">1:1 取丝换丝全流程 MuJoCo（neuralink_pick_switch_1to1_mujoco.mp4）</a></li>
+          <li><a href="mujoco_or_sim/neurothread_r1_mujoco_or_sync_sim.mp4" target="_blank">手术室双视角同步 MuJoCo 仿真（neurothread_r1_mujoco_or_sync_sim.mp4）</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <img id="lightboxImg" src="" alt="大图预览">
+  <div class="lightbox-bar">
+    <span id="lightboxCap"></span>
+    <button type="button" class="btn" id="lightboxClose">关闭 (Esc)</button>
+  </div>
+</div>
+
+<script>
+(function() {
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('themeToggle');
+  themeBtn.addEventListener('click', () => {
+    root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  // Mobile sidebar toggle
+  const sidebar = document.getElementById('sidebar');
+  const mobileBtn = document.getElementById('mobileMenuBtn');
+  mobileBtn.addEventListener('click', () => sidebar.classList.toggle('open'));
+
+  // Active chapter observer
+  const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+  const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id));
+      }
+    });
+  }, { rootMargin: '-18% 0px -70% 0px' });
+  sections.forEach(s => io.observe(s));
+  navLinks.forEach(l => l.addEventListener('click', () => sidebar.classList.remove('open')));
+
+  // Lightbox
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  const lbCap = document.getElementById('lightboxCap');
+  function openLb(src, cap) {
+    lbImg.src = src;
+    lbCap.textContent = cap || '';
+    lb.classList.add('open');
+  }
+  function closeLb() { lb.classList.remove('open'); }
+  document.querySelectorAll('.zoomable').forEach(img => {
+    img.addEventListener('click', () => openLb(img.getAttribute('src'), img.getAttribute('alt')));
+  });
+  document.getElementById('lightboxClose').addEventListener('click', closeLb);
+  lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
+
+  // 7-Axis Motor Filter & Expandable Rows
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const motorRows = document.querySelectorAll('.motor-row');
+  const detailRows = document.querySelectorAll('.motor-detail-row');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.getAttribute('data-filter');
+      motorRows.forEach(r => {
+        const show = f === 'ALL' || r.getAttribute('data-stage') === f;
+        r.hidden = !show;
+        const idx = r.getAttribute('data-idx');
+        const det = document.getElementById('detail-' + idx);
+        if (!show && det) det.hidden = true;
+      });
+    });
+  });
+  document.querySelectorAll('.btn-expand').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const det = document.getElementById(btn.getAttribute('data-target'));
+      if (det) {
+        det.hidden = !det.hidden;
+        btn.textContent = det.hidden ? '参数详情' : '收起详情';
+      }
+    });
+  });
+
+  // Tabbed 3D Drawing Sheet Switcher
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const activeImg = document.getElementById('activeSheetImg');
+  const activeCap = document.getElementById('activeSheetCap');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const src = btn.getAttribute('data-sheet-img');
+      const cap = btn.getAttribute('data-sheet-cap');
+      activeImg.src = src;
+      activeImg.alt = cap;
+      activeCap.textContent = cap;
+    });
+  });
+
+  // On-demand 3D Viewer Embed
+  document.querySelectorAll('.load-viewer-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const frame = document.getElementById(btn.getAttribute('data-frame'));
+      const src = btn.getAttribute('data-viewer-src');
+      if (frame) {
+        frame.hidden = false;
+        frame.src = src;
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

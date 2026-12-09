@@ -1,0 +1,275 @@
+<mujoco model="needle_thread_micro_100x">
+  <compiler angle="radian" meshdir="meshes" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 0" integrator="implicitfast"/>
+
+  <visual>
+    <global offwidth="1920" offheight="1080" fovy="40"/>
+    <quality shadowsize="4096"/>
+    <headlight ambient="0.32 0.34 0.38" diffuse="0.58 0.60 0.64" specular="0.40 0.40 0.40"/>
+    <rgba haze="0.02 0.04 0.08 1"/>
+  </visual>
+
+  <asset>
+    <material name="mat_needle" rgba="0.88 0.91 0.96 1.0" specular="0.98" shininess="0.95"/>
+    <material name="mat_pincher" rgba="0.98 0.68 0.20 1.0" specular="0.90" shininess="0.85"/>
+    <material name="mat_thread" rgba="0.90 0.72 0.22 1.0" specular="0.80" shininess="0.80"/>
+    <material name="mat_gold" rgba="1.0 0.86 0.26 1.0" specular="0.95" shininess="0.90"/>
+    <material name="mat_artery" rgba="0.84 0.06 0.06 1.0" specular="0.60" shininess="0.70"/>
+    <material name="mat_parylene" rgba="0.52 0.76 0.96 0.36" specular="0.75" shininess="0.80"/>
+    <material name="mat_brain_transp" rgba="0.88 0.52 0.52 0.34" specular="0.45" shininess="0.55"/>
+
+    <mesh name="m_needle" file="micro_beveled_needle.stl"/>
+    <mesh name="m_pincher" file="micro_l_pincher.stl"/>
+    <mesh name="m_hollow_loop" file="micro_hollow_loop.stl"/>
+    <mesh name="m_arteries" file="micro_pial_arteries.stl"/>
+  </asset>
+
+  <worldbody>
+    <light name="rim_light_L" pos="-0.6 -0.8 0.8" dir="0.45 0.60 -0.50" diffuse="0.55 0.56 0.58" specular="0.45 0.45 0.45" cutoff="65"/>
+    <light name="rim_light_R" pos="0.8 -0.6 0.6" dir="-0.55 0.45 -0.45" diffuse="0.35 0.38 0.45" specular="0.30 0.30 0.30" cutoff="75"/>
+    <light name="led_wave_spot" pos="0.0 0.0 0.55" dir="0.0 0.0 -1.0" diffuse="0.45 0.22 0.96" specular="0.35 0.35 0.35" cutoff="45"/>
+
+    <!-- Minimal Optical Microscope Macro Camera (ONLY Needle + Threads + Carrier + Translucent Cortex) -->
+    <camera name="cam_macro_side" pos="0.0400 -0.7800 0.2200" quat="0.814589 0.580039 0.000000 0.000000" fovy="38"/>
+
+    <!-- Dynamic 5x Tip-Following Microscope Camera Rig -->
+    <body name="tip_cam_rig" mocap="true" pos="0 0 0">
+      <camera name="cam_tip_follow" pos="-0.0350 -0.1150 0.0550" quat="0.809873 0.563575 -0.092963 -0.133590" fovy="34"/>
+    </body>
+
+    <!-- Minimal Semi-Transparent Cortical Tissue Slab + Branching Pial Arteries (Right side x in [-0.04, +0.44]) -->
+    <geom name="cortex_top_pia" type="box" pos="0.20 0.0 -0.002" size="0.24 0.14 0.002" rgba="0.92 0.60 0.60 0.22" contype="0" conaffinity="0"/>
+    <geom name="cortex_cutaway_slab" type="box" pos="0.20 0.0 -0.220" size="0.24 0.14 0.220" material="mat_brain_transp" contype="0" conaffinity="0"/>
+    <geom name="g_pial_arteries" type="mesh" mesh="m_arteries" material="mat_artery" contype="0" conaffinity="0"/>
+
+    <!-- Minimal Translucent Parylene-C Carrier Film Strip (Left side x in [-0.38, -0.10]) -->
+    <geom name="parylene_strip" type="box" pos="-0.24 0.0 0.019" size="0.14 0.12 0.002" material="mat_parylene" contype="0" conaffinity="0"/>
+    <geom type="box" pos="-0.255 -0.0650 0.0228" size="0.115 0.0014 0.0006" rgba="0.72 0.84 0.96 0.45" contype="0" conaffinity="0"/>
+    <geom type="box" pos="-0.255 0.0000 0.0228" size="0.115 0.0014 0.0006" rgba="0.72 0.84 0.96 0.45" contype="0" conaffinity="0"/>
+    <geom type="box" pos="-0.255 0.0650 0.0228" size="0.115 0.0014 0.0006" rgba="0.72 0.84 0.96 0.45" contype="0" conaffinity="0"/>
+
+    <!-- 3 Parallel Flexible Threads + Real Open Hollow Loops -->
+    <body name="thr_1_s0" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_1_s1" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_1_s2" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_1_s3" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_1_s4" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_1_s5" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_1_s6" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_1_s7" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_1_s8" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_1_s9" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_1_s10" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_1_s11" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_1_s12" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_1_s13" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_1_s14" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_1_s15" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_1_s16" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_1_s17" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_1_pad0" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0020 0.0032" material="mat_gold" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_1_pad1" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0020 0.0032" material="mat_gold" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_1_pad2" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0020 0.0032" material="mat_gold" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_1_loop" mocap="true" pos="0 0 -5">
+      <geom type="mesh" mesh="m_hollow_loop" material="mat_gold" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_2_s0" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_2_s1" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_2_s2" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_2_s3" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_2_s4" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_2_s5" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_2_s6" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_2_s7" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_2_s8" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_2_s9" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_2_s10" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_2_s11" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_2_s12" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_2_s13" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_2_s14" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_2_s15" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_2_s16" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_2_s17" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_2_pad0" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0020 0.0032" material="mat_gold" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_2_pad1" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0020 0.0032" material="mat_gold" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_2_pad2" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0020 0.0032" material="mat_gold" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_2_loop" mocap="true" pos="0 0 -5">
+      <geom type="mesh" mesh="m_hollow_loop" material="mat_gold" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_3_s0" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_3_s1" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_3_s2" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_3_s3" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_3_s4" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_3_s5" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_3_s6" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_3_s7" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_3_s8" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_3_s9" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_3_s10" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_3_s11" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_3_s12" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_3_s13" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_3_s14" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_3_s15" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_3_s16" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_3_s17" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0015 0.010" material="mat_thread" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_3_pad0" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0020 0.0032" material="mat_gold" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_3_pad1" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0020 0.0032" material="mat_gold" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_3_pad2" mocap="true" pos="0 0 -5">
+      <geom type="capsule" size="0.0020 0.0032" material="mat_gold" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_3_loop" mocap="true" pos="0 0 -5">
+      <geom type="mesh" mesh="m_hollow_loop" material="mat_gold" contype="0" conaffinity="0"/>
+    </body>
+
+    <!-- STRICTLY ONLY Micro-Needle + 90-deg L-Bent Pincher Motion Assembly -->
+    <body name="micro_needle_stage" pos="-0.155 -0.065 0.0">
+      <inertial pos="0 0 0.15" mass="0.01" diaginertia="1e-5 1e-5 1e-5"/>
+      <joint name="stage_x" type="slide" axis="1 0 0" range="-0.15 0.65" damping="0.5"/>
+      <joint name="stage_y" type="slide" axis="0 1 0" range="-0.20 0.25" damping="0.5"/>
+      <joint name="stage_z" type="slide" axis="0 0 1" range="-0.15 0.35" damping="0.5"/>
+
+      <!-- J6: Beveled W-25Re Micro-Needle w/ Engagement Notch -->
+      <body name="needle_j6" pos="0 0 0">
+        <inertial pos="0 0 0.1" mass="0.002" diaginertia="1e-6 1e-6 1e-6"/>
+        <joint name="j6_needle" type="slide" axis="0 0 -1" range="-0.20 0.50" damping="0.2"/>
+        <geom type="mesh" mesh="m_needle" material="mat_needle" contype="0" conaffinity="0"/>
+        <site name="needle_tip" pos="0 0 0" size="0.001" rgba="1 0 0 0"/>
+        <site name="needle_notch" pos="0.001 0 0.013" size="0.001" rgba="0 1 0 0"/>
+      </body>
+
+      <!-- J7: Independent 90-deg L-Bent Tungsten Pincher -->
+      <body name="pincher_j7" pos="0 0 0">
+        <inertial pos="0.011 0 0.1" mass="0.001" diaginertia="1e-6 1e-6 1e-6"/>
+        <joint name="j7_pincher" type="slide" axis="0 0 -1" range="-0.25 0.30" damping="0.2"/>
+        <geom type="mesh" mesh="m_pincher" material="mat_pincher" contype="0" conaffinity="0"/>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

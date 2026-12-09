@@ -1,0 +1,155 @@
+<mujoco model="robot_head_human_brain_only">
+  <compiler angle="radian" meshdir="meshes" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 0" integrator="implicitfast"/>
+
+  <visual>
+    <global offwidth="1280" offheight="720" fovy="44"/>
+    <quality shadowsize="4096"/>
+    <headlight ambient="0.28 0.30 0.34" diffuse="0.58 0.60 0.62" specular="0.30 0.30 0.30"/>
+    <rgba haze="0.04 0.06 0.09 1"/>
+  </visual>
+
+  <asset>
+    <material name="mat_floor" rgba="0.055 0.065 0.085 1.0" specular="0.12" shininess="0.15"/>
+    <material name="mat_scalp" rgba="0.78 0.60 0.52 1.0" specular="0.12" shininess="0.18"/>
+    <material name="mat_skull" rgba="0.86 0.80 0.69 1.0" specular="0.10" shininess="0.15"/>
+    <material name="mat_dura" rgba="0.88 0.85 0.81 1.0" specular="0.30" shininess="0.40"/>
+    <material name="mat_brain" rgba="0.80 0.50 0.48 1.0" specular="0.45" shininess="0.58"/>
+    <material name="mat_artery" rgba="0.78 0.04 0.04 1.0" specular="0.55" shininess="0.65"/>
+    <material name="mat_vein" rgba="0.14 0.07 0.25 1.0" specular="0.50" shininess="0.60"/>
+    <material name="mat_cnc_al" rgba="0.70 0.72 0.76 1.0" specular="0.80" shininess="0.75"/>
+    <material name="mat_silver_led" rgba="0.86 0.88 0.90 1.0" specular="0.90" shininess="0.85"/>
+    <material name="mat_white_delrin" rgba="0.92 0.92 0.91 1.0" specular="0.30" shininess="0.40"/>
+    <material name="mat_black_anod" rgba="0.07 0.08 0.10 1.0" specular="0.55" shininess="0.60"/>
+    <material name="mat_blue_cam" rgba="0.12 0.38 0.72 1.0" specular="0.65" shininess="0.65"/>
+    <material name="mat_dark_cart" rgba="0.16 0.18 0.21 1.0" specular="0.60" shininess="0.65"/>
+    <material name="mat_stainless" rgba="0.88 0.90 0.92 1.0" specular="0.92" shininess="0.90"/>
+    <material name="mat_kapton" rgba="0.78 0.36 0.06 1.0" specular="0.50" shininess="0.55"/>
+    <material name="mat_chain" rgba="0.09 0.10 0.12 1.0" specular="0.20" shininess="0.25"/>
+    <material name="mat_glass" rgba="0.20 0.65 0.56 0.68" specular="0.95" shininess="0.95"/>
+    <material name="mat_green_led" rgba="0.12 0.98 0.40 1.0" emission="0.95" specular="0.2"/>
+
+    <mesh name="m_scalp" file="human_head_scalp_open.stl"/>
+    <mesh name="m_skull" file="skull_vault_open.stl"/>
+    <mesh name="m_dura" file="dura_collar.stl"/>
+    <mesh name="m_brain" file="human_brain_cortex.stl"/>
+    <mesh name="m_arteries" file="brain_pial_arteries.stl"/>
+    <mesh name="m_veins" file="brain_pial_veins.stl"/>
+
+    <mesh name="h_cnc_al" file="head_mat_cnc_aluminum.stl"/>
+    <mesh name="h_silver_led" file="head_mat_silver_led_barrels.stl"/>
+    <mesh name="h_white_delrin" file="head_mat_white_delrin.stl"/>
+    <mesh name="h_black_anod" file="head_mat_black_anodized.stl"/>
+    <mesh name="h_blue_cam" file="head_mat_blue_camera_accent.stl"/>
+    <mesh name="h_stainless" file="head_mat_stainless_steel.stl"/>
+    <mesh name="h_kapton" file="head_mat_kapton_fpc.stl"/>
+    <mesh name="h_chain" file="head_mat_black_cable_chain.stl"/>
+    <mesh name="h_glass" file="head_mat_optical_glass.stl"/>
+    <mesh name="h_emitters" file="head_mat_led_emitters.stl"/>
+    <mesh name="h_cart_plate" file="head_cart_plate.stl"/>
+    <mesh name="h_cart_needle" file="head_cart_needle.stl"/>
+  </asset>
+
+  <worldbody>
+    <light name="key_light" pos="-0.65 -0.95 0.55" dir="0.45 0.65 -0.40" diffuse="0.55 0.54 0.52" specular="0.25 0.25 0.25" cutoff="60"/>
+    <light name="fill_light" pos="0.75 -0.75 0.35" dir="-0.55 0.55 -0.25" diffuse="0.32 0.34 0.38" specular="0.15 0.15 0.15" cutoff="75"/>
+    <light name="led_525nm_spot" pos="0.0882 -0.0252 0.1791" dir="-0.4384 0.1251 -0.8900" diffuse="0.16 0.48 0.24" specular="0.22 0.38 0.25" cutoff="28"/>
+
+    <!-- Minimal Matte Studio Floor underneath neck bust Z = -0.156 m -->
+    <geom name="studio_floor" type="plane" pos="0 0 -0.156" size="2 2 0.02" material="mat_floor" contype="0" conaffinity="0"/>
+
+    <!-- Cameras: 3/4 Full Pair & Macro Ø23 mm Craniotomy -->
+    <camera name="cam_pair_34" pos="-0.56 -1.22 0.28" quat="0.726004 0.648176 -0.153014 -0.171386" fovy="40"/>
+    <camera name="cam_macro_open" pos="0.0283 -0.1153 0.1593" quat="0.910486 0.413016 -0.008592 -0.018942" fovy="38"/>
+
+    <!-- ENTITY 1: Anatomical Human Head, Ø23.0 mm Skull Opening, Folded Cortex & Vessels -->
+    <body name="human_head_assembly" pos="0 0 0">
+      <geom name="g_scalp" type="mesh" mesh="m_scalp" material="mat_scalp" contype="0" conaffinity="0"/>
+      <geom name="g_skull" type="mesh" mesh="m_skull" material="mat_skull" contype="0" conaffinity="0"/>
+      <geom name="g_dura" type="mesh" mesh="m_dura" material="mat_dura" contype="0" conaffinity="0"/>
+      <geom name="g_brain" type="mesh" mesh="m_brain" material="mat_brain" contype="0" conaffinity="0"/>
+      <geom name="g_arteries" type="mesh" mesh="m_arteries" material="mat_artery" contype="0" conaffinity="0"/>
+      <geom name="g_veins" type="mesh" mesh="m_veins" material="mat_vein" contype="0" conaffinity="0"/>
+      <site name="cortex_center_site" pos="0.030953 -0.008832 0.062846" size="0.001" rgba="0 1 0 0"/>
+    </body>
+
+    <!-- Staged / Implanted Flexible Threads -->
+    <body name="thr_1_s0" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00024 0.0018" rgba="0.88 0.78 0.48 0.96" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_1_s1" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00024 0.0018" rgba="0.88 0.78 0.48 0.96" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_1_s2" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00024 0.0018" rgba="0.88 0.78 0.48 0.96" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_1_s3" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00024 0.0018" rgba="0.88 0.78 0.48 0.96" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_2_s0" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00024 0.0018" rgba="0.88 0.78 0.48 0.96" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_2_s1" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00024 0.0018" rgba="0.88 0.78 0.48 0.96" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_2_s2" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00024 0.0018" rgba="0.88 0.78 0.48 0.96" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_2_s3" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00024 0.0018" rgba="0.88 0.78 0.48 0.96" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_3_s0" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00024 0.0018" rgba="0.88 0.78 0.48 0.96" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_3_s1" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00024 0.0018" rgba="0.88 0.78 0.48 0.96" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_3_s2" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00024 0.0018" rgba="0.88 0.78 0.48 0.96" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_3_s3" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00024 0.0018" rgba="0.88 0.78 0.48 0.96" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_4_s0" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00024 0.0018" rgba="0.88 0.78 0.48 0.96" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_4_s1" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00024 0.0018" rgba="0.88 0.78 0.48 0.96" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_4_s2" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00024 0.0018" rgba="0.88 0.78 0.48 0.96" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_4_s3" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00024 0.0018" rgba="0.88 0.78 0.48 0.96" contype="0" conaffinity="0"/>
+    </body>
+
+    <!-- ENTITY 2: 1:1 Neuralink JMIR 2019 Paper Robot Inserter Head ONLY (Zero Markers) -->
+    <body name="robot_head_stage" pos="0.040597 -0.011584 0.082427" quat="0.972019 0.061034 0.226388 -0.014215">
+      <inertial pos="0 0 0.15" mass="6.58" diaginertia="0.05 0.05 0.04"/>
+      <joint name="j1_x" type="slide" axis="1 0 0" range="-0.020 0.020" damping="1.5"/>
+      <joint name="j2_y" type="slide" axis="0 1 0" range="-0.020 0.020" damping="1.5"/>
+      <joint name="j3_z" type="slide" axis="0 0 1" range="-0.025 0.025" damping="1.5"/>
+      <joint name="j4_yaw" type="hinge" axis="0 0 1" range="-0.40 0.40" damping="0.6"/>
+      <joint name="j5_pitch" type="hinge" axis="0 1 0" range="-0.25 0.25" damping="0.6"/>
+
+      <geom type="mesh" mesh="h_cnc_al" material="mat_cnc_al" contype="0" conaffinity="0"/>
+      <geom type="mesh" mesh="h_silver_led" material="mat_silver_led" contype="0" conaffinity="0"/>
+      <geom type="mesh" mesh="h_white_delrin" material="mat_white_delrin" contype="0" conaffinity="0"/>
+      <geom type="mesh" mesh="h_black_anod" material="mat_black_anod" contype="0" conaffinity="0"/>
+      <geom type="mesh" mesh="h_blue_cam" material="mat_blue_cam" contype="0" conaffinity="0"/>
+      <geom type="mesh" mesh="h_stainless" material="mat_stainless" contype="0" conaffinity="0"/>
+      <geom type="mesh" mesh="h_kapton" material="mat_kapton" contype="0" conaffinity="0"/>
+      <geom type="mesh" mesh="h_chain" material="mat_chain" contype="0" conaffinity="0"/>
+      <geom type="mesh" mesh="h_glass" material="mat_glass" contype="0" conaffinity="0"/>
+      <geom type="mesh" mesh="h_emitters" material="mat_green_led" contype="0" conaffinity="0"/>
+
+      <body name="cartridge_j6" pos="0 0 0">
+        <inertial pos="0 0 0.015" mass="0.0041" diaginertia="1e-7 1e-7 1e-7"/>
+        <joint name="j6_needle" type="slide" axis="0 0 -1" range="-0.015 0.015" damping="0.3"/>
+        <geom type="mesh" mesh="h_cart_plate" material="mat_dark_cart" contype="0" conaffinity="0"/>
+        <geom type="mesh" mesh="h_cart_needle" material="mat_stainless" contype="0" conaffinity="0"/>
+        <site name="needle_tip" pos="0 0 0" size="0.0005" rgba="1 0.2 0.2 0"/>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

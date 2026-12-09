@@ -1,0 +1,225 @@
+{
+  "design_scope": "Strict Head-to-Head Pair ONLY: 1:1 Neuralink JMIR 2019 Paper Inserter Head + 1:1 Anatomical Human Head & Brain with Ø23.0 mm Left M1 Craniotomy (Zero Cart/Bed/Drape/Markers)",
+  "world_frame": "+X = Patient Left, -Y = Anterior (Face/Nose), +Z = Superior (Vertex), Base Neck Cut Z = -0.155 m",
+  "open_normal": [
+    0.438371,
+    -0.125088,
+    0.890047
+  ],
+  "u_tan": [
+    0.897093,
+    0.0,
+    -0.441842
+  ],
+  "v_tan": [
+    0.055269,
+    0.992146,
+    0.112216
+  ],
+  "R_head_3x3": [
+    [
+      0.897093,
+      0.055269,
+      0.438371
+    ],
+    [
+      0.0,
+      0.992146,
+      -0.125088
+    ],
+    [
+      -0.441842,
+      0.112216,
+      0.890047
+    ]
+  ],
+  "quat_wxyz": [
+    0.972019,
+    0.061034,
+    0.226388,
+    -0.014215
+  ],
+  "normal_tilt_lateral_deg": 26.0,
+  "normal_tilt_anterior_deg": 8.0,
+  "scalp_window_diameter_mm": 32.0,
+  "craniotomy_diameter_mm": 23.0,
+  "dural_aperture_diameter_mm": 21.6,
+  "bone_thickness_mm": 7.5,
+  "open_outer_center_m": [
+    0.035594,
+    -0.010157,
+    0.072268
+  ],
+  "open_inner_center_m": [
+    0.032306,
+    -0.009218,
+    0.065592
+  ],
+  "cortex_center_m": [
+    0.030953,
+    -0.008832,
+    0.062846
+  ],
+  "tip_hover_m": [
+    0.040597,
+    -0.011584,
+    0.082427
+  ],
+  "tip_standoff_above_cortex_mm": 22.0,
+  "min_robot_to_head_clearance_mm": 15.46,
+  "raw_surface_distance_mm": 15.46,
+  "max_peripheral_penetration_mm": -22.57,
+  "mesh_triangles": {
+    "human_head_scalp_open": 26162,
+    "skull_vault_open": 16128,
+    "human_brain_cortex": 64448,
+    "brain_pial_arteries": 12096,
+    "brain_pial_veins": 5376
+  },
+  "thread_targets": [
+    {
+      "index": 1,
+      "uv_mm": [
+        -5.8,
+        1.2
+      ],
+      "surface_xyz_m": [
+        0.025988,
+        -0.007651,
+        0.06399
+      ],
+      "deep_xyz_m": [
+        0.024454,
+        -0.007213,
+        0.060874
+      ],
+      "vessel_clearance_um": 1962.3
+    },
+    {
+      "index": 2,
+      "uv_mm": [
+        -2.2,
+        0.4
+      ],
+      "surface_xyz_m": [
+        0.028917,
+        -0.008389,
+        0.062993
+      ],
+      "deep_xyz_m": [
+        0.027383,
+        -0.007951,
+        0.059877
+      ],
+      "vessel_clearance_um": 2074.5
+    },
+    {
+      "index": 3,
+      "uv_mm": [
+        2.8,
+        5.6
+      ],
+      "surface_xyz_m": [
+        0.032906,
+        -0.003931,
+        0.061372
+      ],
+      "deep_xyz_m": [
+        0.031371,
+        -0.003493,
+        0.058256
+      ],
+      "vessel_clearance_um": 2319.2
+    },
+    {
+      "index": 4,
+      "uv_mm": [
+        6.4,
+        4.8
+      ],
+      "surface_xyz_m": [
+        0.034933,
+        -0.004515,
+        0.058729
+      ],
+      "deep_xyz_m": [
+        0.033399,
+        -0.004077,
+        0.055614
+      ],
+      "vessel_clearance_um": 1875.3
+    },
+    {
+      "index": 5,
+      "uv_mm": [
+        -5.5,
+        -1.5
+      ],
+      "surface_xyz_m": [
+        0.026535,
+        -0.01011,
+        0.064699
+      ],
+      "deep_xyz_m": [
+        0.025001,
+        -0.009673,
+        0.061584
+      ],
+      "vessel_clearance_um": 1542.7
+    },
+    {
+      "index": 6,
+      "uv_mm": [
+        -1.8,
+        -1.8
+      ],
+      "surface_xyz_m": [
+        0.029532,
+        -0.010411,
+        0.063512
+      ],
+      "deep_xyz_m": [
+        0.027997,
+        -0.009973,
+        0.060397
+      ],
+      "vessel_clearance_um": 1242.1
+    },
+    {
+      "index": 7,
+      "uv_mm": [
+        3.2,
+        -1.2
+      ],
+      "surface_xyz_m": [
+        0.033097,
+        -0.009781,
+        0.060953
+      ],
+      "deep_xyz_m": [
+        0.031563,
+        -0.009343,
+        0.057838
+      ],
+      "vessel_clearance_um": 1593.6
+    },
+    {
+      "index": 8,
+      "uv_mm": [
+        6.8,
+        -3.5
+      ],
+      "surface_xyz_m": [
+        0.035392,
+        -0.011627,
+        0.0587
+      ],
+      "deep_xyz_m": [
+        0.033858,
+        -0.011189,
+        0.055585
+      ],
+      "vessel_clearance_um": 474.9
+    }
+  ]
+}

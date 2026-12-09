@@ -1,0 +1,515 @@
+{
+  "total_parts": 12,
+  "total_structural_mass_g": 66063.74,
+  "total_structural_mass_kg": 66.064,
+  "assembly_step": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/cad_3d_drawings/step/NT-ASM-00_Full_Structure.step",
+  "pdf_book": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/cad_3d_drawings/NeuroThread_R1_All_Structural_Parts_3D_Drawings.pdf",
+  "catalog_poster": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/outputs/fig18_all_structural_parts_3d_catalog.png",
+  "html_3d_viewer": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/cad_3d_drawings/neurothread_r1_3d_parts_viewer.html",
+  "parts": [
+    {
+      "part_id": "NT-P01",
+      "dwg_no": "DWG-P01",
+      "name_en": "Mobile Cart Chassis Base",
+      "name_cn": "移动车体底盘主框架",
+      "material": "Al 6061-T6 (Anodized)",
+      "density_g_cm3": 2.7,
+      "volume_mm3": 10959356.32,
+      "surface_area_mm2": 1239185.68,
+      "mass_g": 29590.26,
+      "cg_mm": [
+        0.04,
+        -0.0,
+        44.58
+      ],
+      "bbox_min_mm": [
+        -310.0,
+        -300.0,
+        -0.0
+      ],
+      "bbox_max_mm": [
+        310.0,
+        300.0,
+        130.0
+      ],
+      "dims_mm": [
+        620.0,
+        600.0,
+        130.0
+      ],
+      "finish": "Ra 1.6 um",
+      "tolerance": "ISO 2768-fH",
+      "gdt_note": "Brake Bore Pos ±0.05 mm",
+      "key_features": [
+        "4x Ø52 Brake Outrigger Bores",
+        "4x Dual-Caster Mounts",
+        "8x Lift-Mast Ring Bolts"
+      ],
+      "step_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/cad_3d_drawings/step/NT-P01_Mobile_Cart_Chassis_Base.step",
+      "stl_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/cad_3d_drawings/stl/NT-P01_Mobile_Cart_Chassis_Base.stl",
+      "dwg_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/cad_3d_drawings/drawings/DWG-P01_NT-P01.png"
+    },
+    {
+      "part_id": "NT-P02",
+      "dwg_no": "DWG-P02",
+      "name_en": "Mayfield Dock Coupler Arm",
+      "name_cn": "Mayfield 头架刚性对接夹爪臂",
+      "material": "Ti-6Al-4V (Grade 5)",
+      "density_g_cm3": 4.43,
+      "volume_mm3": 645240.06,
+      "surface_area_mm2": 88589.38,
+      "mass_g": 2858.41,
+      "cg_mm": [
+        0.13,
+        0.0,
+        0.0
+      ],
+      "bbox_min_mm": [
+        -100.0,
+        -57.5,
+        -32.0
+      ],
+      "bbox_max_mm": [
+        107.0,
+        57.5,
+        32.0
+      ],
+      "dims_mm": [
+        207.0,
+        115.0,
+        64.0
+      ],
+      "finish": "Ra 0.8 um",
+      "tolerance": "ISO 2768-fH",
+      "gdt_note": "Jaw Bore Ø40.2 H7",
+      "key_features": [
+        "Ø40.2 H7 Mayfield Clamp Cradle",
+        "Lightened I-Web Pockets",
+        "Twin M6 Quick-Lock Bores"
+      ],
+      "step_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/cad_3d_drawings/step/NT-P02_Mayfield_Dock_Coupler_Arm.step",
+      "stl_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/cad_3d_drawings/stl/NT-P02_Mayfield_Dock_Coupler_Arm.stl",
+      "dwg_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/cad_3d_drawings/drawings/DWG-P02_NT-P02.png"
+    },
+    {
+      "part_id": "NT-P03",
+      "dwg_no": "DWG-P03",
+      "name_en": "Granite Isolation Sub-Deck",
+      "name_cn": "黑金花岗岩二级隔振基准台",
+      "material": "Jinan Black Granite",
+      "density_g_cm3": 3.05,
+      "volume_mm3": 5763865.28,
+      "surface_area_mm2": 447537.79,
+      "mass_g": 17579.79,
+      "cg_mm": [
+        0.0,
+        0.0,
+        -0.03
+      ],
+      "bbox_min_mm": [
+        -230.0,
+        -210.0,
+        -15.0
+      ],
+      "bbox_max_mm": [
+        230.0,
+        210.0,
+        15.0
+      ],
+      "dims_mm": [
+        460.0,
+        420.0,
+        30.0
+      ],
+      "finish": "Lapped Grade 00",
+      "tolerance": "Flatness 2.0 um",
+      "gdt_note": "Top Face Flatness 0.002 mm",
+      "key_features": [
+        "Grade-00 Lapped Reference",
+        "4x Mast Insert Counterbores",
+        "8x M5 J1 Bed Inserts"
+      ],
+      "step_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/cad_3d_drawings/step/NT-P03_Granite_Isolation_Sub-Deck.step",
+      "stl_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/cad_3d_drawings/stl/NT-P03_Granite_Isolation_Sub-Deck.stl",
+      "dwg_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/cad_3d_drawings/drawings/DWG-P03_NT-P03.png"
+    },
+    {
+      "part_id": "NT-P04",
+      "dwg_no": "DWG-P04",
+      "name_en": "J1 X-Stage Linear Bed",
+      "name_cn": "J1 水平 X 轴直线电机基座",
+      "material": "Al 7075-T6 (Hardcoat)",
+      "density_g_cm3": 2.81,
+      "volume_mm3": 1702033.56,
+      "surface_area_mm2": 212865.41,
+      "mass_g": 4782.71,
+      "cg_mm": [
+        0.0,
+        0.3,
+        -3.13
+      ],
+      "bbox_min_mm": [
+        -210.0,
+        -87.5,
+        -16.0
+      ],
+      "bbox_max_mm": [
+        210.0,
+        87.5,
+        16.0
+      ],
+      "dims_mm": [
+        420.0,
+        175.0,
+        32.0
+      ],
+      "finish": "Ra 0.8 um",
+      "tolerance": "ISO 2768-fH",
+      "gdt_note": "Rail Parallelism 0.005 mm",
+      "key_features": [
+        "Twin THK VR4 Datum Shoulders",
+        "370x44 mm Ironless Magnet Trough",
+        "Invar 0.1 um Scale Ledge"
+      ],
+      "step_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/cad_3d_drawings/step/NT-P04_J1_X-Stage_Linear_Bed.step",
+      "stl_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/cad_3d_drawings/stl/NT-P04_J1_X-Stage_Linear_Bed.stl",
+      "dwg_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/cad_3d_drawings/drawings/DWG-P04_NT-P04.png"
+    },
+    {
+      "part_id": "NT-P05",
+      "dwg_no": "DWG-P05",
+      "name_en": "J2 Y-Stage Orthogonal Saddle",
+      "name_cn": "J2 正交 Y 轴滑台座板",
+      "material": "Al 7075-T6 (Hardcoat)",
+      "density_g_cm3": 2.81,
+      "volume_mm3": 750439.35,
+      "surface_area_mm2": 122232.34,
+      "mass_g": 2108.73,
+      "cg_mm": [
+        -0.0,
+        -0.0,
+        -2.35
+      ],
+      "bbox_min_mm": [
+        -87.5,
+        -122.5,
+        -13.0
+      ],
+      "bbox_max_mm": [
+        87.5,
+        122.5,
+        13.0
+      ],
+      "dims_mm": [
+        175.0,
+        245.0,
+        26.0
+      ],
+      "finish": "Ra 0.8 um",
+      "tolerance": "ISO 2768-fH",
+      "gdt_note": "Ortho X-Y Perp 0.005 mm",
+      "key_features": [
+        "Lower VR4 / Upper VR3 Cross Seat",
+        "200x36 mm Ironless Coil Slot",
+        "Underside Inertia Pockets"
+      ],
+      "step_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/cad_3d_drawings/step/NT-P05_J2_Y-Stage_Orthogonal_Saddle.step",
+      "stl_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/cad_3d_drawings/stl/NT-P05_J2_Y-Stage_Orthogonal_Saddle.stl",
+      "dwg_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/cad_3d_drawings/drawings/DWG-P05_NT-P05.png"
+    },
+    {
+      "part_id": "NT-P06",
+      "dwg_no": "DWG-P06",
+      "name_en": "J3 Z-Column Spine & Airpel Bracket",
+      "name_cn": "J3 垂直 Z 立柱与气缸支架",
+      "material": "Al 7075-T6",
+      "density_g_cm3": 2.81,
+      "volume_mm3": 1377848.4,
+      "surface_area_mm2": 194722.78,
+      "mass_g": 3871.75,
+      "cg_mm": [
+        1.22,
+        1.03,
+        -19.74
+      ],
+      "bbox_min_mm": [
+        -60.0,
+        -66.0,
+        -130.0
+      ],
+      "bbox_max_mm": [
+        60.0,
+        80.0,
+        128.0
+      ],
+      "dims_mm": [
+        120.0,
+        146.0,
+        258.0
+      ],
+      "finish": "Ra 0.8 um",
+      "tolerance": "ISO 2768-fH",
+      "gdt_note": "Z Perp to Base 0.008 mm",
+      "key_features": [
+        "Box-Section Hollow Spine",
+        "Side Airpel E16 Clevis (Ø20)",
+        "Rear 5-Slot Thermal Vent"
+      ],
+      "step_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/cad_3d_drawings/step/NT-P06_J3_Z-Column_Spine_&_Airpel_Bracket.step",
+      "stl_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/cad_3d_drawings/stl/NT-P06_J3_Z-Column_Spine_&_Airpel_Bracket.stl",
+      "dwg_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/cad_3d_drawings/drawings/DWG-P06_NT-P06.png"
+    },
+    {
+      "part_id": "NT-P07",
+      "dwg_no": "DWG-P07",
+      "name_en": "540 mm Cantilevered Inserter Boom",
+      "name_cn": "前探 540 mm 植针悬臂梁",
+      "material": "Al 7075-T6",
+      "density_g_cm3": 2.81,
+      "volume_mm3": 1254827.78,
+      "surface_area_mm2": 192110.68,
+      "mass_g": 3526.07,
+      "cg_mm": [
+        -31.57,
+        -0.0,
+        -2.1
+      ],
+      "bbox_min_mm": [
+        -270.0,
+        -52.0,
+        -34.0
+      ],
+      "bbox_max_mm": [
+        271.0,
+        52.0,
+        34.0
+      ],
+      "dims_mm": [
+        541.0,
+        104.0,
+        68.0
+      ],
+      "finish": "Ra 0.8 um",
+      "tolerance": "ISO 2768-fH",
+      "gdt_note": "Tip Bore Coax ±0.01 mm",
+      "key_features": [
+        "4x CNC Pocket Cavities",
+        "Internal Umbilical Conduit",
+        "Front Ø44 H7 Yaw Boss"
+      ],
+      "step_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/cad_3d_drawings/step/NT-P07_540_mm_Cantilevered_Inserter_Boom.step",
+      "stl_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/cad_3d_drawings/stl/NT-P07_540_mm_Cantilevered_Inserter_Boom.stl",
+      "dwg_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/cad_3d_drawings/drawings/DWG-P07_NT-P07.png"
+    },
+    {
+      "part_id": "NT-P08",
+      "dwg_no": "DWG-P08",
+      "name_en": "J4 Yaw Rotary Turret Housing",
+      "name_cn": "J4 偏航回转塔壳体 (±180°)",
+      "material": "Ti-6Al-4V (Grade 5)",
+      "density_g_cm3": 4.43,
+      "volume_mm3": 79116.96,
+      "surface_area_mm2": 27642.17,
+      "mass_g": 350.49,
+      "cg_mm": [
+        0.0,
+        0.0,
+        4.59
+      ],
+      "bbox_min_mm": [
+        -39.0,
+        -39.0,
+        -18.0
+      ],
+      "bbox_max_mm": [
+        39.0,
+        39.0,
+        18.0
+      ],
+      "dims_mm": [
+        78.0,
+        78.0,
+        36.0
+      ],
+      "finish": "Ra 0.4 um",
+      "tolerance": "ISO 2768-fH",
+      "gdt_note": "Bearing Seat Ø55 H6 TIR 1.5um",
+      "key_features": [
+        "THK RB3510 Seat Ø55 H6",
+        "23-Bit Ring Encoder Step",
+        "Ø26 mm Hollow Wire Bore"
+      ],
+      "step_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/cad_3d_drawings/step/NT-P08_J4_Yaw_Rotary_Turret_Housing.step",
+      "stl_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/cad_3d_drawings/stl/NT-P08_J4_Yaw_Rotary_Turret_Housing.stl",
+      "dwg_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/cad_3d_drawings/drawings/DWG-P08_NT-P08.png"
+    },
+    {
+      "part_id": "NT-P09",
+      "dwg_no": "DWG-P09",
+      "name_en": "J5 Pitch Symmetrical Clevis Yoke",
+      "name_cn": "J5 俯仰对称 U 形叉耳 (±25°)",
+      "material": "Ti-6Al-4V (Grade 5)",
+      "density_g_cm3": 4.43,
+      "volume_mm3": 108904.39,
+      "surface_area_mm2": 28315.46,
+      "mass_g": 482.45,
+      "cg_mm": [
+        -0.0,
+        -0.0,
+        9.41
+      ],
+      "bbox_min_mm": [
+        -23.0,
+        -60.0,
+        -39.0
+      ],
+      "bbox_max_mm": [
+        23.0,
+        60.0,
+        29.0
+      ],
+      "dims_mm": [
+        46.0,
+        120.0,
+        68.0
+      ],
+      "finish": "Ra 0.4 um",
+      "tolerance": "ISO 2768-fH",
+      "gdt_note": "Pivot Coax Ø28 H6 ≤0.005",
+      "key_features": [
+        "Coaxial Ø28 H6 Pivot Bores",
+        "Dual OD52 Halbach Caps",
+        "6x M4 Yaw Rotor Interface"
+      ],
+      "step_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/cad_3d_drawings/step/NT-P09_J5_Pitch_Symmetrical_Clevis_Yoke.step",
+      "stl_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/cad_3d_drawings/stl/NT-P09_J5_Pitch_Symmetrical_Clevis_Yoke.stl",
+      "dwg_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/cad_3d_drawings/drawings/DWG-P09_NT-P09.png"
+    },
+    {
+      "part_id": "NT-P10",
+      "dwg_no": "DWG-P10",
+      "name_en": "7-Camera Optical Turret Ring",
+      "name_cn": "2019 Fig.2 七相机光学转塔底座",
+      "material": "Al 7075-T6 (Matte Blk)",
+      "density_g_cm3": 2.81,
+      "volume_mm3": 153407.93,
+      "surface_area_mm2": 36975.2,
+      "mass_g": 431.08,
+      "cg_mm": [
+        0.0,
+        0.0,
+        2.13
+      ],
+      "bbox_min_mm": [
+        -52.78,
+        -52.78,
+        -19.96
+      ],
+      "bbox_max_mm": [
+        52.78,
+        52.78,
+        18.0
+      ],
+      "dims_mm": [
+        105.57,
+        105.57,
+        37.96
+      ],
+      "finish": "Ra 0.8 um",
+      "tolerance": "ISO 2768-fH",
+      "gdt_note": "4x 38° Cam Axis ±0.05°",
+      "key_features": [
+        "4x 38° CAM-N1..N4 Bores",
+        "4x Multi-λ LED Ports",
+        "Central Ø42 H7 VCA/OCT Bore"
+      ],
+      "step_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/cad_3d_drawings/step/NT-P10_7-Camera_Optical_Turret_Ring.step",
+      "stl_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/cad_3d_drawings/stl/NT-P10_7-Camera_Optical_Turret_Ring.stl",
+      "dwg_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/cad_3d_drawings/drawings/DWG-P10_NT-P10.png"
+    },
+    {
+      "part_id": "NT-P11",
+      "dwg_no": "DWG-P11",
+      "name_en": "J6 Ti-6Al-4V Flexure VCA Housing",
+      "name_cn": "J6 折叠钛合金柔性导轨音圈座",
+      "material": "Ti-6Al-4V (Wire-EDM)",
+      "density_g_cm3": 4.43,
+      "volume_mm3": 100650.14,
+      "surface_area_mm2": 33382.88,
+      "mass_g": 445.88,
+      "cg_mm": [
+        -0.0,
+        0.0,
+        0.07
+      ],
+      "bbox_min_mm": [
+        -27.0,
+        -27.0,
+        -34.0
+      ],
+      "bbox_max_mm": [
+        27.0,
+        27.0,
+        34.0
+      ],
+      "dims_mm": [
+        54.0,
+        54.0,
+        68.0
+      ],
+      "finish": "Ra 0.4 um",
+      "tolerance": "Wire-EDM ±2 um",
+      "gdt_note": "Linear Runout ≤1.0 um",
+      "key_features": [
+        "2-Stage Folded Leaf Flexure",
+        "SF 5.09x @ ±6 mm (100.2 MPa)",
+        "Ø24 mm SmCo5 VCA Core"
+      ],
+      "step_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/cad_3d_drawings/step/NT-P11_J6_Ti-6Al-4V_Flexure_VCA_Housing.step",
+      "stl_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/cad_3d_drawings/stl/NT-P11_J6_Ti-6Al-4V_Flexure_VCA_Housing.stl",
+      "dwg_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/cad_3d_drawings/drawings/DWG-P11_NT-P11.png"
+    },
+    {
+      "part_id": "NT-P12",
+      "dwg_no": "DWG-P12",
+      "name_en": "3-Ball Kinematic Cartridge Hub",
+      "name_cn": "三球运动学无菌快换卡盘座",
+      "material": "Medical PEEK (Autoclavable)",
+      "density_g_cm3": 1.32,
+      "volume_mm3": 27362.38,
+      "surface_area_mm2": 7487.98,
+      "mass_g": 36.12,
+      "cg_mm": [
+        0.38,
+        -0.0,
+        1.21
+      ],
+      "bbox_min_mm": [
+        -23.0,
+        -23.0,
+        -11.0
+      ],
+      "bbox_max_mm": [
+        28.0,
+        23.0,
+        11.0
+      ],
+      "dims_mm": [
+        51.0,
+        46.0,
+        22.0
+      ],
+      "finish": "Ra 0.4 um",
+      "tolerance": "ISO 2768-fH",
+      "gdt_note": "Repeatability ±2.5 um",
+      "key_features": [
+        "3x 120° Maxwell V-Grooves",
+        "3x NdFeB Magnet Cups",
+        "4.2 s Sterile Quick-Swap"
+      ],
+      "step_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/cad_3d_drawings/step/NT-P12_3-Ball_Kinematic_Cartridge_Hub.step",
+      "stl_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/cad_3d_drawings/stl/NT-P12_3-Ball_Kinematic_Cartridge_Hub.stl",
+      "dwg_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/cad_3d_drawings/drawings/DWG-P12_NT-P12.png"
+    }
+  ]
+}

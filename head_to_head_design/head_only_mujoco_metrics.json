@@ -1,0 +1,14 @@
+{
+  "mujoco_version": "4.0.0",
+  "sim_duration_s": 8.0,
+  "resolution": "1280x720",
+  "fps": 30,
+  "total_frames": 240,
+  "threads_implanted": 4,
+  "insertion_depth_mm": 3.5,
+  "rcm_error_mean_um": 0.02,
+  "rcm_error_max_um": 0.03,
+  "min_robot_to_head_clearance_mm": 15.46,
+  "guidance_mode": "Pure Vision (7 Cameras + 1310nm OCT), Zero Optical Markers",
+  "video_path": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/head_to_head_design/robot_head_human_brain_mujoco.mp4"
+}

@@ -1,0 +1,303 @@
+<mujoco model="neuralink_pick_switch_1to1">
+  <compiler angle="radian" meshdir="meshes" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 0" integrator="implicitfast"/>
+
+  <visual>
+    <global offwidth="1920" offheight="1080" fovy="42"/>
+    <quality shadowsize="4096"/>
+    <headlight ambient="0.26 0.28 0.32" diffuse="0.58 0.60 0.62" specular="0.28 0.28 0.28"/>
+    <rgba haze="0.04 0.06 0.09 1"/>
+  </visual>
+
+  <asset>
+    <material name="mat_floor" rgba="0.055 0.065 0.085 1.0" specular="0.10" shininess="0.15"/>
+    <material name="mat_scalp" rgba="0.76 0.58 0.50 1.0" specular="0.12" shininess="0.18"/>
+    <material name="mat_skull" rgba="0.86 0.80 0.69 1.0" specular="0.10" shininess="0.15"/>
+    <material name="mat_dura" rgba="0.88 0.85 0.81 1.0" specular="0.30" shininess="0.40"/>
+    <material name="mat_brain" rgba="0.80 0.50 0.48 1.0" specular="0.45" shininess="0.58"/>
+    <material name="mat_artery" rgba="0.80 0.04 0.04 1.0" specular="0.55" shininess="0.65"/>
+    <material name="mat_vein" rgba="0.14 0.07 0.26 1.0" specular="0.50" shininess="0.60"/>
+
+    <material name="mat_parylene" rgba="0.62 0.78 0.95 0.42" specular="0.70" shininess="0.75"/>
+    <material name="mat_n1_cap" rgba="0.88 0.89 0.91 1.0" specular="0.25" shininess="0.32"/>
+    <material name="mat_n1_ti" rgba="0.22 0.24 0.28 1.0" specular="0.75" shininess="0.75"/>
+    <material name="mat_n1_gold" rgba="0.90 0.72 0.26 1.0" specular="0.90" shininess="0.90"/>
+    <material name="mat_n1_ribbon" rgba="0.78 0.74 0.56 0.92" specular="0.70" shininess="0.80"/>
+    <material name="mat_titanium_screw" rgba="0.76 0.78 0.82 1.0" specular="0.85" shininess="0.85"/>
+
+    <material name="mat_cnc_al" rgba="0.70 0.72 0.76 1.0" specular="0.80" shininess="0.75"/>
+    <material name="mat_silver_led" rgba="0.86 0.88 0.90 1.0" specular="0.90" shininess="0.85"/>
+    <material name="mat_white_delrin" rgba="0.92 0.92 0.91 1.0" specular="0.30" shininess="0.40"/>
+    <material name="mat_black_anod" rgba="0.07 0.08 0.10 1.0" specular="0.55" shininess="0.60"/>
+    <material name="mat_blue_cam" rgba="0.12 0.38 0.72 1.0" specular="0.65" shininess="0.65"/>
+    <material name="mat_dark_cart" rgba="0.16 0.18 0.21 1.0" specular="0.60" shininess="0.65"/>
+    <material name="mat_stainless" rgba="0.90 0.92 0.94 1.0" specular="0.95" shininess="0.92"/>
+    <material name="mat_pincher_tungsten" rgba="0.98 0.68 0.22 1.0" specular="0.90" shininess="0.90"/>
+    <material name="mat_kapton" rgba="0.78 0.36 0.06 1.0" specular="0.50" shininess="0.55"/>
+    <material name="mat_chain" rgba="0.09 0.10 0.12 1.0" specular="0.20" shininess="0.25"/>
+    <material name="mat_glass" rgba="0.20 0.65 0.56 0.68" specular="0.95" shininess="0.95"/>
+    <material name="mat_green_led" rgba="0.12 0.98 0.40 1.0" emission="0.95" specular="0.2"/>
+
+    <mesh name="m_scalp" file="human_head_scalp_open.stl"/>
+    <mesh name="m_skull" file="skull_vault_open.stl"/>
+    <mesh name="m_dura" file="dura_collar.stl"/>
+    <mesh name="m_brain" file="human_brain_cortex.stl"/>
+    <mesh name="m_arteries" file="brain_pial_arteries.stl"/>
+    <mesh name="m_veins" file="brain_pial_veins.stl"/>
+
+    <mesh name="n1_cap" file="n1_white_flange_cap.stl"/>
+    <mesh name="n1_puck" file="n1_titanium_puck.stl"/>
+    <mesh name="n1_coil" file="n1_inductive_coil.stl"/>
+    <mesh name="n1_ribbon" file="n1_ribbon_base.stl"/>
+    <mesh name="n1_bone_screw" file="n1_bone_screw.stl"/>
+
+    <mesh name="h_cnc_al" file="head_mat_cnc_aluminum.stl"/>
+    <mesh name="h_silver_led" file="head_mat_silver_led_barrels.stl"/>
+    <mesh name="h_white_delrin" file="head_mat_white_delrin.stl"/>
+    <mesh name="h_black_anod" file="head_mat_black_anodized.stl"/>
+    <mesh name="h_blue_cam" file="head_mat_blue_camera_accent.stl"/>
+    <mesh name="h_stainless" file="head_mat_stainless_steel.stl"/>
+    <mesh name="h_kapton" file="head_mat_kapton_fpc.stl"/>
+    <mesh name="h_chain" file="head_mat_black_cable_chain.stl"/>
+    <mesh name="h_glass" file="head_mat_optical_glass.stl"/>
+    <mesh name="h_emitters" file="head_mat_led_emitters.stl"/>
+    <mesh name="h_cart_plate" file="head_cart_plate.stl"/>
+    <mesh name="h_cart_needle" file="head_cart_needle.stl"/>
+  </asset>
+
+  <worldbody>
+    <light name="key_light" pos="-0.65 -0.95 0.55" dir="0.45 0.65 -0.40" diffuse="0.52 0.52 0.50" specular="0.25 0.25 0.25" cutoff="60"/>
+    <light name="fill_light" pos="0.75 -0.75 0.35" dir="-0.55 0.55 -0.25" diffuse="0.30 0.32 0.36" specular="0.15 0.15 0.15" cutoff="75"/>
+    <light name="led_wavelength_spot" pos="0.0772 -0.0220 0.1568" dir="-0.4384 0.1251 -0.8900" diffuse="0.14 0.85 0.34" specular="0.25 0.35 0.25" cutoff="32"/>
+
+    <geom name="studio_floor" type="plane" pos="0 0 -0.156" size="2 2 0.02" material="mat_floor" contype="0" conaffinity="0"/>
+
+    <camera name="cam_approach_34" pos="-0.54 -1.16 0.27" quat="0.729106 0.644684 -0.152189 -0.172119" fovy="40"/>
+    <camera name="cam_carrier_pick" pos="0.0235 -0.0838 0.1235" quat="0.854420 0.519481 -0.005337 -0.008778" fovy="34"/>
+    <camera name="cam_cortex_insert" pos="0.0354 -0.1080 0.1534" quat="0.913005 0.407540 0.007431 0.016648" fovy="36"/>
+
+    <!-- 1. Anatomical Human Head + Ø23.0 mm Left M1 Opening + Folded Brain + Vessels -->
+    <body name="human_head_assembly" pos="0 0 0">
+      <geom name="g_scalp" type="mesh" mesh="m_scalp" material="mat_scalp" contype="0" conaffinity="0"/>
+      <geom name="g_skull" type="mesh" mesh="m_skull" material="mat_skull" contype="0" conaffinity="0"/>
+      <geom name="g_dura" type="mesh" mesh="m_dura" material="mat_dura" contype="0" conaffinity="0"/>
+      <geom name="g_brain" type="mesh" mesh="m_brain" material="mat_brain" contype="0" conaffinity="0"/>
+      <geom name="g_arteries" type="mesh" mesh="m_arteries" material="mat_artery" contype="0" conaffinity="0"/>
+      <geom name="g_veins" type="mesh" mesh="m_veins" material="mat_vein" contype="0" conaffinity="0"/>
+      <site name="cortex_center_site" pos="0.030953 -0.008832 0.062846" size="0.001" rgba="0 1 0 0"/>
+    </body>
+
+    <!-- 2. Side-Parked Parylene-C Carrier Tray + Articulated 1:1 N1 3-Tab Implant & Screws -->
+    <body name="craniotomy_frame" pos="0.035594 -0.010157 0.072268" quat="0.972019 0.061034 0.226388 -0.014215">
+      <body name="parylene_carrier" pos="0 0 0">
+        <inertial pos="-0.019 0 0.004" mass="0.002" diaginertia="1e-8 1e-8 1e-8"/>
+        <joint name="carrier_retract_u" type="slide" axis="-1 0 0" range="-0.005 0.080" damping="1.0"/>
+        <geom type="box" pos="-0.0195 0 0.0043" size="0.0062 0.0068 0.00035" material="mat_parylene" contype="0" conaffinity="0"/>
+          <geom type="box" pos="-0.0175 -0.0042 0.0047" size="0.0042 0.00028 0.00018" rgba="0.82 0.88 0.98 0.9" contype="0" conaffinity="0"/>
+          <geom type="box" pos="-0.0175 -0.0014 0.0047" size="0.0042 0.00028 0.00018" rgba="0.82 0.88 0.98 0.9" contype="0" conaffinity="0"/>
+          <geom type="box" pos="-0.0175 0.0014 0.0047" size="0.0042 0.00028 0.00018" rgba="0.82 0.88 0.98 0.9" contype="0" conaffinity="0"/>
+          <geom type="box" pos="-0.0175 0.0042 0.0047" size="0.0042 0.00028 0.00018" rgba="0.82 0.88 0.98 0.9" contype="0" conaffinity="0"/>
+      </body>
+
+      <body name="n1_implant_body" pos="0 0 0">
+        <inertial pos="0 0 0" mass="0.004" diaginertia="1e-7 1e-7 1e-7"/>
+        <joint name="n1_u" type="slide" axis="1 0 0" range="-0.060 0.015" damping="1.0"/>
+        <joint name="n1_v" type="slide" axis="0 1 0" range="-0.025 0.025" damping="1.0"/>
+        <joint name="n1_w" type="slide" axis="0 0 1" range="-0.005 0.035" damping="1.0"/>
+        <geom type="mesh" mesh="n1_cap" material="mat_n1_cap" contype="0" conaffinity="0"/>
+        <geom type="mesh" mesh="n1_puck" material="mat_n1_ti" contype="0" conaffinity="0"/>
+        <geom type="mesh" mesh="n1_coil" material="mat_n1_gold" contype="0" conaffinity="0"/>
+        <geom type="mesh" mesh="n1_ribbon" material="mat_n1_ribbon" contype="0" conaffinity="0"/>
+        <site name="ribbon_exit" pos="0.0255 0.0 -0.0105" size="0.0008" rgba="1 1 0 0"/>
+          <body name="n1_screw_1" pos="0.012471 0.007200 0.0012">
+            <inertial pos="0 0 0" mass="0.0005" diaginertia="1e-8 1e-8 1e-8"/>
+            <joint name="screw_1_z" type="slide" axis="0 0 1" range="-0.002 0.025" damping="1.0"/>
+            <geom type="mesh" mesh="n1_bone_screw" material="mat_titanium_screw" contype="0" conaffinity="0"/>
+          </body>
+          <body name="n1_screw_2" pos="-0.012471 0.007200 0.0012">
+            <inertial pos="0 0 0" mass="0.0005" diaginertia="1e-8 1e-8 1e-8"/>
+            <joint name="screw_2_z" type="slide" axis="0 0 1" range="-0.002 0.025" damping="1.0"/>
+            <geom type="mesh" mesh="n1_bone_screw" material="mat_titanium_screw" contype="0" conaffinity="0"/>
+          </body>
+          <body name="n1_screw_3" pos="-0.000000 -0.014400 0.0012">
+            <inertial pos="0 0 0" mass="0.0005" diaginertia="1e-8 1e-8 1e-8"/>
+            <joint name="screw_3_z" type="slide" axis="0 0 1" range="-0.002 0.025" damping="1.0"/>
+            <geom type="mesh" mesh="n1_bone_screw" material="mat_titanium_screw" contype="0" conaffinity="0"/>
+          </body>
+      </body>
+    </body>
+
+    <!-- Dynamic Multi-Segment Golden Flexible Threads + Distal Picking Loops -->
+    <body name="thr_1_s0" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_1_s1" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_1_s2" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_1_s3" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_1_s4" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_1_s5" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_1_s6" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_1_s7" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_1_s8" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_1_s9" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_1_loop" mocap="true" pos="0 0 -1">
+      <geom type="cylinder" size="0.00048 0.00012" rgba="0.98 0.85 0.25 1.0" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_2_s0" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_2_s1" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_2_s2" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_2_s3" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_2_s4" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_2_s5" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_2_s6" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_2_s7" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_2_s8" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_2_s9" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_2_loop" mocap="true" pos="0 0 -1">
+      <geom type="cylinder" size="0.00048 0.00012" rgba="0.98 0.85 0.25 1.0" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_3_s0" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_3_s1" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_3_s2" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_3_s3" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_3_s4" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_3_s5" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_3_s6" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_3_s7" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_3_s8" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_3_s9" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_3_loop" mocap="true" pos="0 0 -1">
+      <geom type="cylinder" size="0.00048 0.00012" rgba="0.98 0.85 0.25 1.0" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_4_s0" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_4_s1" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_4_s2" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_4_s3" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_4_s4" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_4_s5" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_4_s6" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_4_s7" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_4_s8" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_4_s9" mocap="true" pos="0 0 -1">
+      <geom type="capsule" size="0.00022 0.0015" rgba="0.90 0.78 0.42 0.98" contype="0" conaffinity="0"/>
+    </body>
+    <body name="thr_4_loop" mocap="true" pos="0 0 -1">
+      <geom type="cylinder" size="0.00048 0.00012" rgba="0.98 0.85 0.25 1.0" contype="0" conaffinity="0"/>
+    </body>
+
+    <!-- 3. 1:1 Neuralink Paper Robot Inserter Head (Independent J6 Needle + J7 L-Pincher) -->
+    <body name="robot_head_stage" pos="0.040597 -0.011584 0.082427" quat="0.972019 0.061034 0.226388 -0.014215">
+      <inertial pos="0 0 0.15" mass="6.58" diaginertia="0.05 0.05 0.04"/>
+      <joint name="j1_x" type="slide" axis="1 0 0" range="-0.040 0.025" damping="1.5"/>
+      <joint name="j2_y" type="slide" axis="0 1 0" range="-0.025 0.025" damping="1.5"/>
+      <joint name="j3_z" type="slide" axis="0 0 1" range="-0.030 0.055" damping="1.5"/>
+      <joint name="j4_yaw" type="hinge" axis="0 0 1" range="-0.40 0.40" damping="0.6"/>
+      <joint name="j5_pitch" type="hinge" axis="0 1 0" range="-0.25 0.25" damping="0.6"/>
+
+      <geom type="mesh" mesh="h_cnc_al" material="mat_cnc_al" contype="0" conaffinity="0"/>
+      <geom type="mesh" mesh="h_silver_led" material="mat_silver_led" contype="0" conaffinity="0"/>
+      <geom type="mesh" mesh="h_white_delrin" material="mat_white_delrin" contype="0" conaffinity="0"/>
+      <geom name="g_black_anod" type="mesh" mesh="h_black_anod" material="mat_black_anod" contype="0" conaffinity="0"/>
+      <geom type="mesh" mesh="h_blue_cam" material="mat_blue_cam" contype="0" conaffinity="0"/>
+      <geom type="mesh" mesh="h_stainless" material="mat_stainless" contype="0" conaffinity="0"/>
+      <geom type="mesh" mesh="h_kapton" material="mat_kapton" contype="0" conaffinity="0"/>
+      <geom type="mesh" mesh="h_chain" material="mat_chain" contype="0" conaffinity="0"/>
+      <geom type="mesh" mesh="h_glass" material="mat_glass" contype="0" conaffinity="0"/>
+      <geom name="g_led_emitters" type="mesh" mesh="h_emitters" material="mat_green_led" contype="0" conaffinity="0"/>
+
+      <!-- J6: Fast Linear Needle Motor & Tungsten-Rhenium Needle (Ø24 um tip at local 0,0,0) -->
+      <body name="cartridge_j6" pos="0 0 0">
+        <inertial pos="0 0 0.015" mass="0.0041" diaginertia="1e-7 1e-7 1e-7"/>
+        <joint name="j6_needle" type="slide" axis="0 0 -1" range="-0.015 0.018" damping="0.3"/>
+        <geom type="mesh" mesh="h_cart_plate" material="mat_dark_cart" contype="0" conaffinity="0"/>
+        <geom type="mesh" mesh="h_cart_needle" material="mat_stainless" contype="0" conaffinity="0"/>
+        <site name="needle_tip" pos="0 0 0" size="0.0005" rgba="1 0.2 0.2 0"/>
+      </body>
+
+      <!-- J7: Independent 90° L-Bent Tungsten Thread Pincher (grasps/peels loop off carrier) -->
+      <body name="pincher_j7" pos="0 0 0">
+        <inertial pos="0.0012 -0.0006 0.008" mass="0.0008" diaginertia="1e-8 1e-8 1e-8"/>
+        <joint name="j7_pincher" type="slide" axis="0 0 -1" range="-0.015 0.018" damping="0.3"/>
+        <geom type="capsule" fromto="0.0014 -0.0006 0.0032 0.0014 -0.0006 0.022" size="0.00038" material="mat_stainless" contype="0" conaffinity="0"/>
+        <geom type="capsule" fromto="0.0014 -0.0006 0.00025 0.0014 -0.0006 0.0034" size="0.00018" material="mat_pincher_tungsten" contype="0" conaffinity="0"/>
+        <geom type="capsule" fromto="0.0014 -0.0006 0.00020 0.00012 -0.00008 0.00020" size="0.00014" material="mat_pincher_tungsten" contype="0" conaffinity="0"/>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

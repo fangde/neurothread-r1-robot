@@ -1,0 +1,5186 @@
+{
+  "system_name": "NeuroThread-R1 Macro-Micro Motion Platform & End-Effector Drivetrain",
+  "architecture": "Wire-Bonder Horizontal X-Y-Z + 2-DOF Direct-Drive Orthogonal Gimbal (Roll_Y / Pitch_X) + Decoupled Coaxial Micro VCA/Piezo EE",
+  "markerless_pure_vision": true,
+  "head_mating": {
+    "paper_head_z_offset_mm": 135.0,
+    "pitch_pivot_world_mm": [
+      0.0,
+      0.0,
+      295.0
+    ],
+    "needle_tip_home_world_mm": [
+      0.0,
+      0.0,
+      135.0
+    ],
+    "lever_arm_pivot_to_tip_mm": 160.0
+  },
+  "total_platform_mass_kg": 119.026,
+  "paper_head_payload_kg": 6.581,
+  "total_system_mass_kg": 125.607,
+  "subassembly_summary": {
+    "P01_Granite_Base": {
+      "mass_g": 63271.58,
+      "volume_mm3": 20542526.0,
+      "part_count": 10
+    },
+    "P02_Macro_X_Stage": {
+      "mass_g": 15035.07,
+      "volume_mm3": 3001902.4,
+      "part_count": 32
+    },
+    "P03_Macro_Y_Stage": {
+      "mass_g": 8979.96,
+      "volume_mm3": 1873322.0,
+      "part_count": 21
+    },
+    "P04_Macro_Z_Stage": {
+      "mass_g": 21631.81,
+      "volume_mm3": 6461891.06,
+      "part_count": 27
+    },
+    "P05_Gimbal_Roll_Pitch": {
+      "mass_g": 9610.98,
+      "volume_mm3": 2334723.61,
+      "part_count": 105
+    },
+    "P06_Micro_EE_Stack": {
+      "mass_g": 496.64,
+      "volume_mm3": 115780.19,
+      "part_count": 24
+    }
+  },
+  "axes_drivetrain_spec": [
+    {
+      "axis": "J1_X",
+      "stage": "Macro",
+      "actuator": "Tecnotion UL6 Ironless U-Channel Linear Motor (M1_X)",
+      "guide_bearing": "Twin THK HSR15 Crossed-Roller Linear Guides",
+      "encoder": "Renishaw TONiC 0.1 μm Optical Linear Scale",
+      "stroke": "±130 mm (260 mm)",
+      "peak_force_or_torque": "480 N peak / 140 N cont",
+      "moving_mass_or_inertia": "46.80 kg",
+      "max_accel_or_speed": "10.26 m/s² / 600 mm/s",
+      "repeatability": "±2.2 μm",
+      "cogging": "0% (Ironless)"
+    },
+    {
+      "axis": "J2_Y",
+      "stage": "Macro",
+      "actuator": "Tecnotion UL6 Ironless U-Channel Linear Motor (M2_Y)",
+      "guide_bearing": "Twin THK HSR15 Crossed-Roller Linear Guides",
+      "encoder": "Renishaw TONiC 0.1 μm Optical Linear Scale",
+      "stroke": "±110 mm (220 mm)",
+      "peak_force_or_torque": "480 N peak / 140 N cont",
+      "moving_mass_or_inertia": "37.82 kg",
+      "max_accel_or_speed": "12.69 m/s² / 550 mm/s",
+      "repeatability": "±2.2 μm",
+      "cogging": "0% (Ironless)"
+    },
+    {
+      "axis": "J3_Z",
+      "stage": "Macro",
+      "actuator": "Tecnotion UL6 Linear Motor (M3_Z) + Airpel E16 Counterbalance + 24V Brake",
+      "guide_bearing": "Twin Vertical THK HSR15 Crossed-Roller Guides",
+      "encoder": "Renishaw TONiC 0.1 μm Optical Linear Scale",
+      "stroke": "±75 mm (150 mm)",
+      "peak_force_or_torque": "480 N peak + ~95% Gravity Offset (~163 N)",
+      "moving_mass_or_inertia": "17.44 kg",
+      "max_accel_or_speed": "27.52 m/s² / 450 mm/s",
+      "repeatability": "±2.5 μm",
+      "cogging": "0% (Ironless)"
+    },
+    {
+      "axis": "J4_Roll_Y",
+      "stage": "Gimbal",
+      "actuator": "Kollmorgen TBM2G-11526 Frameless Direct-Drive Roll Motor (Axis=Y)",
+      "guide_bearing": "IKO CRBH9016 Crossed-Roller Slewing Bearing",
+      "encoder": "Renishaw RESOLUTE 24-bit Optical Ring (1.5 arcsec)",
+      "stroke": "±35° (targets 26.0° M1 lateral roll)",
+      "peak_force_or_torque": "6.03 N·m peak / 2.25 N·m cont",
+      "moving_mass_or_inertia": "0.048 kg·m²",
+      "max_accel_or_speed": "125 rad/s² / 180 °/s",
+      "repeatability": "±2.0 arcsec (Zero Backlash)",
+      "cogging": "0% (Slotless)"
+    },
+    {
+      "axis": "J5_Pitch_X",
+      "stage": "Gimbal",
+      "actuator": "Twin Symmetrical Kollmorgen TBM2G-11526 Direct-Drive Pitch Motors (Axis=X)",
+      "guide_bearing": "Twin IKO CRBH6012 Crossed-Roller Pivot Bearings",
+      "encoder": "Renishaw RESOLUTE 24-bit Optical Ring (1.5 arcsec)",
+      "stroke": "±35° (targets 8.0° M1 anterior pitch)",
+      "peak_force_or_torque": "2 × 6.03 = 12.06 N·m peak / 4.60 N·m cont",
+      "moving_mass_or_inertia": "0.056 kg·m²",
+      "max_accel_or_speed": "215 rad/s² / 150 °/s",
+      "repeatability": "±2.0 arcsec (Zero Backlash)",
+      "cogging": "0% (Slotless)"
+    },
+    {
+      "axis": "J6_Needle",
+      "stage": "Micro-EE",
+      "actuator": "Hollow-Core Halbach Linear Voice Coil Actuator (M6_VCA)",
+      "guide_bearing": "Twin THK VR1 Miniature Crossed-Roller Guides",
+      "encoder": "0.05 μm (50 nm) Optical Linear Grating",
+      "stroke": "12 mm (±6 mm active)",
+      "peak_force_or_torque": "3.2 N peak (8.2 g moving coil)",
+      "moving_mass_or_inertia": "8.2 g (0.0082 kg)",
+      "max_accel_or_speed": "30,000 mm/s² / 50 mm/s",
+      "repeatability": "±0.15 μm",
+      "cogging": "0% (Moving Coil VCA)"
+    },
+    {
+      "axis": "J7_Pincher",
+      "stage": "Micro-EE",
+      "actuator": "Coaxial Piezo Stick-Slip Linear + Hollow Coreless Rotary Ring",
+      "guide_bearing": "Ceramic V-Guide + 3-Ball Maxwell Kinematic Mount (Cartridge A)",
+      "encoder": "Capacitive / Optical Micro-Gap Gauge (0.01 mN Flexure B)",
+      "stroke": "10 mm linear / ±180° rotary",
+      "peak_force_or_torque": "1.5 N holding (Power-Off Self-Lock)",
+      "moving_mass_or_inertia": "3.8 g",
+      "max_accel_or_speed": "< 0.1 μm step / 25 mm/s",
+      "repeatability": "±0.10 μm (Cartridge ±2.5 μm)",
+      "cogging": "0% (Zero Gears)"
+    }
+  ],
+  "parts": [
+    {
+      "sub_id": "P01_Granite_Base",
+      "part_name": "Granite_Metrology_Slab",
+      "material": "black_granite",
+      "density_g_cm3": 3.07,
+      "volume_mm3": 20295360.0,
+      "mass_g": 62306.76,
+      "cg_mm": [
+        0.0,
+        310.81,
+        32.41
+      ],
+      "bbox_min_mm": [
+        -290.0,
+        40.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        290.0,
+        580.0,
+        65.0
+      ]
+    },
+    {
+      "sub_id": "P01_Granite_Base",
+      "part_name": "Isolator_Pad_-245_85",
+      "material": "stainless_steel",
+      "density_g_cm3": 7.9,
+      "volume_mm3": 22619.47,
+      "mass_g": 178.69,
+      "cg_mm": [
+        -245.0,
+        85.0,
+        -22.0
+      ],
+      "bbox_min_mm": [
+        -275.0,
+        55.0,
+        -26.0
+      ],
+      "bbox_max_mm": [
+        -215.0,
+        115.0,
+        -18.0
+      ]
+    },
+    {
+      "sub_id": "P01_Granite_Base",
+      "part_name": "Isolator_Elastomer_-245_85",
+      "material": "dark_elastomer",
+      "density_g_cm3": 1.35,
+      "volume_mm3": 32572.03,
+      "mass_g": 43.97,
+      "cg_mm": [
+        -245.0,
+        85.0,
+        -9.0
+      ],
+      "bbox_min_mm": [
+        -269.0,
+        61.0,
+        -18.0
+      ],
+      "bbox_max_mm": [
+        -221.0,
+        109.0,
+        0.0
+      ]
+    },
+    {
+      "sub_id": "P01_Granite_Base",
+      "part_name": "Isolator_Pad_-245_535",
+      "material": "stainless_steel",
+      "density_g_cm3": 7.9,
+      "volume_mm3": 22619.47,
+      "mass_g": 178.69,
+      "cg_mm": [
+        -245.0,
+        535.0,
+        -22.0
+      ],
+      "bbox_min_mm": [
+        -275.0,
+        505.0,
+        -26.0
+      ],
+      "bbox_max_mm": [
+        -215.0,
+        565.0,
+        -18.0
+      ]
+    },
+    {
+      "sub_id": "P01_Granite_Base",
+      "part_name": "Isolator_Elastomer_-245_535",
+      "material": "dark_elastomer",
+      "density_g_cm3": 1.35,
+      "volume_mm3": 32572.03,
+      "mass_g": 43.97,
+      "cg_mm": [
+        -245.0,
+        535.0,
+        -9.0
+      ],
+      "bbox_min_mm": [
+        -269.0,
+        511.0,
+        -18.0
+      ],
+      "bbox_max_mm": [
+        -221.0,
+        559.0,
+        0.0
+      ]
+    },
+    {
+      "sub_id": "P01_Granite_Base",
+      "part_name": "Isolator_Pad_245_85",
+      "material": "stainless_steel",
+      "density_g_cm3": 7.9,
+      "volume_mm3": 22619.47,
+      "mass_g": 178.69,
+      "cg_mm": [
+        245.0,
+        85.0,
+        -22.0
+      ],
+      "bbox_min_mm": [
+        215.0,
+        55.0,
+        -26.0
+      ],
+      "bbox_max_mm": [
+        275.0,
+        115.0,
+        -18.0
+      ]
+    },
+    {
+      "sub_id": "P01_Granite_Base",
+      "part_name": "Isolator_Elastomer_245_85",
+      "material": "dark_elastomer",
+      "density_g_cm3": 1.35,
+      "volume_mm3": 32572.03,
+      "mass_g": 43.97,
+      "cg_mm": [
+        245.0,
+        85.0,
+        -9.0
+      ],
+      "bbox_min_mm": [
+        221.0,
+        61.0,
+        -18.0
+      ],
+      "bbox_max_mm": [
+        269.0,
+        109.0,
+        0.0
+      ]
+    },
+    {
+      "sub_id": "P01_Granite_Base",
+      "part_name": "Isolator_Pad_245_535",
+      "material": "stainless_steel",
+      "density_g_cm3": 7.9,
+      "volume_mm3": 22619.47,
+      "mass_g": 178.69,
+      "cg_mm": [
+        245.0,
+        535.0,
+        -22.0
+      ],
+      "bbox_min_mm": [
+        215.0,
+        505.0,
+        -26.0
+      ],
+      "bbox_max_mm": [
+        275.0,
+        565.0,
+        -18.0
+      ]
+    },
+    {
+      "sub_id": "P01_Granite_Base",
+      "part_name": "Isolator_Elastomer_245_535",
+      "material": "dark_elastomer",
+      "density_g_cm3": 1.35,
+      "volume_mm3": 32572.03,
+      "mass_g": 43.97,
+      "cg_mm": [
+        245.0,
+        535.0,
+        -9.0
+      ],
+      "bbox_min_mm": [
+        221.0,
+        511.0,
+        -18.0
+      ],
+      "bbox_max_mm": [
+        269.0,
+        559.0,
+        0.0
+      ]
+    },
+    {
+      "sub_id": "P01_Granite_Base",
+      "part_name": "Front_Dataplate",
+      "material": "cnc_aluminum",
+      "density_g_cm3": 2.81,
+      "volume_mm3": 26400.0,
+      "mass_g": 74.18,
+      "cg_mm": [
+        -0.0,
+        40.0,
+        31.0
+      ],
+      "bbox_min_mm": [
+        -110.0,
+        38.0,
+        16.0
+      ],
+      "bbox_max_mm": [
+        110.0,
+        42.0,
+        46.0
+      ]
+    },
+    {
+      "sub_id": "P02_Macro_X_Stage",
+      "part_name": "THK_Rail_X_175",
+      "material": "hardened_steel",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 219420.0,
+      "mass_g": 1722.45,
+      "cg_mm": [
+        0.0,
+        175.0,
+        74.0
+      ],
+      "bbox_min_mm": [
+        -265.0,
+        163.5,
+        65.0
+      ],
+      "bbox_max_mm": [
+        265.0,
+        186.5,
+        83.0
+      ]
+    },
+    {
+      "sub_id": "P02_Macro_X_Stage",
+      "part_name": "THK_Block_X_175_-85",
+      "material": "dark_anodized",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 52992.0,
+      "mass_g": 415.99,
+      "cg_mm": [
+        -85.0,
+        175.0,
+        83.5
+      ],
+      "bbox_min_mm": [
+        -117.0,
+        157.0,
+        72.0
+      ],
+      "bbox_max_mm": [
+        -53.0,
+        193.0,
+        95.0
+      ]
+    },
+    {
+      "sub_id": "P02_Macro_X_Stage",
+      "part_name": "THK_Block_X_175_85",
+      "material": "dark_anodized",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 52992.0,
+      "mass_g": 415.99,
+      "cg_mm": [
+        85.0,
+        175.0,
+        83.5
+      ],
+      "bbox_min_mm": [
+        53.0,
+        157.0,
+        72.0
+      ],
+      "bbox_max_mm": [
+        117.0,
+        193.0,
+        95.0
+      ]
+    },
+    {
+      "sub_id": "P02_Macro_X_Stage",
+      "part_name": "Stop_X_175_-272",
+      "material": "dark_elastomer",
+      "density_g_cm3": 1.35,
+      "volume_mm3": 3864.0,
+      "mass_g": 5.22,
+      "cg_mm": [
+        -268.5,
+        175.0,
+        76.5
+      ],
+      "bbox_min_mm": [
+        -272.0,
+        163.0,
+        65.0
+      ],
+      "bbox_max_mm": [
+        -265.0,
+        187.0,
+        88.0
+      ]
+    },
+    {
+      "sub_id": "P02_Macro_X_Stage",
+      "part_name": "Stop_X_175_265",
+      "material": "dark_elastomer",
+      "density_g_cm3": 1.35,
+      "volume_mm3": 3864.0,
+      "mass_g": 5.22,
+      "cg_mm": [
+        268.5,
+        175.0,
+        76.5
+      ],
+      "bbox_min_mm": [
+        265.0,
+        163.0,
+        65.0
+      ],
+      "bbox_max_mm": [
+        272.0,
+        187.0,
+        88.0
+      ]
+    },
+    {
+      "sub_id": "P02_Macro_X_Stage",
+      "part_name": "THK_Rail_X_425",
+      "material": "hardened_steel",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 219420.0,
+      "mass_g": 1722.45,
+      "cg_mm": [
+        0.0,
+        425.0,
+        74.0
+      ],
+      "bbox_min_mm": [
+        -265.0,
+        413.5,
+        65.0
+      ],
+      "bbox_max_mm": [
+        265.0,
+        436.5,
+        83.0
+      ]
+    },
+    {
+      "sub_id": "P02_Macro_X_Stage",
+      "part_name": "THK_Block_X_425_-85",
+      "material": "dark_anodized",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 52992.0,
+      "mass_g": 415.99,
+      "cg_mm": [
+        -85.0,
+        425.0,
+        83.5
+      ],
+      "bbox_min_mm": [
+        -117.0,
+        407.0,
+        72.0
+      ],
+      "bbox_max_mm": [
+        -53.0,
+        443.0,
+        95.0
+      ]
+    },
+    {
+      "sub_id": "P02_Macro_X_Stage",
+      "part_name": "THK_Block_X_425_85",
+      "material": "dark_anodized",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 52992.0,
+      "mass_g": 415.99,
+      "cg_mm": [
+        85.0,
+        425.0,
+        83.5
+      ],
+      "bbox_min_mm": [
+        53.0,
+        407.0,
+        72.0
+      ],
+      "bbox_max_mm": [
+        117.0,
+        443.0,
+        95.0
+      ]
+    },
+    {
+      "sub_id": "P02_Macro_X_Stage",
+      "part_name": "Stop_X_425_-272",
+      "material": "dark_elastomer",
+      "density_g_cm3": 1.35,
+      "volume_mm3": 3864.0,
+      "mass_g": 5.22,
+      "cg_mm": [
+        -268.5,
+        425.0,
+        76.5
+      ],
+      "bbox_min_mm": [
+        -272.0,
+        413.0,
+        65.0
+      ],
+      "bbox_max_mm": [
+        -265.0,
+        437.0,
+        88.0
+      ]
+    },
+    {
+      "sub_id": "P02_Macro_X_Stage",
+      "part_name": "Stop_X_425_265",
+      "material": "dark_elastomer",
+      "density_g_cm3": 1.35,
+      "volume_mm3": 3864.0,
+      "mass_g": 5.22,
+      "cg_mm": [
+        268.5,
+        425.0,
+        76.5
+      ],
+      "bbox_min_mm": [
+        265.0,
+        413.0,
+        65.0
+      ],
+      "bbox_max_mm": [
+        272.0,
+        437.0,
+        88.0
+      ]
+    },
+    {
+      "sub_id": "P02_Macro_X_Stage",
+      "part_name": "M1X_U_Channel_Yoke",
+      "material": "black_anodized",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 497760.0,
+      "mass_g": 3907.42,
+      "cg_mm": [
+        0.0,
+        300.0,
+        81.34
+      ],
+      "bbox_min_mm": [
+        -255.0,
+        274.0,
+        65.0
+      ],
+      "bbox_max_mm": [
+        255.0,
+        326.0,
+        108.0
+      ]
+    },
+    {
+      "sub_id": "P02_Macro_X_Stage",
+      "part_name": "M1X_Mag_0",
+      "material": "ndfeb_red_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 7462.4,
+      "mass_g": 55.97,
+      "cg_mm": [
+        -213.0,
+        300.0,
+        90.0
+      ],
+      "bbox_min_mm": [
+        -224.0,
+        282.2,
+        74.0
+      ],
+      "bbox_max_mm": [
+        -202.0,
+        317.8,
+        106.0
+      ]
+    },
+    {
+      "sub_id": "P02_Macro_X_Stage",
+      "part_name": "M1X_Mag_1",
+      "material": "ndfeb_blue_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 7462.4,
+      "mass_g": 55.97,
+      "cg_mm": [
+        -185.0,
+        300.0,
+        90.0
+      ],
+      "bbox_min_mm": [
+        -196.0,
+        282.2,
+        74.0
+      ],
+      "bbox_max_mm": [
+        -174.0,
+        317.8,
+        106.0
+      ]
+    },
+    {
+      "sub_id": "P02_Macro_X_Stage",
+      "part_name": "M1X_Mag_2",
+      "material": "ndfeb_red_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 7462.4,
+      "mass_g": 55.97,
+      "cg_mm": [
+        -157.0,
+        300.0,
+        90.0
+      ],
+      "bbox_min_mm": [
+        -168.0,
+        282.2,
+        74.0
+      ],
+      "bbox_max_mm": [
+        -146.0,
+        317.8,
+        106.0
+      ]
+    },
+    {
+      "sub_id": "P02_Macro_X_Stage",
+      "part_name": "M1X_Mag_3",
+      "material": "ndfeb_blue_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 7462.4,
+      "mass_g": 55.97,
+      "cg_mm": [
+        -129.0,
+        300.0,
+        90.0
+      ],
+      "bbox_min_mm": [
+        -140.0,
+        282.2,
+        74.0
+      ],
+      "bbox_max_mm": [
+        -118.0,
+        317.8,
+        106.0
+      ]
+    },
+    {
+      "sub_id": "P02_Macro_X_Stage",
+      "part_name": "M1X_Mag_4",
+      "material": "ndfeb_red_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 7462.4,
+      "mass_g": 55.97,
+      "cg_mm": [
+        -101.0,
+        300.0,
+        90.0
+      ],
+      "bbox_min_mm": [
+        -112.0,
+        282.2,
+        74.0
+      ],
+      "bbox_max_mm": [
+        -90.0,
+        317.8,
+        106.0
+      ]
+    },
+    {
+      "sub_id": "P02_Macro_X_Stage",
+      "part_name": "M1X_Mag_5",
+      "material": "ndfeb_blue_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 7462.4,
+      "mass_g": 55.97,
+      "cg_mm": [
+        -73.0,
+        300.0,
+        90.0
+      ],
+      "bbox_min_mm": [
+        -84.0,
+        282.2,
+        74.0
+      ],
+      "bbox_max_mm": [
+        -62.0,
+        317.8,
+        106.0
+      ]
+    },
+    {
+      "sub_id": "P02_Macro_X_Stage",
+      "part_name": "M1X_Mag_6",
+      "material": "ndfeb_red_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 7462.4,
+      "mass_g": 55.97,
+      "cg_mm": [
+        -45.0,
+        300.0,
+        90.0
+      ],
+      "bbox_min_mm": [
+        -56.0,
+        282.2,
+        74.0
+      ],
+      "bbox_max_mm": [
+        -34.0,
+        317.8,
+        106.0
+      ]
+    },
+    {
+      "sub_id": "P02_Macro_X_Stage",
+      "part_name": "M1X_Mag_7",
+      "material": "ndfeb_blue_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 7462.4,
+      "mass_g": 55.97,
+      "cg_mm": [
+        -17.0,
+        300.0,
+        90.0
+      ],
+      "bbox_min_mm": [
+        -28.0,
+        282.2,
+        74.0
+      ],
+      "bbox_max_mm": [
+        -6.0,
+        317.8,
+        106.0
+      ]
+    },
+    {
+      "sub_id": "P02_Macro_X_Stage",
+      "part_name": "M1X_Mag_8",
+      "material": "ndfeb_red_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 7462.4,
+      "mass_g": 55.97,
+      "cg_mm": [
+        11.0,
+        300.0,
+        90.0
+      ],
+      "bbox_min_mm": [
+        0.0,
+        282.2,
+        74.0
+      ],
+      "bbox_max_mm": [
+        22.0,
+        317.8,
+        106.0
+      ]
+    },
+    {
+      "sub_id": "P02_Macro_X_Stage",
+      "part_name": "M1X_Mag_9",
+      "material": "ndfeb_blue_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 7462.4,
+      "mass_g": 55.97,
+      "cg_mm": [
+        39.0,
+        300.0,
+        90.0
+      ],
+      "bbox_min_mm": [
+        28.0,
+        282.2,
+        74.0
+      ],
+      "bbox_max_mm": [
+        50.0,
+        317.8,
+        106.0
+      ]
+    },
+    {
+      "sub_id": "P02_Macro_X_Stage",
+      "part_name": "M1X_Mag_10",
+      "material": "ndfeb_red_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 7462.4,
+      "mass_g": 55.97,
+      "cg_mm": [
+        67.0,
+        300.0,
+        90.0
+      ],
+      "bbox_min_mm": [
+        56.0,
+        282.2,
+        74.0
+      ],
+      "bbox_max_mm": [
+        78.0,
+        317.8,
+        106.0
+      ]
+    },
+    {
+      "sub_id": "P02_Macro_X_Stage",
+      "part_name": "M1X_Mag_11",
+      "material": "ndfeb_blue_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 7462.4,
+      "mass_g": 55.97,
+      "cg_mm": [
+        95.0,
+        300.0,
+        90.0
+      ],
+      "bbox_min_mm": [
+        84.0,
+        282.2,
+        74.0
+      ],
+      "bbox_max_mm": [
+        106.0,
+        317.8,
+        106.0
+      ]
+    },
+    {
+      "sub_id": "P02_Macro_X_Stage",
+      "part_name": "M1X_Mag_12",
+      "material": "ndfeb_red_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 7462.4,
+      "mass_g": 55.97,
+      "cg_mm": [
+        123.0,
+        300.0,
+        90.0
+      ],
+      "bbox_min_mm": [
+        112.0,
+        282.2,
+        74.0
+      ],
+      "bbox_max_mm": [
+        134.0,
+        317.8,
+        106.0
+      ]
+    },
+    {
+      "sub_id": "P02_Macro_X_Stage",
+      "part_name": "M1X_Mag_13",
+      "material": "ndfeb_blue_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 7462.4,
+      "mass_g": 55.97,
+      "cg_mm": [
+        151.0,
+        300.0,
+        90.0
+      ],
+      "bbox_min_mm": [
+        140.0,
+        282.2,
+        74.0
+      ],
+      "bbox_max_mm": [
+        162.0,
+        317.8,
+        106.0
+      ]
+    },
+    {
+      "sub_id": "P02_Macro_X_Stage",
+      "part_name": "M1X_Mag_14",
+      "material": "ndfeb_red_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 7462.4,
+      "mass_g": 55.97,
+      "cg_mm": [
+        179.0,
+        300.0,
+        90.0
+      ],
+      "bbox_min_mm": [
+        168.0,
+        282.2,
+        74.0
+      ],
+      "bbox_max_mm": [
+        190.0,
+        317.8,
+        106.0
+      ]
+    },
+    {
+      "sub_id": "P02_Macro_X_Stage",
+      "part_name": "M1X_Mag_15",
+      "material": "ndfeb_blue_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 7462.4,
+      "mass_g": 55.97,
+      "cg_mm": [
+        207.0,
+        300.0,
+        90.0
+      ],
+      "bbox_min_mm": [
+        196.0,
+        282.2,
+        74.0
+      ],
+      "bbox_max_mm": [
+        218.0,
+        317.8,
+        106.0
+      ]
+    },
+    {
+      "sub_id": "P02_Macro_X_Stage",
+      "part_name": "M1X_Copper_Forcer",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 64680.0,
+      "mass_g": 465.7,
+      "cg_mm": [
+        -0.0,
+        300.0,
+        92.5
+      ],
+      "bbox_min_mm": [
+        -70.0,
+        293.0,
+        76.0
+      ],
+      "bbox_max_mm": [
+        70.0,
+        307.0,
+        109.0
+      ]
+    },
+    {
+      "sub_id": "P02_Macro_X_Stage",
+      "part_name": "M1X_Forcer_Flange",
+      "material": "cnc_aluminum",
+      "density_g_cm3": 2.81,
+      "volume_mm3": 26048.0,
+      "mass_g": 73.19,
+      "cg_mm": [
+        -0.0,
+        300.0,
+        113.0
+      ],
+      "bbox_min_mm": [
+        -74.0,
+        289.0,
+        109.0
+      ],
+      "bbox_max_mm": [
+        74.0,
+        311.0,
+        117.0
+      ]
+    },
+    {
+      "sub_id": "P02_Macro_X_Stage",
+      "part_name": "ENC1X_Optical_Scale",
+      "material": "optical_glass_scale",
+      "density_g_cm3": 2.5,
+      "volume_mm3": 33800.0,
+      "mass_g": 84.5,
+      "cg_mm": [
+        -0.0,
+        142.5,
+        71.5
+      ],
+      "bbox_min_mm": [
+        -260.0,
+        140.0,
+        65.0
+      ],
+      "bbox_max_mm": [
+        260.0,
+        145.0,
+        78.0
+      ]
+    },
+    {
+      "sub_id": "P02_Macro_X_Stage",
+      "part_name": "ENC1X_Readhead",
+      "material": "blue_anodized",
+      "density_g_cm3": 2.81,
+      "volume_mm3": 15552.0,
+      "mass_g": 43.7,
+      "cg_mm": [
+        -0.0,
+        143.0,
+        84.0
+      ],
+      "bbox_min_mm": [
+        -18.0,
+        134.0,
+        72.0
+      ],
+      "bbox_max_mm": [
+        18.0,
+        152.0,
+        96.0
+      ]
+    },
+    {
+      "sub_id": "P02_Macro_X_Stage",
+      "part_name": "X_Carriage_Plate",
+      "material": "cnc_aluminum",
+      "density_g_cm3": 2.81,
+      "volume_mm3": 1578400.0,
+      "mass_g": 4435.3,
+      "cg_mm": [
+        -0.0,
+        299.7,
+        105.73
+      ],
+      "bbox_min_mm": [
+        -125.0,
+        148.0,
+        95.0
+      ],
+      "bbox_max_mm": [
+        125.0,
+        452.0,
+        117.0
+      ]
+    },
+    {
+      "sub_id": "P03_Macro_Y_Stage",
+      "part_name": "THK_Rail_Y_-92",
+      "material": "hardened_steel",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 106560.0,
+      "mass_g": 836.5,
+      "cg_mm": [
+        -92.0,
+        300.0,
+        126.0
+      ],
+      "bbox_min_mm": [
+        -102.0,
+        152.0,
+        117.0
+      ],
+      "bbox_max_mm": [
+        -82.0,
+        448.0,
+        135.0
+      ]
+    },
+    {
+      "sub_id": "P03_Macro_Y_Stage",
+      "part_name": "THK_Block_Y_-92_235",
+      "material": "dark_anodized",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 41216.0,
+      "mass_g": 323.55,
+      "cg_mm": [
+        -92.0,
+        235.0,
+        135.5
+      ],
+      "bbox_min_mm": [
+        -108.0,
+        207.0,
+        124.0
+      ],
+      "bbox_max_mm": [
+        -76.0,
+        263.0,
+        147.0
+      ]
+    },
+    {
+      "sub_id": "P03_Macro_Y_Stage",
+      "part_name": "THK_Block_Y_-92_380",
+      "material": "dark_anodized",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 41216.0,
+      "mass_g": 323.55,
+      "cg_mm": [
+        -92.0,
+        380.0,
+        135.5
+      ],
+      "bbox_min_mm": [
+        -108.0,
+        352.0,
+        124.0
+      ],
+      "bbox_max_mm": [
+        -76.0,
+        408.0,
+        147.0
+      ]
+    },
+    {
+      "sub_id": "P03_Macro_Y_Stage",
+      "part_name": "THK_Rail_Y_92",
+      "material": "hardened_steel",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 106560.0,
+      "mass_g": 836.5,
+      "cg_mm": [
+        92.0,
+        300.0,
+        126.0
+      ],
+      "bbox_min_mm": [
+        82.0,
+        152.0,
+        117.0
+      ],
+      "bbox_max_mm": [
+        102.0,
+        448.0,
+        135.0
+      ]
+    },
+    {
+      "sub_id": "P03_Macro_Y_Stage",
+      "part_name": "THK_Block_Y_92_235",
+      "material": "dark_anodized",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 41216.0,
+      "mass_g": 323.55,
+      "cg_mm": [
+        92.0,
+        235.0,
+        135.5
+      ],
+      "bbox_min_mm": [
+        76.0,
+        207.0,
+        124.0
+      ],
+      "bbox_max_mm": [
+        108.0,
+        263.0,
+        147.0
+      ]
+    },
+    {
+      "sub_id": "P03_Macro_Y_Stage",
+      "part_name": "THK_Block_Y_92_380",
+      "material": "dark_anodized",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 41216.0,
+      "mass_g": 323.55,
+      "cg_mm": [
+        92.0,
+        380.0,
+        135.5
+      ],
+      "bbox_min_mm": [
+        76.0,
+        352.0,
+        124.0
+      ],
+      "bbox_max_mm": [
+        108.0,
+        408.0,
+        147.0
+      ]
+    },
+    {
+      "sub_id": "P03_Macro_Y_Stage",
+      "part_name": "M2Y_U_Channel_Yoke",
+      "material": "black_anodized",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 234584.0,
+      "mass_g": 1841.48,
+      "cg_mm": [
+        -0.0,
+        300.0,
+        132.96
+      ],
+      "bbox_min_mm": [
+        -24.0,
+        158.0,
+        117.0
+      ],
+      "bbox_max_mm": [
+        24.0,
+        442.0,
+        159.0
+      ]
+    },
+    {
+      "sub_id": "P03_Macro_Y_Stage",
+      "part_name": "M2Y_Mag_0",
+      "material": "ndfeb_red_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 6451.2,
+      "mass_g": 48.38,
+      "cg_mm": [
+        0.0,
+        182.5,
+        141.0
+      ],
+      "bbox_min_mm": [
+        -16.8,
+        172.0,
+        125.0
+      ],
+      "bbox_max_mm": [
+        16.8,
+        193.0,
+        157.0
+      ]
+    },
+    {
+      "sub_id": "P03_Macro_Y_Stage",
+      "part_name": "M2Y_Mag_1",
+      "material": "ndfeb_blue_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 6451.2,
+      "mass_g": 48.38,
+      "cg_mm": [
+        0.0,
+        209.0,
+        141.0
+      ],
+      "bbox_min_mm": [
+        -16.8,
+        198.5,
+        125.0
+      ],
+      "bbox_max_mm": [
+        16.8,
+        219.5,
+        157.0
+      ]
+    },
+    {
+      "sub_id": "P03_Macro_Y_Stage",
+      "part_name": "M2Y_Mag_2",
+      "material": "ndfeb_red_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 6451.2,
+      "mass_g": 48.38,
+      "cg_mm": [
+        0.0,
+        235.5,
+        141.0
+      ],
+      "bbox_min_mm": [
+        -16.8,
+        225.0,
+        125.0
+      ],
+      "bbox_max_mm": [
+        16.8,
+        246.0,
+        157.0
+      ]
+    },
+    {
+      "sub_id": "P03_Macro_Y_Stage",
+      "part_name": "M2Y_Mag_3",
+      "material": "ndfeb_blue_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 6451.2,
+      "mass_g": 48.38,
+      "cg_mm": [
+        0.0,
+        262.0,
+        141.0
+      ],
+      "bbox_min_mm": [
+        -16.8,
+        251.5,
+        125.0
+      ],
+      "bbox_max_mm": [
+        16.8,
+        272.5,
+        157.0
+      ]
+    },
+    {
+      "sub_id": "P03_Macro_Y_Stage",
+      "part_name": "M2Y_Mag_4",
+      "material": "ndfeb_red_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 6451.2,
+      "mass_g": 48.38,
+      "cg_mm": [
+        0.0,
+        288.5,
+        141.0
+      ],
+      "bbox_min_mm": [
+        -16.8,
+        278.0,
+        125.0
+      ],
+      "bbox_max_mm": [
+        16.8,
+        299.0,
+        157.0
+      ]
+    },
+    {
+      "sub_id": "P03_Macro_Y_Stage",
+      "part_name": "M2Y_Mag_5",
+      "material": "ndfeb_blue_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 6451.2,
+      "mass_g": 48.38,
+      "cg_mm": [
+        0.0,
+        315.0,
+        141.0
+      ],
+      "bbox_min_mm": [
+        -16.8,
+        304.5,
+        125.0
+      ],
+      "bbox_max_mm": [
+        16.8,
+        325.5,
+        157.0
+      ]
+    },
+    {
+      "sub_id": "P03_Macro_Y_Stage",
+      "part_name": "M2Y_Mag_6",
+      "material": "ndfeb_red_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 6451.2,
+      "mass_g": 48.38,
+      "cg_mm": [
+        0.0,
+        341.5,
+        141.0
+      ],
+      "bbox_min_mm": [
+        -16.8,
+        331.0,
+        125.0
+      ],
+      "bbox_max_mm": [
+        16.8,
+        352.0,
+        157.0
+      ]
+    },
+    {
+      "sub_id": "P03_Macro_Y_Stage",
+      "part_name": "M2Y_Mag_7",
+      "material": "ndfeb_blue_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 6451.2,
+      "mass_g": 48.38,
+      "cg_mm": [
+        0.0,
+        368.0,
+        141.0
+      ],
+      "bbox_min_mm": [
+        -16.8,
+        357.5,
+        125.0
+      ],
+      "bbox_max_mm": [
+        16.8,
+        378.5,
+        157.0
+      ]
+    },
+    {
+      "sub_id": "P03_Macro_Y_Stage",
+      "part_name": "M2Y_Mag_8",
+      "material": "ndfeb_red_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 6451.2,
+      "mass_g": 48.38,
+      "cg_mm": [
+        0.0,
+        394.5,
+        141.0
+      ],
+      "bbox_min_mm": [
+        -16.8,
+        384.0,
+        125.0
+      ],
+      "bbox_max_mm": [
+        16.8,
+        405.0,
+        157.0
+      ]
+    },
+    {
+      "sub_id": "P03_Macro_Y_Stage",
+      "part_name": "M2Y_Mag_9",
+      "material": "ndfeb_blue_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 6451.2,
+      "mass_g": 48.38,
+      "cg_mm": [
+        0.0,
+        421.0,
+        141.0
+      ],
+      "bbox_min_mm": [
+        -16.8,
+        410.5,
+        125.0
+      ],
+      "bbox_max_mm": [
+        16.8,
+        431.5,
+        157.0
+      ]
+    },
+    {
+      "sub_id": "P03_Macro_Y_Stage",
+      "part_name": "M2Y_Copper_Forcer",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 75600.0,
+      "mass_g": 544.32,
+      "cg_mm": [
+        -0.0,
+        305.0,
+        144.5
+      ],
+      "bbox_min_mm": [
+        -9.0,
+        245.0,
+        127.0
+      ],
+      "bbox_max_mm": [
+        9.0,
+        365.0,
+        162.0
+      ]
+    },
+    {
+      "sub_id": "P03_Macro_Y_Stage",
+      "part_name": "ENC2Y_Optical_Scale",
+      "material": "optical_glass_scale",
+      "density_g_cm3": 2.5,
+      "volume_mm3": 18850.0,
+      "mass_g": 47.12,
+      "cg_mm": [
+        115.5,
+        300.0,
+        123.5
+      ],
+      "bbox_min_mm": [
+        113.0,
+        155.0,
+        117.0
+      ],
+      "bbox_max_mm": [
+        118.0,
+        445.0,
+        130.0
+      ]
+    },
+    {
+      "sub_id": "P03_Macro_Y_Stage",
+      "part_name": "ENC2Y_Readhead",
+      "material": "blue_anodized",
+      "density_g_cm3": 2.81,
+      "volume_mm3": 12512.0,
+      "mass_g": 35.16,
+      "cg_mm": [
+        114.0,
+        305.0,
+        137.5
+      ],
+      "bbox_min_mm": [
+        106.0,
+        288.0,
+        126.0
+      ],
+      "bbox_max_mm": [
+        122.0,
+        322.0,
+        149.0
+      ]
+    },
+    {
+      "sub_id": "P03_Macro_Y_Stage",
+      "part_name": "Y_Carriage_Saddle",
+      "material": "cnc_aluminum",
+      "density_g_cm3": 2.81,
+      "volume_mm3": 1089280.0,
+      "mass_g": 3060.88,
+      "cg_mm": [
+        -0.0,
+        311.9,
+        158.85
+      ],
+      "bbox_min_mm": [
+        -112.0,
+        204.0,
+        147.0
+      ],
+      "bbox_max_mm": [
+        112.0,
+        414.0,
+        171.0
+      ]
+    },
+    {
+      "sub_id": "P04_Macro_Z_Stage",
+      "part_name": "Z_Column_Main_Tower",
+      "material": "cnc_aluminum",
+      "density_g_cm3": 2.81,
+      "volume_mm3": 4851056.0,
+      "mass_g": 13631.47,
+      "cg_mm": [
+        -0.0,
+        322.15,
+        314.55
+      ],
+      "bbox_min_mm": [
+        -102.0,
+        248.0,
+        171.0
+      ],
+      "bbox_max_mm": [
+        102.0,
+        408.0,
+        475.0
+      ]
+    },
+    {
+      "sub_id": "P04_Macro_Z_Stage",
+      "part_name": "THK_Rail_Z_-58",
+      "material": "hardened_steel",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 98280.0,
+      "mass_g": 771.5,
+      "cg_mm": [
+        -58.0,
+        253.0,
+        331.5
+      ],
+      "bbox_min_mm": [
+        -68.0,
+        244.0,
+        195.0
+      ],
+      "bbox_max_mm": [
+        -48.0,
+        262.0,
+        468.0
+      ]
+    },
+    {
+      "sub_id": "P04_Macro_Z_Stage",
+      "part_name": "THK_Block_Z_-58_255",
+      "material": "dark_anodized",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 31680.0,
+      "mass_g": 248.69,
+      "cg_mm": [
+        -58.0,
+        243.0,
+        255.0
+      ],
+      "bbox_min_mm": [
+        -73.0,
+        232.0,
+        231.0
+      ],
+      "bbox_max_mm": [
+        -43.0,
+        254.0,
+        279.0
+      ]
+    },
+    {
+      "sub_id": "P04_Macro_Z_Stage",
+      "part_name": "THK_Block_Z_-58_338",
+      "material": "dark_anodized",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 31680.0,
+      "mass_g": 248.69,
+      "cg_mm": [
+        -58.0,
+        243.0,
+        338.0
+      ],
+      "bbox_min_mm": [
+        -73.0,
+        232.0,
+        314.0
+      ],
+      "bbox_max_mm": [
+        -43.0,
+        254.0,
+        362.0
+      ]
+    },
+    {
+      "sub_id": "P04_Macro_Z_Stage",
+      "part_name": "THK_Rail_Z_58",
+      "material": "hardened_steel",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 98280.0,
+      "mass_g": 771.5,
+      "cg_mm": [
+        58.0,
+        253.0,
+        331.5
+      ],
+      "bbox_min_mm": [
+        48.0,
+        244.0,
+        195.0
+      ],
+      "bbox_max_mm": [
+        68.0,
+        262.0,
+        468.0
+      ]
+    },
+    {
+      "sub_id": "P04_Macro_Z_Stage",
+      "part_name": "THK_Block_Z_58_255",
+      "material": "dark_anodized",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 31680.0,
+      "mass_g": 248.69,
+      "cg_mm": [
+        58.0,
+        243.0,
+        255.0
+      ],
+      "bbox_min_mm": [
+        43.0,
+        232.0,
+        231.0
+      ],
+      "bbox_max_mm": [
+        73.0,
+        254.0,
+        279.0
+      ]
+    },
+    {
+      "sub_id": "P04_Macro_Z_Stage",
+      "part_name": "THK_Block_Z_58_338",
+      "material": "dark_anodized",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 31680.0,
+      "mass_g": 248.69,
+      "cg_mm": [
+        58.0,
+        243.0,
+        338.0
+      ],
+      "bbox_min_mm": [
+        43.0,
+        232.0,
+        314.0
+      ],
+      "bbox_max_mm": [
+        73.0,
+        254.0,
+        362.0
+      ]
+    },
+    {
+      "sub_id": "P04_Macro_Z_Stage",
+      "part_name": "M3Z_U_Channel_Yoke",
+      "material": "black_anodized",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 197024.0,
+      "mass_g": 1546.64,
+      "cg_mm": [
+        -0.0,
+        245.51,
+        331.0
+      ],
+      "bbox_min_mm": [
+        -22.0,
+        218.0,
+        200.0
+      ],
+      "bbox_max_mm": [
+        22.0,
+        262.0,
+        462.0
+      ]
+    },
+    {
+      "sub_id": "P04_Macro_Z_Stage",
+      "part_name": "M3Z_Mag_0",
+      "material": "ndfeb_red_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 6604.8,
+      "mass_g": 49.54,
+      "cg_mm": [
+        -0.0,
+        236.0,
+        224.0
+      ],
+      "bbox_min_mm": [
+        -15.8,
+        220.0,
+        212.0
+      ],
+      "bbox_max_mm": [
+        15.8,
+        252.0,
+        236.0
+      ]
+    },
+    {
+      "sub_id": "P04_Macro_Z_Stage",
+      "part_name": "M3Z_Mag_1",
+      "material": "ndfeb_blue_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 6604.8,
+      "mass_g": 49.54,
+      "cg_mm": [
+        -0.0,
+        236.0,
+        254.0
+      ],
+      "bbox_min_mm": [
+        -15.8,
+        220.0,
+        242.0
+      ],
+      "bbox_max_mm": [
+        15.8,
+        252.0,
+        266.0
+      ]
+    },
+    {
+      "sub_id": "P04_Macro_Z_Stage",
+      "part_name": "M3Z_Mag_2",
+      "material": "ndfeb_red_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 6604.8,
+      "mass_g": 49.54,
+      "cg_mm": [
+        -0.0,
+        236.0,
+        284.0
+      ],
+      "bbox_min_mm": [
+        -15.8,
+        220.0,
+        272.0
+      ],
+      "bbox_max_mm": [
+        15.8,
+        252.0,
+        296.0
+      ]
+    },
+    {
+      "sub_id": "P04_Macro_Z_Stage",
+      "part_name": "M3Z_Mag_3",
+      "material": "ndfeb_blue_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 6604.8,
+      "mass_g": 49.54,
+      "cg_mm": [
+        -0.0,
+        236.0,
+        314.0
+      ],
+      "bbox_min_mm": [
+        -15.8,
+        220.0,
+        302.0
+      ],
+      "bbox_max_mm": [
+        15.8,
+        252.0,
+        326.0
+      ]
+    },
+    {
+      "sub_id": "P04_Macro_Z_Stage",
+      "part_name": "M3Z_Mag_4",
+      "material": "ndfeb_red_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 6604.8,
+      "mass_g": 49.54,
+      "cg_mm": [
+        -0.0,
+        236.0,
+        344.0
+      ],
+      "bbox_min_mm": [
+        -15.8,
+        220.0,
+        332.0
+      ],
+      "bbox_max_mm": [
+        15.8,
+        252.0,
+        356.0
+      ]
+    },
+    {
+      "sub_id": "P04_Macro_Z_Stage",
+      "part_name": "M3Z_Mag_5",
+      "material": "ndfeb_blue_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 6604.8,
+      "mass_g": 49.54,
+      "cg_mm": [
+        -0.0,
+        236.0,
+        374.0
+      ],
+      "bbox_min_mm": [
+        -15.8,
+        220.0,
+        362.0
+      ],
+      "bbox_max_mm": [
+        15.8,
+        252.0,
+        386.0
+      ]
+    },
+    {
+      "sub_id": "P04_Macro_Z_Stage",
+      "part_name": "M3Z_Mag_6",
+      "material": "ndfeb_red_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 6604.8,
+      "mass_g": 49.54,
+      "cg_mm": [
+        -0.0,
+        236.0,
+        404.0
+      ],
+      "bbox_min_mm": [
+        -15.8,
+        220.0,
+        392.0
+      ],
+      "bbox_max_mm": [
+        15.8,
+        252.0,
+        416.0
+      ]
+    },
+    {
+      "sub_id": "P04_Macro_Z_Stage",
+      "part_name": "M3Z_Mag_7",
+      "material": "ndfeb_blue_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 6604.8,
+      "mass_g": 49.54,
+      "cg_mm": [
+        -0.0,
+        236.0,
+        434.0
+      ],
+      "bbox_min_mm": [
+        -15.8,
+        220.0,
+        422.0
+      ],
+      "bbox_max_mm": [
+        15.8,
+        252.0,
+        446.0
+      ]
+    },
+    {
+      "sub_id": "P04_Macro_Z_Stage",
+      "part_name": "M3Z_Copper_Forcer",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 78660.0,
+      "mass_g": 566.35,
+      "cg_mm": [
+        -0.0,
+        231.0,
+        297.5
+      ],
+      "bbox_min_mm": [
+        -9.0,
+        212.0,
+        240.0
+      ],
+      "bbox_max_mm": [
+        9.0,
+        250.0,
+        355.0
+      ]
+    },
+    {
+      "sub_id": "P04_Macro_Z_Stage",
+      "part_name": "ENC3Z_Optical_Scale",
+      "material": "optical_glass_scale",
+      "density_g_cm3": 2.5,
+      "volume_mm3": 15180.0,
+      "mass_g": 37.95,
+      "cg_mm": [
+        -77.5,
+        256.0,
+        331.5
+      ],
+      "bbox_min_mm": [
+        -80.0,
+        250.0,
+        205.0
+      ],
+      "bbox_max_mm": [
+        -75.0,
+        262.0,
+        458.0
+      ]
+    },
+    {
+      "sub_id": "P04_Macro_Z_Stage",
+      "part_name": "ENC3Z_Readhead",
+      "material": "blue_anodized",
+      "density_g_cm3": 2.81,
+      "volume_mm3": 9216.0,
+      "mass_g": 25.9,
+      "cg_mm": [
+        -78.0,
+        247.0,
+        298.0
+      ],
+      "bbox_min_mm": [
+        -86.0,
+        238.0,
+        282.0
+      ],
+      "bbox_max_mm": [
+        -70.0,
+        256.0,
+        314.0
+      ]
+    },
+    {
+      "sub_id": "P04_Macro_Z_Stage",
+      "part_name": "BRK_Z_Stainless_Rod",
+      "material": "stainless_steel",
+      "density_g_cm3": 7.9,
+      "volume_mm3": 20420.35,
+      "mass_g": 161.32,
+      "cg_mm": [
+        -36.0,
+        276.0,
+        330.0
+      ],
+      "bbox_min_mm": [
+        -41.0,
+        271.0,
+        200.0
+      ],
+      "bbox_max_mm": [
+        -31.0,
+        281.0,
+        460.0
+      ]
+    },
+    {
+      "sub_id": "P04_Macro_Z_Stage",
+      "part_name": "BRK_Z_FailSafe_Brake",
+      "material": "black_anodized",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 30561.41,
+      "mass_g": 239.91,
+      "cg_mm": [
+        -36.0,
+        276.0,
+        297.0
+      ],
+      "bbox_min_mm": [
+        -52.0,
+        260.0,
+        278.0
+      ],
+      "bbox_max_mm": [
+        -20.0,
+        292.0,
+        316.0
+      ]
+    },
+    {
+      "sub_id": "P04_Macro_Z_Stage",
+      "part_name": "Airpel_Glass_Cylinder",
+      "material": "borosilicate_glass",
+      "density_g_cm3": 2.23,
+      "volume_mm3": 46107.52,
+      "mass_g": 102.82,
+      "cg_mm": [
+        106.0,
+        298.0,
+        304.0
+      ],
+      "bbox_min_mm": [
+        90.2,
+        282.2,
+        213.0
+      ],
+      "bbox_max_mm": [
+        121.8,
+        313.8,
+        395.0
+      ]
+    },
+    {
+      "sub_id": "P04_Macro_Z_Stage",
+      "part_name": "Airpel_Graphite_Piston",
+      "material": "dark_graphite",
+      "density_g_cm3": 1.85,
+      "volume_mm3": 11970.22,
+      "mass_g": 22.14,
+      "cg_mm": [
+        106.0,
+        298.0,
+        300.0
+      ],
+      "bbox_min_mm": [
+        93.4,
+        285.4,
+        288.0
+      ],
+      "bbox_max_mm": [
+        118.6,
+        310.6,
+        312.0
+      ]
+    },
+    {
+      "sub_id": "P04_Macro_Z_Stage",
+      "part_name": "Airpel_Pushrod",
+      "material": "stainless_steel",
+      "density_g_cm3": 7.9,
+      "volume_mm3": 7288.49,
+      "mass_g": 57.58,
+      "cg_mm": [
+        106.0,
+        298.0,
+        384.5
+      ],
+      "bbox_min_mm": [
+        102.0,
+        294.0,
+        312.0
+      ],
+      "bbox_max_mm": [
+        110.0,
+        302.0,
+        457.0
+      ]
+    },
+    {
+      "sub_id": "P04_Macro_Z_Stage",
+      "part_name": "Airpel_Caps_Brackets",
+      "material": "blue_anodized",
+      "density_g_cm3": 2.81,
+      "volume_mm3": 81996.06,
+      "mass_g": 230.41,
+      "cg_mm": [
+        100.85,
+        298.0,
+        294.32
+      ],
+      "bbox_min_mm": [
+        68.0,
+        280.5,
+        195.0
+      ],
+      "bbox_max_mm": [
+        123.5,
+        315.5,
+        413.0
+      ]
+    },
+    {
+      "sub_id": "P04_Macro_Z_Stage",
+      "part_name": "Airpel_Pneumatic_Fitting",
+      "material": "brass_gold",
+      "density_g_cm3": 8.5,
+      "volume_mm3": 1099.56,
+      "mass_g": 9.35,
+      "cg_mm": [
+        130.0,
+        298.0,
+        204.0
+      ],
+      "bbox_min_mm": [
+        123.0,
+        293.0,
+        199.0
+      ],
+      "bbox_max_mm": [
+        137.0,
+        303.0,
+        209.0
+      ]
+    },
+    {
+      "sub_id": "P04_Macro_Z_Stage",
+      "part_name": "Z_Carriage_Roll_Mount",
+      "material": "cnc_aluminum",
+      "density_g_cm3": 2.81,
+      "volume_mm3": 735193.05,
+      "mass_g": 2065.89,
+      "cg_mm": [
+        0.0,
+        225.75,
+        295.0
+      ],
+      "bbox_min_mm": [
+        -78.0,
+        208.0,
+        224.0
+      ],
+      "bbox_max_mm": [
+        78.0,
+        242.0,
+        366.0
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "J4_Roll_Y_Cutaway_Housing",
+      "material": "cutaway_shell_alu",
+      "density_g_cm3": 2.81,
+      "volume_mm3": 193438.49,
+      "mass_g": 543.56,
+      "cg_mm": [
+        10.25,
+        177.0,
+        283.91
+      ],
+      "bbox_min_mm": [
+        -68.0,
+        146.0,
+        227.0
+      ],
+      "bbox_max_mm": [
+        68.0,
+        208.0,
+        363.0
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "J4_Roll_Hollow_Cable_Bore",
+      "material": "stainless_steel",
+      "density_g_cm3": 7.9,
+      "volume_mm3": 36034.07,
+      "mass_g": 284.67,
+      "cg_mm": [
+        0.0,
+        177.0,
+        295.0
+      ],
+      "bbox_min_mm": [
+        -18.0,
+        140.0,
+        277.0
+      ],
+      "bbox_max_mm": [
+        18.0,
+        214.0,
+        313.0
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M4_Roll_Stator_Coil_0",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 5734.03,
+      "mass_g": 41.29,
+      "cg_mm": [
+        47.0,
+        183.0,
+        295.0
+      ],
+      "bbox_min_mm": [
+        39.2,
+        168.0,
+        287.2
+      ],
+      "bbox_max_mm": [
+        54.8,
+        198.0,
+        302.8
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M4_Roll_Rotor_Mag_0",
+      "material": "ndfeb_red_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 2758.57,
+      "mass_g": 20.69,
+      "cg_mm": [
+        31.41,
+        183.0,
+        303.36
+      ],
+      "bbox_min_mm": [
+        25.81,
+        169.0,
+        297.76
+      ],
+      "bbox_max_mm": [
+        37.01,
+        197.0,
+        308.96
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M4_Roll_Stator_Coil_1",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 5734.03,
+      "mass_g": 41.29,
+      "cg_mm": [
+        40.7,
+        183.0,
+        318.5
+      ],
+      "bbox_min_mm": [
+        32.9,
+        168.0,
+        310.7
+      ],
+      "bbox_max_mm": [
+        48.5,
+        198.0,
+        326.3
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M4_Roll_Rotor_Mag_1",
+      "material": "ndfeb_blue_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 2758.57,
+      "mass_g": 20.69,
+      "cg_mm": [
+        23.02,
+        183.0,
+        317.94
+      ],
+      "bbox_min_mm": [
+        17.42,
+        169.0,
+        312.34
+      ],
+      "bbox_max_mm": [
+        28.62,
+        197.0,
+        323.54
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M4_Roll_Stator_Coil_2",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 5734.03,
+      "mass_g": 41.29,
+      "cg_mm": [
+        23.5,
+        183.0,
+        335.7
+      ],
+      "bbox_min_mm": [
+        15.7,
+        168.0,
+        327.9
+      ],
+      "bbox_max_mm": [
+        31.3,
+        198.0,
+        343.5
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M4_Roll_Rotor_Mag_2",
+      "material": "ndfeb_red_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 2758.57,
+      "mass_g": 20.69,
+      "cg_mm": [
+        8.47,
+        183.0,
+        326.38
+      ],
+      "bbox_min_mm": [
+        2.87,
+        169.0,
+        320.78
+      ],
+      "bbox_max_mm": [
+        14.07,
+        197.0,
+        331.98
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M4_Roll_Stator_Coil_3",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 5734.03,
+      "mass_g": 41.29,
+      "cg_mm": [
+        0.0,
+        183.0,
+        342.0
+      ],
+      "bbox_min_mm": [
+        -7.8,
+        168.0,
+        334.2
+      ],
+      "bbox_max_mm": [
+        7.8,
+        198.0,
+        349.8
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M4_Roll_Rotor_Mag_3",
+      "material": "ndfeb_blue_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 2758.57,
+      "mass_g": 20.69,
+      "cg_mm": [
+        -8.36,
+        183.0,
+        326.41
+      ],
+      "bbox_min_mm": [
+        -13.96,
+        169.0,
+        320.81
+      ],
+      "bbox_max_mm": [
+        -2.76,
+        197.0,
+        332.01
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M4_Roll_Stator_Coil_4",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 5734.03,
+      "mass_g": 41.29,
+      "cg_mm": [
+        -23.5,
+        183.0,
+        335.7
+      ],
+      "bbox_min_mm": [
+        -31.3,
+        168.0,
+        327.9
+      ],
+      "bbox_max_mm": [
+        -15.7,
+        198.0,
+        343.5
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M4_Roll_Rotor_Mag_4",
+      "material": "ndfeb_red_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 2758.57,
+      "mass_g": 20.69,
+      "cg_mm": [
+        -22.94,
+        183.0,
+        318.02
+      ],
+      "bbox_min_mm": [
+        -28.54,
+        169.0,
+        312.42
+      ],
+      "bbox_max_mm": [
+        -17.34,
+        197.0,
+        323.62
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M4_Roll_Stator_Coil_5",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 5734.03,
+      "mass_g": 41.29,
+      "cg_mm": [
+        -40.7,
+        183.0,
+        318.5
+      ],
+      "bbox_min_mm": [
+        -48.5,
+        168.0,
+        310.7
+      ],
+      "bbox_max_mm": [
+        -32.9,
+        198.0,
+        326.3
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M4_Roll_Rotor_Mag_5",
+      "material": "ndfeb_blue_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 2758.57,
+      "mass_g": 20.69,
+      "cg_mm": [
+        -31.38,
+        183.0,
+        303.47
+      ],
+      "bbox_min_mm": [
+        -36.98,
+        169.0,
+        297.87
+      ],
+      "bbox_max_mm": [
+        -25.78,
+        197.0,
+        309.07
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M4_Roll_Stator_Coil_6",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 5734.03,
+      "mass_g": 41.29,
+      "cg_mm": [
+        -47.0,
+        183.0,
+        295.0
+      ],
+      "bbox_min_mm": [
+        -54.8,
+        168.0,
+        287.2
+      ],
+      "bbox_max_mm": [
+        -39.2,
+        198.0,
+        302.8
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M4_Roll_Rotor_Mag_6",
+      "material": "ndfeb_red_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 2758.57,
+      "mass_g": 20.69,
+      "cg_mm": [
+        -31.41,
+        183.0,
+        286.64
+      ],
+      "bbox_min_mm": [
+        -37.01,
+        169.0,
+        281.04
+      ],
+      "bbox_max_mm": [
+        -25.81,
+        197.0,
+        292.24
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M4_Roll_Stator_Coil_7",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 5734.03,
+      "mass_g": 41.29,
+      "cg_mm": [
+        -40.7,
+        183.0,
+        271.5
+      ],
+      "bbox_min_mm": [
+        -48.5,
+        168.0,
+        263.7
+      ],
+      "bbox_max_mm": [
+        -32.9,
+        198.0,
+        279.3
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M4_Roll_Rotor_Mag_7",
+      "material": "ndfeb_blue_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 2758.57,
+      "mass_g": 20.69,
+      "cg_mm": [
+        -23.02,
+        183.0,
+        272.06
+      ],
+      "bbox_min_mm": [
+        -28.62,
+        169.0,
+        266.46
+      ],
+      "bbox_max_mm": [
+        -17.42,
+        197.0,
+        277.66
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M4_Roll_Stator_Coil_8",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 5734.03,
+      "mass_g": 41.29,
+      "cg_mm": [
+        -23.5,
+        183.0,
+        254.3
+      ],
+      "bbox_min_mm": [
+        -31.3,
+        168.0,
+        246.5
+      ],
+      "bbox_max_mm": [
+        -15.7,
+        198.0,
+        262.1
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M4_Roll_Rotor_Mag_8",
+      "material": "ndfeb_red_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 2758.57,
+      "mass_g": 20.69,
+      "cg_mm": [
+        -8.47,
+        183.0,
+        263.62
+      ],
+      "bbox_min_mm": [
+        -14.07,
+        169.0,
+        258.02
+      ],
+      "bbox_max_mm": [
+        -2.87,
+        197.0,
+        269.22
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M4_Roll_Stator_Coil_9",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 5734.03,
+      "mass_g": 41.29,
+      "cg_mm": [
+        -0.0,
+        183.0,
+        248.0
+      ],
+      "bbox_min_mm": [
+        -7.8,
+        168.0,
+        240.2
+      ],
+      "bbox_max_mm": [
+        7.8,
+        198.0,
+        255.8
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M4_Roll_Rotor_Mag_9",
+      "material": "ndfeb_blue_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 2758.57,
+      "mass_g": 20.69,
+      "cg_mm": [
+        8.36,
+        183.0,
+        263.59
+      ],
+      "bbox_min_mm": [
+        2.76,
+        169.0,
+        257.99
+      ],
+      "bbox_max_mm": [
+        13.96,
+        197.0,
+        269.19
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M4_Roll_Stator_Coil_10",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 5734.03,
+      "mass_g": 41.29,
+      "cg_mm": [
+        23.5,
+        183.0,
+        254.3
+      ],
+      "bbox_min_mm": [
+        15.7,
+        168.0,
+        246.5
+      ],
+      "bbox_max_mm": [
+        31.3,
+        198.0,
+        262.1
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M4_Roll_Rotor_Mag_10",
+      "material": "ndfeb_red_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 2758.57,
+      "mass_g": 20.69,
+      "cg_mm": [
+        22.94,
+        183.0,
+        271.98
+      ],
+      "bbox_min_mm": [
+        17.34,
+        169.0,
+        266.38
+      ],
+      "bbox_max_mm": [
+        28.54,
+        197.0,
+        277.58
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M4_Roll_Stator_Coil_11",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 5734.03,
+      "mass_g": 41.29,
+      "cg_mm": [
+        40.7,
+        183.0,
+        271.5
+      ],
+      "bbox_min_mm": [
+        32.9,
+        168.0,
+        263.7
+      ],
+      "bbox_max_mm": [
+        48.5,
+        198.0,
+        279.3
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M4_Roll_Rotor_Mag_11",
+      "material": "ndfeb_blue_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 2758.57,
+      "mass_g": 20.69,
+      "cg_mm": [
+        31.38,
+        183.0,
+        286.53
+      ],
+      "bbox_min_mm": [
+        25.78,
+        169.0,
+        280.93
+      ],
+      "bbox_max_mm": [
+        36.98,
+        197.0,
+        292.13
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M4_Roll_Rotor_Hub",
+      "material": "hardened_steel",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 38052.54,
+      "mass_g": 298.71,
+      "cg_mm": [
+        0.0,
+        183.0,
+        295.0
+      ],
+      "bbox_min_mm": [
+        -27.5,
+        166.0,
+        267.5
+      ],
+      "bbox_max_mm": [
+        27.5,
+        200.0,
+        322.5
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "J4_Roll_IKO_Races",
+      "material": "dark_anodized",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 86128.33,
+      "mass_g": 676.11,
+      "cg_mm": [
+        0.0,
+        157.0,
+        295.0
+      ],
+      "bbox_min_mm": [
+        -57.5,
+        150.0,
+        237.5
+      ],
+      "bbox_max_mm": [
+        57.5,
+        164.0,
+        352.5
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "J4_Roll_IKO_Roller_0",
+      "material": "hardened_steel",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 191.59,
+      "mass_g": 1.5,
+      "cg_mm": [
+        42.0,
+        157.0,
+        295.0
+      ],
+      "bbox_min_mm": [
+        38.7,
+        152.69,
+        290.69
+      ],
+      "bbox_max_mm": [
+        45.3,
+        161.31,
+        299.31
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "J4_Roll_IKO_Roller_1",
+      "material": "hardened_steel",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 191.59,
+      "mass_g": 1.5,
+      "cg_mm": [
+        39.47,
+        157.0,
+        309.36
+      ],
+      "bbox_min_mm": [
+        35.59,
+        152.69,
+        305.04
+      ],
+      "bbox_max_mm": [
+        43.35,
+        161.31,
+        313.69
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "J4_Roll_IKO_Roller_2",
+      "material": "hardened_steel",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 191.59,
+      "mass_g": 1.5,
+      "cg_mm": [
+        32.17,
+        157.0,
+        322.0
+      ],
+      "bbox_min_mm": [
+        27.96,
+        152.69,
+        317.71
+      ],
+      "bbox_max_mm": [
+        36.39,
+        161.31,
+        326.29
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "J4_Roll_IKO_Roller_3",
+      "material": "hardened_steel",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 191.59,
+      "mass_g": 1.5,
+      "cg_mm": [
+        21.0,
+        157.0,
+        331.37
+      ],
+      "bbox_min_mm": [
+        16.68,
+        152.69,
+        327.3
+      ],
+      "bbox_max_mm": [
+        25.32,
+        161.31,
+        335.45
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "J4_Roll_IKO_Roller_4",
+      "material": "hardened_steel",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 191.59,
+      "mass_g": 1.5,
+      "cg_mm": [
+        7.29,
+        157.0,
+        336.36
+      ],
+      "bbox_min_mm": [
+        2.97,
+        152.69,
+        332.74
+      ],
+      "bbox_max_mm": [
+        11.61,
+        161.31,
+        339.98
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "J4_Roll_IKO_Roller_5",
+      "material": "hardened_steel",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 191.59,
+      "mass_g": 1.5,
+      "cg_mm": [
+        -7.29,
+        157.0,
+        336.36
+      ],
+      "bbox_min_mm": [
+        -11.61,
+        152.69,
+        332.74
+      ],
+      "bbox_max_mm": [
+        -2.97,
+        161.31,
+        339.98
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "J4_Roll_IKO_Roller_6",
+      "material": "hardened_steel",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 191.59,
+      "mass_g": 1.5,
+      "cg_mm": [
+        -21.0,
+        157.0,
+        331.37
+      ],
+      "bbox_min_mm": [
+        -25.32,
+        152.69,
+        327.3
+      ],
+      "bbox_max_mm": [
+        -16.68,
+        161.31,
+        335.45
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "J4_Roll_IKO_Roller_7",
+      "material": "hardened_steel",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 191.59,
+      "mass_g": 1.5,
+      "cg_mm": [
+        -32.17,
+        157.0,
+        322.0
+      ],
+      "bbox_min_mm": [
+        -36.39,
+        152.69,
+        317.71
+      ],
+      "bbox_max_mm": [
+        -27.96,
+        161.31,
+        326.29
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "J4_Roll_IKO_Roller_8",
+      "material": "hardened_steel",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 191.59,
+      "mass_g": 1.5,
+      "cg_mm": [
+        -39.47,
+        157.0,
+        309.36
+      ],
+      "bbox_min_mm": [
+        -43.35,
+        152.69,
+        305.04
+      ],
+      "bbox_max_mm": [
+        -35.59,
+        161.31,
+        313.69
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "J4_Roll_IKO_Roller_9",
+      "material": "hardened_steel",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 191.59,
+      "mass_g": 1.5,
+      "cg_mm": [
+        -42.0,
+        157.0,
+        295.0
+      ],
+      "bbox_min_mm": [
+        -45.3,
+        152.69,
+        290.69
+      ],
+      "bbox_max_mm": [
+        -38.7,
+        161.31,
+        299.31
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "J4_Roll_IKO_Roller_10",
+      "material": "hardened_steel",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 191.59,
+      "mass_g": 1.5,
+      "cg_mm": [
+        -39.47,
+        157.0,
+        280.63
+      ],
+      "bbox_min_mm": [
+        -43.35,
+        152.69,
+        276.31
+      ],
+      "bbox_max_mm": [
+        -35.59,
+        161.31,
+        284.96
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "J4_Roll_IKO_Roller_11",
+      "material": "hardened_steel",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 191.59,
+      "mass_g": 1.5,
+      "cg_mm": [
+        -32.17,
+        157.0,
+        268.0
+      ],
+      "bbox_min_mm": [
+        -36.39,
+        152.69,
+        263.71
+      ],
+      "bbox_max_mm": [
+        -27.96,
+        161.31,
+        272.29
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "J4_Roll_IKO_Roller_12",
+      "material": "hardened_steel",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 191.59,
+      "mass_g": 1.5,
+      "cg_mm": [
+        -21.0,
+        157.0,
+        258.63
+      ],
+      "bbox_min_mm": [
+        -25.32,
+        152.69,
+        254.55
+      ],
+      "bbox_max_mm": [
+        -16.68,
+        161.31,
+        262.7
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "J4_Roll_IKO_Roller_13",
+      "material": "hardened_steel",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 191.59,
+      "mass_g": 1.5,
+      "cg_mm": [
+        -7.29,
+        157.0,
+        253.64
+      ],
+      "bbox_min_mm": [
+        -11.61,
+        152.69,
+        250.02
+      ],
+      "bbox_max_mm": [
+        -2.98,
+        161.31,
+        257.26
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "J4_Roll_IKO_Roller_14",
+      "material": "hardened_steel",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 191.59,
+      "mass_g": 1.5,
+      "cg_mm": [
+        7.29,
+        157.0,
+        253.64
+      ],
+      "bbox_min_mm": [
+        2.98,
+        152.69,
+        250.02
+      ],
+      "bbox_max_mm": [
+        11.61,
+        161.31,
+        257.26
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "J4_Roll_IKO_Roller_15",
+      "material": "hardened_steel",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 191.59,
+      "mass_g": 1.5,
+      "cg_mm": [
+        21.0,
+        157.0,
+        258.63
+      ],
+      "bbox_min_mm": [
+        16.68,
+        152.69,
+        254.55
+      ],
+      "bbox_max_mm": [
+        25.32,
+        161.31,
+        262.7
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "J4_Roll_IKO_Roller_16",
+      "material": "hardened_steel",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 191.59,
+      "mass_g": 1.5,
+      "cg_mm": [
+        32.17,
+        157.0,
+        268.0
+      ],
+      "bbox_min_mm": [
+        27.96,
+        152.69,
+        263.71
+      ],
+      "bbox_max_mm": [
+        36.39,
+        161.31,
+        272.29
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "J4_Roll_IKO_Roller_17",
+      "material": "hardened_steel",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 191.59,
+      "mass_g": 1.5,
+      "cg_mm": [
+        39.47,
+        157.0,
+        280.63
+      ],
+      "bbox_min_mm": [
+        35.59,
+        152.69,
+        276.31
+      ],
+      "bbox_max_mm": [
+        43.35,
+        161.31,
+        284.96
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "ENC4_Roll_Glass_Disc",
+      "material": "optical_glass_scale",
+      "density_g_cm3": 2.5,
+      "volume_mm3": 21155.48,
+      "mass_g": 52.89,
+      "cg_mm": [
+        0.0,
+        201.75,
+        295.0
+      ],
+      "bbox_min_mm": [
+        -50.0,
+        200.0,
+        245.0
+      ],
+      "bbox_max_mm": [
+        50.0,
+        203.5,
+        345.0
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "ENC4_Roll_Readhead",
+      "material": "blue_anodized",
+      "density_g_cm3": 2.81,
+      "volume_mm3": 5184.0,
+      "mass_g": 14.57,
+      "cg_mm": [
+        0.0,
+        200.0,
+        341.0
+      ],
+      "bbox_min_mm": [
+        -12.0,
+        194.0,
+        332.0
+      ],
+      "bbox_max_mm": [
+        12.0,
+        206.0,
+        350.0
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "J4_Horizontal_U_Fork_Yoke",
+      "material": "cnc_aluminum",
+      "density_g_cm3": 2.81,
+      "volume_mm3": 572796.88,
+      "mass_g": 1609.56,
+      "cg_mm": [
+        0.0,
+        106.2,
+        295.0
+      ],
+      "bbox_min_mm": [
+        -158.0,
+        -22.0,
+        249.0
+      ],
+      "bbox_max_mm": [
+        158.0,
+        162.0,
+        341.0
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_Pitch_Housing_L",
+      "material": "cutaway_shell_alu",
+      "density_g_cm3": 2.81,
+      "volume_mm3": 212321.4,
+      "mass_g": 596.62,
+      "cg_mm": [
+        -146.0,
+        -0.0,
+        295.0
+      ],
+      "bbox_min_mm": [
+        -162.0,
+        -56.0,
+        239.0
+      ],
+      "bbox_max_mm": [
+        -130.0,
+        56.0,
+        351.0
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_L_Coil_0",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 1902.3,
+      "mass_g": 13.7,
+      "cg_mm": [
+        -147.0,
+        40.0,
+        295.0
+      ],
+      "bbox_min_mm": [
+        -156.0,
+        34.2,
+        289.2
+      ],
+      "bbox_max_mm": [
+        -138.0,
+        45.8,
+        300.8
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_L_Mag_0",
+      "material": "ndfeb_red_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 804.25,
+      "mass_g": 6.03,
+      "cg_mm": [
+        -147.0,
+        25.61,
+        301.81
+      ],
+      "bbox_min_mm": [
+        -155.0,
+        21.61,
+        297.81
+      ],
+      "bbox_max_mm": [
+        -139.0,
+        29.61,
+        305.81
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_L_Coil_1",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 1902.3,
+      "mass_g": 13.7,
+      "cg_mm": [
+        -147.0,
+        34.64,
+        315.0
+      ],
+      "bbox_min_mm": [
+        -156.0,
+        28.84,
+        309.2
+      ],
+      "bbox_max_mm": [
+        -138.0,
+        40.44,
+        320.8
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_L_Mag_1",
+      "material": "ndfeb_blue_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 804.25,
+      "mass_g": 6.03,
+      "cg_mm": [
+        -147.0,
+        18.77,
+        313.7
+      ],
+      "bbox_min_mm": [
+        -155.0,
+        14.77,
+        309.7
+      ],
+      "bbox_max_mm": [
+        -139.0,
+        22.77,
+        317.7
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_L_Coil_2",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 1902.3,
+      "mass_g": 13.7,
+      "cg_mm": [
+        -147.0,
+        20.0,
+        329.64
+      ],
+      "bbox_min_mm": [
+        -156.0,
+        14.2,
+        323.84
+      ],
+      "bbox_max_mm": [
+        -138.0,
+        25.8,
+        335.44
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_L_Mag_2",
+      "material": "ndfeb_red_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 804.25,
+      "mass_g": 6.03,
+      "cg_mm": [
+        -147.0,
+        6.9,
+        320.58
+      ],
+      "bbox_min_mm": [
+        -155.0,
+        2.9,
+        316.58
+      ],
+      "bbox_max_mm": [
+        -139.0,
+        10.9,
+        324.58
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_L_Coil_3",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 1902.3,
+      "mass_g": 13.7,
+      "cg_mm": [
+        -147.0,
+        0.0,
+        335.0
+      ],
+      "bbox_min_mm": [
+        -156.0,
+        -5.8,
+        329.2
+      ],
+      "bbox_max_mm": [
+        -138.0,
+        5.8,
+        340.8
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_L_Mag_3",
+      "material": "ndfeb_blue_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 804.25,
+      "mass_g": 6.03,
+      "cg_mm": [
+        -147.0,
+        -6.81,
+        320.61
+      ],
+      "bbox_min_mm": [
+        -155.0,
+        -10.81,
+        316.61
+      ],
+      "bbox_max_mm": [
+        -139.0,
+        -2.81,
+        324.61
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_L_Coil_4",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 1902.3,
+      "mass_g": 13.7,
+      "cg_mm": [
+        -147.0,
+        -20.0,
+        329.64
+      ],
+      "bbox_min_mm": [
+        -156.0,
+        -25.8,
+        323.84
+      ],
+      "bbox_max_mm": [
+        -138.0,
+        -14.2,
+        335.44
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_L_Mag_4",
+      "material": "ndfeb_red_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 804.25,
+      "mass_g": 6.03,
+      "cg_mm": [
+        -147.0,
+        -18.7,
+        313.77
+      ],
+      "bbox_min_mm": [
+        -155.0,
+        -22.7,
+        309.77
+      ],
+      "bbox_max_mm": [
+        -139.0,
+        -14.7,
+        317.77
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_L_Coil_5",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 1902.3,
+      "mass_g": 13.7,
+      "cg_mm": [
+        -147.0,
+        -34.64,
+        315.0
+      ],
+      "bbox_min_mm": [
+        -156.0,
+        -40.44,
+        309.2
+      ],
+      "bbox_max_mm": [
+        -138.0,
+        -28.84,
+        320.8
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_L_Mag_5",
+      "material": "ndfeb_blue_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 804.25,
+      "mass_g": 6.03,
+      "cg_mm": [
+        -147.0,
+        -25.58,
+        301.9
+      ],
+      "bbox_min_mm": [
+        -155.0,
+        -29.58,
+        297.9
+      ],
+      "bbox_max_mm": [
+        -139.0,
+        -21.58,
+        305.9
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_L_Coil_6",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 1902.3,
+      "mass_g": 13.7,
+      "cg_mm": [
+        -147.0,
+        -40.0,
+        295.0
+      ],
+      "bbox_min_mm": [
+        -156.0,
+        -45.8,
+        289.2
+      ],
+      "bbox_max_mm": [
+        -138.0,
+        -34.2,
+        300.8
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_L_Mag_6",
+      "material": "ndfeb_red_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 804.25,
+      "mass_g": 6.03,
+      "cg_mm": [
+        -147.0,
+        -25.61,
+        288.19
+      ],
+      "bbox_min_mm": [
+        -155.0,
+        -29.61,
+        284.19
+      ],
+      "bbox_max_mm": [
+        -139.0,
+        -21.61,
+        292.19
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_L_Coil_7",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 1902.3,
+      "mass_g": 13.7,
+      "cg_mm": [
+        -147.0,
+        -34.64,
+        275.0
+      ],
+      "bbox_min_mm": [
+        -156.0,
+        -40.44,
+        269.2
+      ],
+      "bbox_max_mm": [
+        -138.0,
+        -28.84,
+        280.8
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_L_Mag_7",
+      "material": "ndfeb_blue_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 804.25,
+      "mass_g": 6.03,
+      "cg_mm": [
+        -147.0,
+        -18.77,
+        276.3
+      ],
+      "bbox_min_mm": [
+        -155.0,
+        -22.77,
+        272.3
+      ],
+      "bbox_max_mm": [
+        -139.0,
+        -14.77,
+        280.3
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_L_Coil_8",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 1902.3,
+      "mass_g": 13.7,
+      "cg_mm": [
+        -147.0,
+        -20.0,
+        260.36
+      ],
+      "bbox_min_mm": [
+        -156.0,
+        -25.8,
+        254.56
+      ],
+      "bbox_max_mm": [
+        -138.0,
+        -14.2,
+        266.16
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_L_Mag_8",
+      "material": "ndfeb_red_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 804.25,
+      "mass_g": 6.03,
+      "cg_mm": [
+        -147.0,
+        -6.9,
+        269.42
+      ],
+      "bbox_min_mm": [
+        -155.0,
+        -10.9,
+        265.42
+      ],
+      "bbox_max_mm": [
+        -139.0,
+        -2.9,
+        273.42
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_L_Coil_9",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 1902.3,
+      "mass_g": 13.7,
+      "cg_mm": [
+        -147.0,
+        -0.0,
+        255.0
+      ],
+      "bbox_min_mm": [
+        -156.0,
+        -5.8,
+        249.2
+      ],
+      "bbox_max_mm": [
+        -138.0,
+        5.8,
+        260.8
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_L_Mag_9",
+      "material": "ndfeb_blue_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 804.25,
+      "mass_g": 6.03,
+      "cg_mm": [
+        -147.0,
+        6.81,
+        269.39
+      ],
+      "bbox_min_mm": [
+        -155.0,
+        2.81,
+        265.39
+      ],
+      "bbox_max_mm": [
+        -139.0,
+        10.81,
+        273.39
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_L_Coil_10",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 1902.3,
+      "mass_g": 13.7,
+      "cg_mm": [
+        -147.0,
+        20.0,
+        260.36
+      ],
+      "bbox_min_mm": [
+        -156.0,
+        14.2,
+        254.56
+      ],
+      "bbox_max_mm": [
+        -138.0,
+        25.8,
+        266.16
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_L_Mag_10",
+      "material": "ndfeb_red_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 804.25,
+      "mass_g": 6.03,
+      "cg_mm": [
+        -147.0,
+        18.7,
+        276.23
+      ],
+      "bbox_min_mm": [
+        -155.0,
+        14.7,
+        272.23
+      ],
+      "bbox_max_mm": [
+        -139.0,
+        22.7,
+        280.23
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_L_Coil_11",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 1902.3,
+      "mass_g": 13.7,
+      "cg_mm": [
+        -147.0,
+        34.64,
+        275.0
+      ],
+      "bbox_min_mm": [
+        -156.0,
+        28.84,
+        269.2
+      ],
+      "bbox_max_mm": [
+        -138.0,
+        40.44,
+        280.8
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_L_Mag_11",
+      "material": "ndfeb_blue_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 804.25,
+      "mass_g": 6.03,
+      "cg_mm": [
+        -147.0,
+        25.58,
+        288.1
+      ],
+      "bbox_min_mm": [
+        -155.0,
+        21.58,
+        284.1
+      ],
+      "bbox_max_mm": [
+        -139.0,
+        29.58,
+        292.1
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_L_Shaft",
+      "material": "stainless_steel",
+      "density_g_cm3": 7.9,
+      "volume_mm3": 28274.33,
+      "mass_g": 223.37,
+      "cg_mm": [
+        -142.0,
+        -0.0,
+        295.0
+      ],
+      "bbox_min_mm": [
+        -162.0,
+        -15.0,
+        280.0
+      ],
+      "bbox_max_mm": [
+        -122.0,
+        15.0,
+        310.0
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "ENC5_L_Disc",
+      "material": "optical_glass_scale",
+      "density_g_cm3": 2.5,
+      "volume_mm3": 15192.74,
+      "mass_g": 37.98,
+      "cg_mm": [
+        -158.5,
+        -0.0,
+        295.0
+      ],
+      "bbox_min_mm": [
+        -160.0,
+        -44.0,
+        251.0
+      ],
+      "bbox_max_mm": [
+        -157.0,
+        44.0,
+        339.0
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_Pitch_Housing_R",
+      "material": "cutaway_shell_alu",
+      "density_g_cm3": 2.81,
+      "volume_mm3": 212321.4,
+      "mass_g": 596.62,
+      "cg_mm": [
+        146.0,
+        -0.0,
+        295.0
+      ],
+      "bbox_min_mm": [
+        130.0,
+        -56.0,
+        239.0
+      ],
+      "bbox_max_mm": [
+        162.0,
+        56.0,
+        351.0
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_R_Coil_0",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 1902.3,
+      "mass_g": 13.7,
+      "cg_mm": [
+        147.0,
+        40.0,
+        295.0
+      ],
+      "bbox_min_mm": [
+        138.0,
+        34.2,
+        289.2
+      ],
+      "bbox_max_mm": [
+        156.0,
+        45.8,
+        300.8
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_R_Mag_0",
+      "material": "ndfeb_red_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 804.25,
+      "mass_g": 6.03,
+      "cg_mm": [
+        147.0,
+        25.61,
+        301.81
+      ],
+      "bbox_min_mm": [
+        139.0,
+        21.61,
+        297.81
+      ],
+      "bbox_max_mm": [
+        155.0,
+        29.61,
+        305.81
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_R_Coil_1",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 1902.3,
+      "mass_g": 13.7,
+      "cg_mm": [
+        147.0,
+        34.64,
+        315.0
+      ],
+      "bbox_min_mm": [
+        138.0,
+        28.84,
+        309.2
+      ],
+      "bbox_max_mm": [
+        156.0,
+        40.44,
+        320.8
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_R_Mag_1",
+      "material": "ndfeb_blue_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 804.25,
+      "mass_g": 6.03,
+      "cg_mm": [
+        147.0,
+        18.77,
+        313.7
+      ],
+      "bbox_min_mm": [
+        139.0,
+        14.77,
+        309.7
+      ],
+      "bbox_max_mm": [
+        155.0,
+        22.77,
+        317.7
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_R_Coil_2",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 1902.3,
+      "mass_g": 13.7,
+      "cg_mm": [
+        147.0,
+        20.0,
+        329.64
+      ],
+      "bbox_min_mm": [
+        138.0,
+        14.2,
+        323.84
+      ],
+      "bbox_max_mm": [
+        156.0,
+        25.8,
+        335.44
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_R_Mag_2",
+      "material": "ndfeb_red_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 804.25,
+      "mass_g": 6.03,
+      "cg_mm": [
+        147.0,
+        6.9,
+        320.58
+      ],
+      "bbox_min_mm": [
+        139.0,
+        2.9,
+        316.58
+      ],
+      "bbox_max_mm": [
+        155.0,
+        10.9,
+        324.58
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_R_Coil_3",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 1902.3,
+      "mass_g": 13.7,
+      "cg_mm": [
+        147.0,
+        0.0,
+        335.0
+      ],
+      "bbox_min_mm": [
+        138.0,
+        -5.8,
+        329.2
+      ],
+      "bbox_max_mm": [
+        156.0,
+        5.8,
+        340.8
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_R_Mag_3",
+      "material": "ndfeb_blue_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 804.25,
+      "mass_g": 6.03,
+      "cg_mm": [
+        147.0,
+        -6.81,
+        320.61
+      ],
+      "bbox_min_mm": [
+        139.0,
+        -10.81,
+        316.61
+      ],
+      "bbox_max_mm": [
+        155.0,
+        -2.81,
+        324.61
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_R_Coil_4",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 1902.3,
+      "mass_g": 13.7,
+      "cg_mm": [
+        147.0,
+        -20.0,
+        329.64
+      ],
+      "bbox_min_mm": [
+        138.0,
+        -25.8,
+        323.84
+      ],
+      "bbox_max_mm": [
+        156.0,
+        -14.2,
+        335.44
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_R_Mag_4",
+      "material": "ndfeb_red_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 804.25,
+      "mass_g": 6.03,
+      "cg_mm": [
+        147.0,
+        -18.7,
+        313.77
+      ],
+      "bbox_min_mm": [
+        139.0,
+        -22.7,
+        309.77
+      ],
+      "bbox_max_mm": [
+        155.0,
+        -14.7,
+        317.77
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_R_Coil_5",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 1902.3,
+      "mass_g": 13.7,
+      "cg_mm": [
+        147.0,
+        -34.64,
+        315.0
+      ],
+      "bbox_min_mm": [
+        138.0,
+        -40.44,
+        309.2
+      ],
+      "bbox_max_mm": [
+        156.0,
+        -28.84,
+        320.8
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_R_Mag_5",
+      "material": "ndfeb_blue_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 804.25,
+      "mass_g": 6.03,
+      "cg_mm": [
+        147.0,
+        -25.58,
+        301.9
+      ],
+      "bbox_min_mm": [
+        139.0,
+        -29.58,
+        297.9
+      ],
+      "bbox_max_mm": [
+        155.0,
+        -21.58,
+        305.9
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_R_Coil_6",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 1902.3,
+      "mass_g": 13.7,
+      "cg_mm": [
+        147.0,
+        -40.0,
+        295.0
+      ],
+      "bbox_min_mm": [
+        138.0,
+        -45.8,
+        289.2
+      ],
+      "bbox_max_mm": [
+        156.0,
+        -34.2,
+        300.8
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_R_Mag_6",
+      "material": "ndfeb_red_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 804.25,
+      "mass_g": 6.03,
+      "cg_mm": [
+        147.0,
+        -25.61,
+        288.19
+      ],
+      "bbox_min_mm": [
+        139.0,
+        -29.61,
+        284.19
+      ],
+      "bbox_max_mm": [
+        155.0,
+        -21.61,
+        292.19
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_R_Coil_7",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 1902.3,
+      "mass_g": 13.7,
+      "cg_mm": [
+        147.0,
+        -34.64,
+        275.0
+      ],
+      "bbox_min_mm": [
+        138.0,
+        -40.44,
+        269.2
+      ],
+      "bbox_max_mm": [
+        156.0,
+        -28.84,
+        280.8
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_R_Mag_7",
+      "material": "ndfeb_blue_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 804.25,
+      "mass_g": 6.03,
+      "cg_mm": [
+        147.0,
+        -18.77,
+        276.3
+      ],
+      "bbox_min_mm": [
+        139.0,
+        -22.77,
+        272.3
+      ],
+      "bbox_max_mm": [
+        155.0,
+        -14.77,
+        280.3
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_R_Coil_8",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 1902.3,
+      "mass_g": 13.7,
+      "cg_mm": [
+        147.0,
+        -20.0,
+        260.36
+      ],
+      "bbox_min_mm": [
+        138.0,
+        -25.8,
+        254.56
+      ],
+      "bbox_max_mm": [
+        156.0,
+        -14.2,
+        266.16
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_R_Mag_8",
+      "material": "ndfeb_red_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 804.25,
+      "mass_g": 6.03,
+      "cg_mm": [
+        147.0,
+        -6.9,
+        269.42
+      ],
+      "bbox_min_mm": [
+        139.0,
+        -10.9,
+        265.42
+      ],
+      "bbox_max_mm": [
+        155.0,
+        -2.9,
+        273.42
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_R_Coil_9",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 1902.3,
+      "mass_g": 13.7,
+      "cg_mm": [
+        147.0,
+        -0.0,
+        255.0
+      ],
+      "bbox_min_mm": [
+        138.0,
+        -5.8,
+        249.2
+      ],
+      "bbox_max_mm": [
+        156.0,
+        5.8,
+        260.8
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_R_Mag_9",
+      "material": "ndfeb_blue_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 804.25,
+      "mass_g": 6.03,
+      "cg_mm": [
+        147.0,
+        6.81,
+        269.39
+      ],
+      "bbox_min_mm": [
+        139.0,
+        2.81,
+        265.39
+      ],
+      "bbox_max_mm": [
+        155.0,
+        10.81,
+        273.39
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_R_Coil_10",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 1902.3,
+      "mass_g": 13.7,
+      "cg_mm": [
+        147.0,
+        20.0,
+        260.36
+      ],
+      "bbox_min_mm": [
+        138.0,
+        14.2,
+        254.56
+      ],
+      "bbox_max_mm": [
+        156.0,
+        25.8,
+        266.16
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_R_Mag_10",
+      "material": "ndfeb_red_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 804.25,
+      "mass_g": 6.03,
+      "cg_mm": [
+        147.0,
+        18.7,
+        276.23
+      ],
+      "bbox_min_mm": [
+        139.0,
+        14.7,
+        272.23
+      ],
+      "bbox_max_mm": [
+        155.0,
+        22.7,
+        280.23
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_R_Coil_11",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 1902.3,
+      "mass_g": 13.7,
+      "cg_mm": [
+        147.0,
+        34.64,
+        275.0
+      ],
+      "bbox_min_mm": [
+        138.0,
+        28.84,
+        269.2
+      ],
+      "bbox_max_mm": [
+        156.0,
+        40.44,
+        280.8
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_R_Mag_11",
+      "material": "ndfeb_blue_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 804.25,
+      "mass_g": 6.03,
+      "cg_mm": [
+        147.0,
+        25.58,
+        288.1
+      ],
+      "bbox_min_mm": [
+        139.0,
+        21.58,
+        284.1
+      ],
+      "bbox_max_mm": [
+        155.0,
+        29.58,
+        292.1
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "M5_R_Shaft",
+      "material": "stainless_steel",
+      "density_g_cm3": 7.9,
+      "volume_mm3": 28274.33,
+      "mass_g": 223.37,
+      "cg_mm": [
+        142.0,
+        -0.0,
+        295.0
+      ],
+      "bbox_min_mm": [
+        122.0,
+        -15.0,
+        280.0
+      ],
+      "bbox_max_mm": [
+        162.0,
+        15.0,
+        310.0
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "ENC5_R_Disc",
+      "material": "optical_glass_scale",
+      "density_g_cm3": 2.5,
+      "volume_mm3": 15192.74,
+      "mass_g": 37.98,
+      "cg_mm": [
+        158.5,
+        -0.0,
+        295.0
+      ],
+      "bbox_min_mm": [
+        157.0,
+        -44.0,
+        251.0
+      ],
+      "bbox_max_mm": [
+        160.0,
+        44.0,
+        339.0
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "J5_Head_Mounting_Cradle",
+      "material": "titanium_dark",
+      "density_g_cm3": 4.5,
+      "volume_mm3": 694008.0,
+      "mass_g": 3123.04,
+      "cg_mm": [
+        0.0,
+        57.56,
+        285.29
+      ],
+      "bbox_min_mm": [
+        -126.0,
+        -14.0,
+        200.0
+      ],
+      "bbox_max_mm": [
+        126.0,
+        82.0,
+        345.0
+      ]
+    },
+    {
+      "sub_id": "P05_Gimbal_Roll_Pitch",
+      "part_name": "J5_Cradle_Bolts",
+      "material": "stainless_steel",
+      "density_g_cm3": 7.9,
+      "volume_mm3": 6031.86,
+      "mass_g": 47.65,
+      "cg_mm": [
+        0.0,
+        71.0,
+        272.0
+      ],
+      "bbox_min_mm": [
+        -82.0,
+        56.0,
+        212.0
+      ],
+      "bbox_max_mm": [
+        82.0,
+        86.0,
+        332.0
+      ]
+    },
+    {
+      "sub_id": "P06_Micro_EE_Stack",
+      "part_name": "EE_Cutaway_Chassis",
+      "material": "cutaway_shell_alu",
+      "density_g_cm3": 2.81,
+      "volume_mm3": 53052.0,
+      "mass_g": 149.08,
+      "cg_mm": [
+        0.0,
+        8.14,
+        232.0
+      ],
+      "bbox_min_mm": [
+        -19.0,
+        -13.0,
+        169.0
+      ],
+      "bbox_max_mm": [
+        19.0,
+        21.0,
+        295.0
+      ]
+    },
+    {
+      "sub_id": "P06_Micro_EE_Stack",
+      "part_name": "EE_Back_Spine",
+      "material": "cnc_aluminum",
+      "density_g_cm3": 2.81,
+      "volume_mm3": 21420.0,
+      "mass_g": 60.19,
+      "cg_mm": [
+        0.0,
+        19.5,
+        232.0
+      ],
+      "bbox_min_mm": [
+        -17.0,
+        17.0,
+        169.0
+      ],
+      "bbox_max_mm": [
+        17.0,
+        22.0,
+        295.0
+      ]
+    },
+    {
+      "sub_id": "P06_Micro_EE_Stack",
+      "part_name": "J6_VCA_Flux_Yoke",
+      "material": "hardened_steel",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 10210.79,
+      "mass_g": 80.15,
+      "cg_mm": [
+        -0.0,
+        6.21,
+        245.0
+      ],
+      "bbox_min_mm": [
+        -14.5,
+        -8.14,
+        211.0
+      ],
+      "bbox_max_mm": [
+        14.5,
+        14.5,
+        279.0
+      ]
+    },
+    {
+      "sub_id": "P06_Micro_EE_Stack",
+      "part_name": "J6_Halbach_Mag_Upper",
+      "material": "ndfeb_red_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 3375.33,
+      "mass_g": 25.31,
+      "cg_mm": [
+        -0.0,
+        5.3,
+        261.0
+      ],
+      "bbox_min_mm": [
+        -11.4,
+        -5.47,
+        246.0
+      ],
+      "bbox_max_mm": [
+        11.4,
+        11.4,
+        276.0
+      ]
+    },
+    {
+      "sub_id": "P06_Micro_EE_Stack",
+      "part_name": "J6_Halbach_Mag_Lower",
+      "material": "ndfeb_blue_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 3375.33,
+      "mass_g": 25.31,
+      "cg_mm": [
+        -0.0,
+        5.3,
+        229.0
+      ],
+      "bbox_min_mm": [
+        -11.4,
+        -5.47,
+        214.0
+      ],
+      "bbox_max_mm": [
+        11.4,
+        11.4,
+        244.0
+      ]
+    },
+    {
+      "sub_id": "P06_Micro_EE_Stack",
+      "part_name": "J6_VCA_Moving_Copper_Coil",
+      "material": "copper_coil",
+      "density_g_cm3": 7.2,
+      "volume_mm3": 4246.43,
+      "mass_g": 30.57,
+      "cg_mm": [
+        -0.0,
+        0.0,
+        245.0
+      ],
+      "bbox_min_mm": [
+        -7.6,
+        -7.6,
+        223.0
+      ],
+      "bbox_max_mm": [
+        7.6,
+        7.6,
+        267.0
+      ]
+    },
+    {
+      "sub_id": "P06_Micro_EE_Stack",
+      "part_name": "J6_VCA_Center_Pole",
+      "material": "hardened_steel",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 3719.65,
+      "mass_g": 29.2,
+      "cg_mm": [
+        -0.0,
+        0.0,
+        246.0
+      ],
+      "bbox_min_mm": [
+        -4.0,
+        -4.0,
+        209.0
+      ],
+      "bbox_max_mm": [
+        4.0,
+        4.0,
+        283.0
+      ]
+    },
+    {
+      "sub_id": "P06_Micro_EE_Stack",
+      "part_name": "J6_Direct_Collet_Shaft",
+      "material": "stainless_steel",
+      "density_g_cm3": 7.9,
+      "volume_mm3": 2015.96,
+      "mass_g": 15.93,
+      "cg_mm": [
+        0.0,
+        0.0,
+        218.79
+      ],
+      "bbox_min_mm": [
+        -3.6,
+        -3.6,
+        167.0
+      ],
+      "bbox_max_mm": [
+        3.6,
+        3.6,
+        289.0
+      ]
+    },
+    {
+      "sub_id": "P06_Micro_EE_Stack",
+      "part_name": "J6_Micro_Guide_Rail_-12",
+      "material": "hardened_steel",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 2520.0,
+      "mass_g": 19.78,
+      "cg_mm": [
+        -12.5,
+        12.75,
+        245.0
+      ],
+      "bbox_min_mm": [
+        -14.5,
+        9.0,
+        203.0
+      ],
+      "bbox_max_mm": [
+        -10.5,
+        16.5,
+        287.0
+      ]
+    },
+    {
+      "sub_id": "P06_Micro_EE_Stack",
+      "part_name": "J6_Micro_Guide_Block_-12",
+      "material": "blue_anodized",
+      "density_g_cm3": 2.81,
+      "volume_mm3": 795.6,
+      "mass_g": 2.24,
+      "cg_mm": [
+        -12.5,
+        8.25,
+        244.0
+      ],
+      "bbox_min_mm": [
+        -15.1,
+        6.0,
+        227.0
+      ],
+      "bbox_max_mm": [
+        -9.9,
+        10.5,
+        261.0
+      ]
+    },
+    {
+      "sub_id": "P06_Micro_EE_Stack",
+      "part_name": "J6_Micro_Guide_Rail_12",
+      "material": "hardened_steel",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 2520.0,
+      "mass_g": 19.78,
+      "cg_mm": [
+        12.5,
+        12.75,
+        245.0
+      ],
+      "bbox_min_mm": [
+        10.5,
+        9.0,
+        203.0
+      ],
+      "bbox_max_mm": [
+        14.5,
+        16.5,
+        287.0
+      ]
+    },
+    {
+      "sub_id": "P06_Micro_EE_Stack",
+      "part_name": "J6_Micro_Guide_Block_12",
+      "material": "blue_anodized",
+      "density_g_cm3": 2.81,
+      "volume_mm3": 795.6,
+      "mass_g": 2.24,
+      "cg_mm": [
+        12.5,
+        8.25,
+        244.0
+      ],
+      "bbox_min_mm": [
+        9.9,
+        6.0,
+        227.0
+      ],
+      "bbox_max_mm": [
+        15.1,
+        10.5,
+        261.0
+      ]
+    },
+    {
+      "sub_id": "P06_Micro_EE_Stack",
+      "part_name": "ENC6_0_05um_Glass_Scale",
+      "material": "optical_glass_scale",
+      "density_g_cm3": 2.5,
+      "volume_mm3": 684.0,
+      "mass_g": 1.71,
+      "cg_mm": [
+        -15.25,
+        1.5,
+        245.0
+      ],
+      "bbox_min_mm": [
+        -16.0,
+        -1.5,
+        207.0
+      ],
+      "bbox_max_mm": [
+        -14.5,
+        4.5,
+        283.0
+      ]
+    },
+    {
+      "sub_id": "P06_Micro_EE_Stack",
+      "part_name": "ENC6_Readhead",
+      "material": "blue_anodized",
+      "density_g_cm3": 2.81,
+      "volume_mm3": 422.4,
+      "mass_g": 1.19,
+      "cg_mm": [
+        -14.4,
+        -2.25,
+        245.0
+      ],
+      "bbox_min_mm": [
+        -16.8,
+        -5.0,
+        237.0
+      ],
+      "bbox_max_mm": [
+        -12.0,
+        0.5,
+        253.0
+      ]
+    },
+    {
+      "sub_id": "P06_Micro_EE_Stack",
+      "part_name": "J7_Piezo_PZT_Stack",
+      "material": "piezo_ceramic",
+      "density_g_cm3": 5.8,
+      "volume_mm3": 1372.0,
+      "mass_g": 7.96,
+      "cg_mm": [
+        10.0,
+        2.5,
+        193.0
+      ],
+      "bbox_min_mm": [
+        6.5,
+        -1.0,
+        179.0
+      ],
+      "bbox_max_mm": [
+        13.5,
+        6.0,
+        207.0
+      ]
+    },
+    {
+      "sub_id": "P06_Micro_EE_Stack",
+      "part_name": "J7_Pincher_Guide_Rod",
+      "material": "stainless_steel",
+      "density_g_cm3": 7.9,
+      "volume_mm3": 244.23,
+      "mass_g": 1.93,
+      "cg_mm": [
+        9.0,
+        1.5,
+        186.0
+      ],
+      "bbox_min_mm": [
+        7.7,
+        0.2,
+        163.0
+      ],
+      "bbox_max_mm": [
+        10.3,
+        2.8,
+        209.0
+      ]
+    },
+    {
+      "sub_id": "P06_Micro_EE_Stack",
+      "part_name": "J7_Hollow_Rotary_Ring",
+      "material": "brass_gold",
+      "density_g_cm3": 8.5,
+      "volume_mm3": 488.2,
+      "mass_g": 4.15,
+      "cg_mm": [
+        9.0,
+        1.5,
+        174.5
+      ],
+      "bbox_min_mm": [
+        3.8,
+        -3.7,
+        171.0
+      ],
+      "bbox_max_mm": [
+        14.2,
+        6.7,
+        178.0
+      ]
+    },
+    {
+      "sub_id": "P06_Micro_EE_Stack",
+      "part_name": "B_EDM_Flexure_LoadCell",
+      "material": "cnc_aluminum",
+      "density_g_cm3": 2.81,
+      "volume_mm3": 820.0,
+      "mass_g": 2.3,
+      "cg_mm": [
+        -2.5,
+        -7.5,
+        191.5
+      ],
+      "bbox_min_mm": [
+        -11.0,
+        -9.5,
+        179.0
+      ],
+      "bbox_max_mm": [
+        6.0,
+        -5.5,
+        204.0
+      ]
+    },
+    {
+      "sub_id": "P06_Micro_EE_Stack",
+      "part_name": "B_Capacitive_Gap_Probe",
+      "material": "brass_gold",
+      "density_g_cm3": 8.5,
+      "volume_mm3": 122.15,
+      "mass_g": 1.04,
+      "cg_mm": [
+        -2.5,
+        -7.5,
+        190.0
+      ],
+      "bbox_min_mm": [
+        -4.3,
+        -9.3,
+        184.0
+      ],
+      "bbox_max_mm": [
+        -0.7,
+        -5.7,
+        196.0
+      ]
+    },
+    {
+      "sub_id": "P06_Micro_EE_Stack",
+      "part_name": "K_Mount_Plates",
+      "material": "titanium_dark",
+      "density_g_cm3": 4.5,
+      "volume_mm3": 1818.0,
+      "mass_g": 8.18,
+      "cg_mm": [
+        0.0,
+        1.5,
+        166.15
+      ],
+      "bbox_min_mm": [
+        -12.0,
+        -5.0,
+        161.5
+      ],
+      "bbox_max_mm": [
+        12.0,
+        8.0,
+        170.0
+      ]
+    },
+    {
+      "sub_id": "P06_Micro_EE_Stack",
+      "part_name": "K_Mount_3_Kin_Balls",
+      "material": "hardened_steel",
+      "density_g_cm3": 7.85,
+      "volume_mm3": 67.86,
+      "mass_g": 0.53,
+      "cg_mm": [
+        -0.0,
+        1.5,
+        165.4
+      ],
+      "bbox_min_mm": [
+        -7.9,
+        -4.0,
+        163.8
+      ],
+      "bbox_max_mm": [
+        8.08,
+        5.08,
+        167.0
+      ]
+    },
+    {
+      "sub_id": "P06_Micro_EE_Stack",
+      "part_name": "K_Mount_Preload_Magnet",
+      "material": "ndfeb_red_pole",
+      "density_g_cm3": 7.5,
+      "volume_mm3": 61.58,
+      "mass_g": 0.46,
+      "cg_mm": [
+        -0.0,
+        4.5,
+        165.75
+      ],
+      "bbox_min_mm": [
+        -2.8,
+        1.7,
+        164.5
+      ],
+      "bbox_max_mm": [
+        2.8,
+        7.3,
+        167.0
+      ]
+    },
+    {
+      "sub_id": "P06_Micro_EE_Stack",
+      "part_name": "Cartridge_A_Body",
+      "material": "titanium_dark",
+      "density_g_cm3": 4.5,
+      "volume_mm3": 1613.7,
+      "mass_g": 7.26,
+      "cg_mm": [
+        0.0,
+        1.03,
+        151.33
+      ],
+      "bbox_min_mm": [
+        -8.5,
+        -5.0,
+        138.5
+      ],
+      "bbox_max_mm": [
+        8.5,
+        6.0,
+        161.5
+      ]
+    },
+    {
+      "sub_id": "P06_Micro_EE_Stack",
+      "part_name": "A_Twin_Cannulas_Tips",
+      "material": "stainless_steel",
+      "density_g_cm3": 7.9,
+      "volume_mm3": 19.38,
+      "mass_g": 0.15,
+      "cg_mm": [
+        1.89,
+        0.29,
+        151.83
+      ],
+      "bbox_min_mm": [
+        -0.35,
+        -0.35,
+        132.0
+      ],
+      "bbox_max_mm": [
+        9.27,
+        1.78,
+        167.08
+      ]
+    }
+  ]
+}

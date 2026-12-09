@@ -1,0 +1,137 @@
+<mujoco model="neurothread_macro_micro_platform">
+  <compiler angle="radian" meshdir="/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/macro_micro_platform_design"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast"/>
+  <visual>
+    <global offwidth="1280" offheight="1080"/>
+    <headlight ambient="0.34 0.36 0.40" diffuse="0.72 0.72 0.72" specular="0.35 0.35 0.35"/>
+    <rgba haze="0.07 0.09 0.12 1"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.08 0.10 0.14" rgb2="0.03 0.04 0.06" width="512" height="512"/>
+    <texture name="grid_tex" type="2d" builtin="checker" rgb1="0.11 0.13 0.16" rgb2="0.14 0.16 0.20" width="256" height="256"/>
+    <material name="floor_mat" texture="grid_tex" texrepeat="10 10" specular="0.15" shininess="0.2" reflectance="0.05"/>
+
+    <material name="mat_granite" rgba="0.10 0.11 0.13 1" specular="0.55" shininess="0.65"/>
+    <material name="mat_alu" rgba="0.76 0.78 0.82 1" specular="0.75" shininess="0.65"/>
+    <material name="mat_dark" rgba="0.13 0.14 0.17 1" specular="0.45" shininess="0.45"/>
+    <material name="mat_copper" rgba="0.86 0.44 0.18 1" specular="0.85" shininess="0.80"/>
+    <material name="mat_steel" rgba="0.82 0.84 0.88 1" specular="0.90" shininess="0.85"/>
+    <material name="mat_blue" rgba="0.12 0.38 0.84 1" specular="0.70" shininess="0.65"/>
+    <material name="mat_ti" rgba="0.28 0.30 0.35 1" specular="0.65" shininess="0.55"/>
+    <material name="mat_delrin" rgba="0.90 0.91 0.93 1" specular="0.25" shininess="0.30"/>
+    <material name="mat_cortex" rgba="0.88 0.56 0.58 0.86" specular="0.45" shininess="0.75"/>
+    <material name="mat_vessel" rgba="0.78 0.12 0.14 1" specular="0.55" shininess="0.65"/>
+    <material name="mat_gold" rgba="0.92 0.72 0.24 1" specular="0.90" shininess="0.80"/>
+
+    <mesh name="m_p01" file="stl/mujoco_P01_Granite_Base.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_p02" file="stl/mujoco_P02_Macro_X_Stage.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_p03" file="stl/mujoco_P03_Macro_Y_Stage.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_p04" file="stl/mujoco_P04_Macro_Z_Stage.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_p05" file="stl/mujoco_P05_Gimbal_Roll_Pitch.stl" scale="0.001 0.001 0.001"/>
+
+    <mesh name="m_head_blk" file="/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/macro_micro_platform_design/stl_head_local/mat_black_anodized.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_head_chn" file="/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/macro_micro_platform_design/stl_head_local/mat_black_cable_chain.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_head_blu" file="/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/macro_micro_platform_design/stl_head_local/mat_blue_camera_accent.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_head_alu" file="/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/macro_micro_platform_design/stl_head_local/mat_cnc_aluminum.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_head_ti"  file="/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/macro_micro_platform_design/stl_head_local/mat_dark_titanium_cartridge.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_head_brl" file="/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/macro_micro_platform_design/stl_head_local/mat_silver_led_barrels.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_head_ss"  file="/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/macro_micro_platform_design/stl_head_local/mat_stainless_steel.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_head_dlr" file="/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/macro_micro_platform_design/stl_head_local/mat_white_delrin.stl" scale="0.001 0.001 0.001"/>
+  </asset>
+
+  <worldbody>
+    <light pos="-0.8 -1.0 1.4" dir="0.5 0.6 -0.8" diffuse="0.95 0.93 0.90" specular="0.45 0.45 0.45"/>
+    <light pos="0.9 -0.6 0.9" dir="-0.6 0.4 -0.6" diffuse="0.55 0.65 0.80" specular="0.25 0.25 0.25"/>
+    <geom type="plane" size="2.0 2.0 0.05" pos="0 0.22 -0.026" material="floor_mat" contype="0" conaffinity="0"/>
+
+    <!-- Granite Base -->
+    <body name="granite_base" pos="0 0 0">
+      <geom type="mesh" mesh="m_p01" material="mat_granite" contype="0" conaffinity="0"/>
+    </body>
+
+    <!-- Cortical Target Phantom oscillating vertically at 1.2 Hz / ±150 um to test Macro-Micro Decoupling -->
+    <body name="cortex_phantom" pos="0 0 0.123">
+      <joint name="cortex_pulsation_z" type="slide" axis="0 0 1" range="-0.005 0.005"/>
+      <geom type="cylinder" size="0.028 0.012" pos="0 0 -0.012" material="mat_cortex" contype="0" conaffinity="0"/>
+      <geom type="capsule" fromto="-0.012 0.005 0.0005 0.016 -0.004 0.0005" size="0.00045" material="mat_vessel" contype="0" conaffinity="0"/>
+      <geom type="capsule" fromto="-0.005 -0.012 0.0005 0.008 0.014 0.0005" size="0.00038" material="mat_vessel" contype="0" conaffinity="0"/>
+      <site name="cortex_surface_site" pos="0 0 0" size="0.001" rgba="0 1 0 0"/>
+    </body>
+
+    <!-- Macro X Stage (J1 X) -->
+    <body name="macro_x_stage" pos="0 0 0">
+      <joint name="j1_x" type="slide" axis="1 0 0" range="-0.13 0.13" damping="28.0"/>
+      <inertial pos="0 0.29 0.10" mass="15.0" diaginertia="0.20 0.18 0.25"/>
+      <geom type="mesh" mesh="m_p02" material="mat_alu" contype="0" conaffinity="0"/>
+
+      <!-- Macro Y Stage (J2 Y) -->
+      <body name="macro_y_stage" pos="0 0 0">
+        <joint name="j2_y" type="slide" axis="0 1 0" range="-0.11 0.11" damping="24.0"/>
+        <inertial pos="0 0.27 0.15" mass="8.95" diaginertia="0.14 0.14 0.18"/>
+        <geom type="mesh" mesh="m_p03" material="mat_dark" contype="0" conaffinity="0"/>
+
+        <!-- Macro Z Column + Counterbalance + Cantilever (J3 Z) -->
+        <body name="macro_z_stage" pos="0 0 0">
+          <joint name="j3_z" type="slide" axis="0 0 1" range="-0.075 0.075" damping="32.0"/>
+          <inertial pos="0 0.23 0.42" mass="10.5" diaginertia="0.35 0.35 0.22"/>
+          <geom type="mesh" mesh="m_p04" material="mat_alu" contype="0" conaffinity="0"/>
+
+          <!-- J4 Roll_Y (Horizontal rotation around Y-axis; ZERO Z-axis Yaw!) -->
+          <body name="gimbal_roll_y" pos="0 0 0">
+            <joint name="j4_roll_y" type="hinge" axis="0 1 0" pos="0 0 0.295" range="-0.70 0.70" damping="1.0"/>
+            <inertial pos="0 0.05 0.295" mass="5.0" diaginertia="0.045 0.035 0.035"/>
+            <geom type="mesh" mesh="m_p05" material="mat_steel" contype="0" conaffinity="0"/>
+
+            <!-- J5 Pitch_X Axis at (0, 0, 0.295) rotating around X -->
+            <body name="gimbal_pitch_head" pos="0 0 0.295">
+              <joint name="j5_pitch_x" type="hinge" axis="1 0 0" pos="0 0 0" range="-0.70 0.70" damping="1.0"/>
+              <inertial pos="0 0.01 -0.05" mass="6.58" diaginertia="0.055 0.050 0.035"/>
+              <!-- Paper Head mounted so local Z=0 (needle tip) is at -0.160 below pitch pivot -->
+              <geom type="mesh" mesh="m_head_blk" pos="0 0 -0.160" material="mat_dark" contype="0" conaffinity="0"/>
+              <geom type="mesh" mesh="m_head_chn" pos="0 0 -0.160" material="mat_dark" contype="0" conaffinity="0"/>
+              <geom type="mesh" mesh="m_head_blu" pos="0 0 -0.160" material="mat_blue" contype="0" conaffinity="0"/>
+              <geom type="mesh" mesh="m_head_alu" pos="0 0 -0.160" material="mat_alu" contype="0" conaffinity="0"/>
+              <geom type="mesh" mesh="m_head_ti"  pos="0 0 -0.160" material="mat_ti" contype="0" conaffinity="0"/>
+              <geom type="mesh" mesh="m_head_brl" pos="0 0 -0.160" material="mat_steel" contype="0" conaffinity="0"/>
+              <geom type="mesh" mesh="m_head_ss"  pos="0 0 -0.160" material="mat_steel" contype="0" conaffinity="0"/>
+              <geom type="mesh" mesh="m_head_dlr" pos="0 0 -0.160" material="mat_delrin" contype="0" conaffinity="0"/>
+
+              <!-- J6 Hollow-Core Halbach VCA Needle Plunger (moving coil 8.2 g, +Z downward plunge -0.160 - j6) -->
+              <body name="j6_needle_plunger" pos="0 0 -0.160">
+                <joint name="j6_vca_needle" type="slide" axis="0 0 -1" range="-0.006 0.008" damping="0.05"/>
+                <inertial pos="0 0 0.03" mass="0.0082" diaginertia="1e-6 1e-6 5e-7"/>
+                <!-- Copper moving coil ring + direct shaft + beveled micro needle -->
+                <geom type="cylinder" size="0.0075 0.018" pos="0 0 0.095" material="mat_copper" contype="0" conaffinity="0"/>
+                <geom type="cylinder" size="0.0018 0.046" pos="0 0 0.048" material="mat_steel" contype="0" conaffinity="0"/>
+                <geom type="capsule" fromto="0 0 0.005 0 0 -0.002" size="0.00018" material="mat_gold" contype="0" conaffinity="0"/>
+                <site name="needle_tip_site" pos="0 0 -0.002" size="0.0005" rgba="1 0 0 0"/>
+              </body>
+
+              <!-- J7 Coaxial Piezo Stick-Slip L-Pincher -->
+              <body name="j7_pincher_arm" pos="0 0 -0.160">
+                <joint name="j7_piezo_pincher" type="slide" axis="0 0 -1" range="-0.005 0.007" damping="0.08"/>
+                <inertial pos="0.004 0 0.02" mass="0.0038" diaginertia="5e-7 5e-7 2e-7"/>
+                <geom type="box" size="0.0025 0.0025 0.012" pos="0.008 0 0.058" material="mat_gold" contype="0" conaffinity="0"/>
+                <geom type="capsule" fromto="0.0011 0 0.010 0.0011 0 -0.0018" size="0.00012" material="mat_steel" contype="0" conaffinity="0"/>
+                <geom type="capsule" fromto="0.0011 0 -0.0018 0.00015 0 -0.0018" size="0.00011" material="mat_steel" contype="0" conaffinity="0"/>
+              </body>
+
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <motor name="act_j1_x" joint="j1_x" gear="1" ctrllimited="true" ctrlrange="-480 480"/>
+    <motor name="act_j2_y" joint="j2_y" gear="1" ctrllimited="true" ctrlrange="-480 480"/>
+    <motor name="act_j3_z" joint="j3_z" gear="1" ctrllimited="true" ctrlrange="-480 480"/>
+    <motor name="act_j4_roll" joint="j4_roll_y" gear="1" ctrllimited="true" ctrlrange="-6.03 6.03"/>
+    <motor name="act_j5_pitch" joint="j5_pitch_x" gear="1" ctrllimited="true" ctrlrange="-12.06 12.06"/>
+    <motor name="act_j6_vca" joint="j6_vca_needle" gear="1" ctrllimited="true" ctrlrange="-3.2 3.2"/>
+    <motor name="act_j7_piezo" joint="j7_piezo_pincher" gear="1" ctrllimited="true" ctrlrange="-3.5 3.5"/>
+    <motor name="act_cortex" joint="cortex_pulsation_z" gear="1" ctrllimited="true" ctrlrange="-50 50"/>
+  </actuator>
+</mujoco>

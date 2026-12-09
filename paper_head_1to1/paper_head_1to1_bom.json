@@ -1,0 +1,248 @@
+{
+  "reference": "Musk & Neuralink, JMIR 2019 (PMC6914248 / e16194), Figures 2 & 4",
+  "total_subassemblies": 8,
+  "total_mass_g": 6580.68,
+  "full_step": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/paper_head_1to1/step/Neuralink_Paper_Inserter_Head_1to1_Full.step",
+  "parts": [
+    {
+      "sub_id": "H01_Cartridge_A",
+      "name_en": "(A) Loaded Needle-Pincher Cartridge",
+      "material": "Ti/Al + W-25Re/SS",
+      "volume_mm3": 919.04,
+      "surface_area_mm2": 1033.31,
+      "mass_g": 4.14,
+      "cg_mm": [
+        -0.01,
+        1.54,
+        18.44
+      ],
+      "bbox_min_mm": [
+        -8.6,
+        -0.8,
+        -0.62
+      ],
+      "bbox_max_mm": [
+        8.6,
+        3.4,
+        36.0
+      ],
+      "dims_mm": [
+        17.2,
+        4.2,
+        36.62
+      ],
+      "step_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/paper_head_1to1/step/H01_Cartridge_A.step",
+      "stl_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/paper_head_1to1/stl/H01_Cartridge_A.stl"
+    },
+    {
+      "sub_id": "H02_Sensor_Yoke_B",
+      "name_en": "(B) Brain Pos Sensor & Wing Yoke",
+      "material": "Al 7075-T6",
+      "volume_mm3": 13158.91,
+      "surface_area_mm2": 9769.6,
+      "mass_g": 36.98,
+      "cg_mm": [
+        -7.88,
+        2.49,
+        47.16
+      ],
+      "bbox_min_mm": [
+        -52.01,
+        -5.61,
+        16.49
+      ],
+      "bbox_max_mm": [
+        15.81,
+        13.01,
+        74.01
+      ],
+      "dims_mm": [
+        67.81,
+        18.61,
+        57.51
+      ],
+      "step_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/paper_head_1to1/step/H02_Sensor_Yoke_B.step",
+      "stl_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/paper_head_1to1/stl/H02_Sensor_Yoke_B.stl"
+    },
+    {
+      "sub_id": "H03_Light_Modules_C",
+      "name_en": "(C) 6x Multi-\u03bb LED & Delrin Clamps",
+      "material": "Al 6061 / Delrin",
+      "volume_mm3": 99272.84,
+      "surface_area_mm2": 49311.32,
+      "mass_g": 238.25,
+      "cg_mm": [
+        -0.0,
+        -5.48,
+        83.94
+      ],
+      "bbox_min_mm": [
+        -53.26,
+        -27.12,
+        49.35
+      ],
+      "bbox_max_mm": [
+        53.27,
+        23.24,
+        178.44
+      ],
+      "dims_mm": [
+        106.52,
+        50.36,
+        129.08
+      ],
+      "step_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/paper_head_1to1/step/H03_Light_Modules_C.step",
+      "stl_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/paper_head_1to1/stl/H03_Light_Modules_C.stl"
+    },
+    {
+      "sub_id": "H04_Needle_Motor_D",
+      "name_en": "(D) Linear Needle Motor & Pincher Drive",
+      "material": "Al / Fe / Kapton",
+      "volume_mm3": 30136.63,
+      "surface_area_mm2": 12970.69,
+      "mass_g": 126.57,
+      "cg_mm": [
+        1.22,
+        8.17,
+        91.21
+      ],
+      "bbox_min_mm": [
+        -16.51,
+        -10.23,
+        25.99
+      ],
+      "bbox_max_mm": [
+        19.11,
+        20.01,
+        158.01
+      ],
+      "dims_mm": [
+        35.62,
+        30.24,
+        132.02
+      ],
+      "step_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/paper_head_1to1/step/H04_Needle_Motor_D.step",
+      "stl_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/paper_head_1to1/stl/H04_Needle_Motor_D.stl"
+    },
+    {
+      "sub_id": "H05_Needle_Cameras_E",
+      "name_en": "(E) 4x Micro-Objective Needle Cameras",
+      "material": "Al / Optical Glass",
+      "volume_mm3": 100578.54,
+      "surface_area_mm2": 44075.67,
+      "mass_g": 296.71,
+      "cg_mm": [
+        42.09,
+        7.34,
+        93.19
+      ],
+      "bbox_min_mm": [
+        -102.14,
+        -32.27,
+        7.32
+      ],
+      "bbox_max_mm": [
+        115.72,
+        38.96,
+        245.04
+      ],
+      "dims_mm": [
+        217.86,
+        71.23,
+        237.73
+      ],
+      "step_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/paper_head_1to1/step/H05_Needle_Cameras_E.step",
+      "stl_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/paper_head_1to1/stl/H05_Needle_Cameras_E.stl"
+    },
+    {
+      "sub_id": "H06_Wide_Camera_F",
+      "name_en": "(F) Centered Wide-Angle Field Camera",
+      "material": "Al / Optical Glass",
+      "volume_mm3": 54841.39,
+      "surface_area_mm2": 16391.34,
+      "mass_g": 161.78,
+      "cg_mm": [
+        0.0,
+        -7.65,
+        189.62
+      ],
+      "bbox_min_mm": [
+        -16.03,
+        -25.23,
+        149.77
+      ],
+      "bbox_max_mm": [
+        16.03,
+        17.58,
+        269.3
+      ],
+      "dims_mm": [
+        32.06,
+        42.81,
+        119.53
+      ],
+      "step_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/paper_head_1to1/step/H06_Wide_Camera_F.step",
+      "stl_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/paper_head_1to1/stl/H06_Wide_Camera_F.stl"
+    },
+    {
+      "sub_id": "H07_Stereo_Cameras_G",
+      "name_en": "(G) Twin V-Angled Stereoscopic Cameras",
+      "material": "Al / Optical Glass",
+      "volume_mm3": 357481.08,
+      "surface_area_mm2": 75317.23,
+      "mass_g": 1054.57,
+      "cg_mm": [
+        0.0,
+        0.12,
+        193.31
+      ],
+      "bbox_min_mm": [
+        -92.44,
+        -27.61,
+        119.73
+      ],
+      "bbox_max_mm": [
+        92.44,
+        27.04,
+        286.99
+      ],
+      "dims_mm": [
+        184.88,
+        54.65,
+        167.26
+      ],
+      "step_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/paper_head_1to1/step/H07_Stereo_Cameras_G.step",
+      "stl_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/paper_head_1to1/stl/H07_Stereo_Cameras_G.stl"
+    },
+    {
+      "sub_id": "H08_Backplate_Chains",
+      "name_en": "Vertical Backplate, Pneumatic Cyl & Drag Chains",
+      "material": "Al / SS / Nylon",
+      "volume_mm3": 1695154.98,
+      "surface_area_mm2": 283469.48,
+      "mass_g": 4661.68,
+      "cg_mm": [
+        2.59,
+        34.7,
+        107.56
+      ],
+      "bbox_min_mm": [
+        -93.63,
+        4.36,
+        -3.05
+      ],
+      "bbox_max_mm": [
+        124.05,
+        61.05,
+        360.05
+      ],
+      "dims_mm": [
+        217.68,
+        56.69,
+        363.1
+      ],
+      "step_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/paper_head_1to1/step/H08_Backplate_Chains.step",
+      "stl_file": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/paper_head_1to1/stl/H08_Backplate_Chains.stl"
+    }
+  ]
+}

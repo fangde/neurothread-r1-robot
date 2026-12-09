@@ -1,0 +1,33 @@
+# macOS exFAT AppleDouble & system files
+._*
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Heavy CAD / Blender / FEM intermediate caches
+*.blend
+*.blend1
+*.step
+*.stp
+*.stl
+*.npz
+frames/
+renders/
+cam_views/
+outputs/vendor/
+
+# Deprecated or large unreferenced intermediate videos/HTML
+outputs/*.mp4
+outputs/neurothread_r1_interactive_fem.html
+blender_thread_switch_hibana/thread_switching_raw_hibana.mp4
+blender_id/*.mp4
+head_to_head_design/robot_head_human_brain_turntable.mp4
+mujoco_or_sim/neurothread_r1_mujoco_or_sim.mp4
+mujoco_neuralink_demo_1to1/*.mp4

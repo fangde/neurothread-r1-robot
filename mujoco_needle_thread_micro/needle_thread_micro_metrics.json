@@ -1,0 +1,19 @@
+{
+  "mujoco_version": "4.0.0",
+  "visual_scale_factor": 100.0,
+  "sim_duration_s": 15.0,
+  "resolution": "1920x1080",
+  "fps": 30,
+  "total_frames": 450,
+  "threads_switched_and_implanted": 3,
+  "real_insertion_depth_mm": 3.5,
+  "real_needle_tip_diameter_um": 24.0,
+  "real_pincher_diameter_um": 50.0,
+  "hollow_loop_eye_real_um": [
+    52.0,
+    76.0
+  ],
+  "scope": "ONLY Micro-Needle + L-Pincher + 3 Flexible Threads + Parylene-C Strip + Semi-Transparent Cortex (Zero Extra Parts)",
+  "video_path": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/mujoco_needle_thread_micro/needle_thread_micro_mujoco.mp4",
+  "fig24_path": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/outputs/fig24_needle_thread_micro_sequence.png"
+}

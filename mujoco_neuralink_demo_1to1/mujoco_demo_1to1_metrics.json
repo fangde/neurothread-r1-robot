@@ -1,0 +1,16 @@
+{
+  "mujoco_version": "4.0.0",
+  "duration_s": 18.0,
+  "fps": 30,
+  "frames": 540,
+  "craniotomy_location": "Left Primary Motor Cortex (Precentral Gyrus Hand Knob)",
+  "craniotomy_diameter_mm": 23.0,
+  "craniotomy_normal_tilt_deg": 26.0,
+  "n1_implant_shape": "\u00d823.0 x 8.0 mm Ti Puck + White 3-Tab Radial Screw Cap + Gold Coil + S-Curved Polyimide Ribbon",
+  "threads_planted": 8,
+  "rcm_error_mean_um": 1.53,
+  "rcm_error_max_um": 2.4,
+  "final_n1_seating_gap_mm": 0.0,
+  "video_path": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/mujoco_neuralink_demo_1to1/neuralink_demo_1to1_mujoco.mp4",
+  "poster_path": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/outputs/fig20_mujoco_neuralink_demo_1to1.png"
+}

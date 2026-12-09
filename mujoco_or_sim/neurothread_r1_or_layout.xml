@@ -1,0 +1,397 @@
+<mujoco model="NeuroThread_R1_Neurosurgical_OR_Layout">
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast"/>
+
+  <visual>
+    <global offwidth="1280" offheight="720" fovy="45"/>
+    <headlight diffuse="0.54 0.55 0.58" ambient="0.28 0.29 0.31" specular="0.32 0.32 0.32"/>
+    <quality shadowsize="4096"/>
+    <map znear="0.02" zfar="25"/>
+  </visual>
+
+  <asset>
+    <texture name="tex_floor" type="2d" builtin="checker" rgb1="0.84 0.87 0.90" rgb2="0.79 0.82 0.86" width="512" height="512"/>
+    <material name="mat_floor" texture="tex_floor" texrepeat="12 10" reflectance="0.14" roughness="0.35"/>
+    <material name="mat_wall" rgba="0.89 0.91 0.94 1" roughness="0.8"/>
+    <material name="mat_pearl_white" rgba="0.92 0.93 0.95 1" specular="0.45" shininess="0.55"/>
+    <material name="mat_dark_slate" rgba="0.14 0.16 0.19 1" specular="0.4" shininess="0.5"/>
+    <material name="mat_titanium" rgba="0.56 0.59 0.63 1" specular="0.65" shininess="0.7"/>
+    <material name="mat_stainless" rgba="0.78 0.81 0.85 1" specular="0.85" shininess="0.85"/>
+    <material name="mat_amber" rgba="0.85 0.58 0.20 1" specular="0.75" shininess="0.7"/>
+    <material name="mat_copper" rgba="0.84 0.40 0.18 1" specular="0.8" shininess="0.75"/>
+    <material name="mat_teal_drape" rgba="0.09 0.48 0.50 1" roughness="0.75"/>
+    <material name="mat_pad_blue" rgba="0.15 0.22 0.30 1" roughness="0.65"/>
+    <material name="mat_skin" rgba="0.86 0.70 0.62 1" roughness="0.55"/>
+    <material name="mat_cortex" rgba="0.82 0.46 0.44 1" specular="0.45" shininess="0.5"/>
+    <material name="mat_vessel" rgba="0.68 0.06 0.08 1" specular="0.5"/>
+    <material name="mat_glass" rgba="0.80 0.94 0.98 0.36" specular="0.9" shininess="0.9"/>
+    <material name="mat_lens_ar" rgba="0.14 0.22 0.46 1" specular="0.95" shininess="0.95"/>
+    <material name="mat_screen" rgba="0.06 0.24 0.38 1" emission="0.35"/>
+    <material name="mat_screen_nav" rgba="0.08 0.32 0.36 1" emission="0.42"/>
+    <material name="mat_rubber" rgba="0.08 0.08 0.09 1" roughness="0.85"/>
+    <material name="mat_led_lamp" rgba="0.98 0.99 1.0 1" emission="0.9"/>
+    <material name="mat_zone_sterile" rgba="0.06 0.55 0.58 0.24"/>
+    <material name="mat_zone_lane" rgba="0.10 0.65 0.85 0.35"/>
+    <material name="mat_zone_anes" rgba="0.85 0.55 0.15 0.26"/>
+    <material name="mat_zone_surg" rgba="0.16 0.62 0.40 0.26"/>
+    <material name="mat_gown" rgba="0.14 0.44 0.56 0.85"/>
+  </asset>
+
+  <worldbody>
+    <!-- Studio & OR Overhead Lighting -->
+    <light pos="0 0 2.75" dir="0 0 -1" diffuse="0.72 0.74 0.78" specular="0.35 0.35 0.35" directional="false"/>
+    <light pos="-1.4 -0.9 2.3" dir="0.3 0.4 -0.85" diffuse="0.48 0.50 0.54" specular="0.28 0.28 0.28"/>
+    <light pos="1.2 1.1 2.2" dir="-0.4 -0.4 -0.8" diffuse="0.36 0.40 0.46" specular="0.22 0.22 0.22"/>
+
+    <!-- Named Observation Cameras -->
+    <camera name="cam_topdown_or" pos="-0.25 0.10 4.55" xyaxes="1 0 0 0 1 0" fovy="50"/>
+    <camera name="cam_persp_wide" pos="-3.05 -2.55 2.30" xyaxes="0.64 -0.77 0 0.43 0.36 0.83" fovy="46"/>
+    <camera name="cam_dock_low" pos="-2.10 -1.20 1.05" xyaxes="0.58 -0.81 0 0.16 0.11 0.98" fovy="46"/>
+    <camera name="cam_head_macro" pos="-1.42 -0.72 1.25" xyaxes="0.80 -0.60 0 0.15 0.20 0.97" fovy="40"/>
+    <camera name="cam_surgeon_pov" pos="-0.85 -1.30 1.48" xyaxes="0.98 0.18 0 -0.07 0.38 0.92" fovy="46"/>
+
+    <!-- Cleanroom Floor (low caster rolling resistance; floor-lock jacks override via <contact><pair>) -->
+    <geom name="or_floor" type="plane" size="3.6 3.2 0.05" material="mat_floor" friction="0.015 0.001 0.0001" contype="1" conaffinity="1"/>
+    <geom name="or_wall_north" type="box" pos="0 2.75 1.40" size="3.5 0.05 1.40" material="mat_wall" contype="0" conaffinity="0"/>
+    <geom name="or_wall_west" type="box" pos="-3.45 0 1.40" size="0.05 2.80 1.40" material="mat_wall" contype="0" conaffinity="0"/>
+    <geom name="or_wall_east" type="box" pos="3.45 0 1.40" size="0.05 2.80 1.40" material="mat_wall" contype="0" conaffinity="0"/>
+
+    <!-- Wall Mounted Large Surgical Reference Monitors (North Wall) -->
+    <geom name="wall_display_1" type="box" pos="-0.85 2.68 1.55" size="0.58 0.03 0.34" material="mat_dark_slate" contype="0" conaffinity="0"/>
+    <geom name="wall_display_1_scr" type="box" pos="-0.85 2.66 1.55" size="0.54 0.01 0.30" material="mat_screen_nav" contype="0" conaffinity="0"/>
+    <geom name="wall_display_2" type="box" pos="0.45 2.68 1.55" size="0.58 0.03 0.34" material="mat_dark_slate" contype="0" conaffinity="0"/>
+    <geom name="wall_display_2_scr" type="box" pos="0.45 2.66 1.55" size="0.54 0.01 0.30" material="mat_screen" contype="0" conaffinity="0"/>
+
+    <!-- Clinical OR Floor Zoning Stripes (non-colliding decals) -->
+    <geom name="zone_sterile_core" type="cylinder" pos="-1.05 0 0.002" size="0.85 0.002" material="mat_zone_sterile" contype="0" conaffinity="0"/>
+    <geom name="zone_lane_1" type="box" pos="-2.22 0.48 0.003" size="0.16 0.03 0.002" euler="0 0 -0.58" material="mat_zone_lane" contype="0" conaffinity="0"/>
+    <geom name="zone_lane_2" type="box" pos="-1.90 0.25 0.003" size="0.16 0.03 0.002" euler="0 0 -0.52" material="mat_zone_lane" contype="0" conaffinity="0"/>
+    <geom name="zone_lane_3" type="box" pos="-1.60 0.03 0.003" size="0.18 0.03 0.002" euler="0 0 -0.15" material="mat_zone_lane" contype="0" conaffinity="0"/>
+    <geom name="zone_surgeon_pad" type="box" pos="-0.55 -1.10 0.002" size="0.95 0.45 0.002" material="mat_zone_surg" contype="0" conaffinity="0"/>
+    <geom name="zone_anesthesia_pad" type="box" pos="1.15 1.15 0.002" size="0.58 0.52 0.002" material="mat_zone_anes" contype="0" conaffinity="0"/>
+
+    <!-- ================================================================ -->
+    <!-- 1. NEUROSURGICAL OPERATING TABLE, SUPINE PATIENT & MAYFIELD CLAMP -->
+    <!-- ================================================================ -->
+    <body name="or_table" pos="0 0 0">
+      <!-- Floor base & heavy stainless column -->
+      <geom name="table_floor_plate" type="box" pos="-0.05 0 0.035" size="0.48 0.26 0.035" material="mat_stainless"/>
+      <geom name="table_pedestal_col" type="box" pos="-0.05 0 0.40" size="0.16 0.15 0.34" material="mat_stainless"/>
+      <geom name="table_pedestal_trim" type="box" pos="-0.05 0 0.74" size="0.22 0.20 0.03" material="mat_dark_slate"/>
+      <!-- Main carbon-fiber radiolucent tabletop (X: -0.90 .. +0.92 m, top Z=0.80 m) -->
+      <geom name="table_top_frame" type="box" pos="0.02 0 0.785" size="0.90 0.27 0.020" material="mat_dark_slate"/>
+      <geom name="table_pad_lower" type="box" pos="0.32 0 0.825" size="0.58 0.255 0.025" material="mat_pad_blue"/>
+      <!-- Slightly elevated torso/head-end back section (reverse-Trendelenburg) -->
+      <geom name="table_back_plate" type="box" pos="-0.58 0 0.835" size="0.32 0.255 0.024" euler="0 -0.10 0" material="mat_pad_blue"/>
+      <!-- Stainless accessory rails -->
+      <geom name="table_rail_left" type="cylinder" pos="0.05 0.295 0.785" size="0.009 0.78" euler="0 1.5708 0" material="mat_stainless"/>
+      <geom name="table_rail_right" type="cylinder" pos="0.05 -0.295 0.785" size="0.009 0.78" euler="0 1.5708 0" material="mat_stainless"/>
+      <!-- Padded arm boards -->
+      <geom name="arm_board_L" type="box" pos="-0.28 0.32 0.82" size="0.26 0.075 0.018" material="mat_pad_blue"/>
+      <geom name="arm_board_R" type="box" pos="-0.28 -0.32 0.82" size="0.26 0.075 0.018" material="mat_pad_blue"/>
+
+      <!-- Supine Patient (feet at +X, head at -X = -1.04 m) -->
+      <body name="patient_supine" pos="0 0 0">
+        <!-- Sterile blue-teal draped lower body & legs -->
+        <geom name="patient_legs_drape" type="box" pos="0.44 0 0.905" size="0.44 0.21 0.070" material="mat_teal_drape"/>
+        <geom name="patient_feet_l" type="capsule" fromto="0.83 0.08 0.88 0.86 0.08 0.99" size="0.042" material="mat_teal_drape"/>
+        <geom name="patient_feet_r" type="capsule" fromto="0.83 -0.08 0.88 0.86 -0.08 0.99" size="0.042" material="mat_teal_drape"/>
+        <!-- Sterile draped torso -->
+        <geom name="patient_torso" type="box" pos="-0.36 0 0.925" size="0.38 0.22 0.095" euler="0 -0.08 0" material="mat_teal_drape"/>
+        <geom name="patient_chest" type="capsule" fromto="-0.72 0 0.935 -0.15 0 0.91" size="0.125" material="mat_teal_drape"/>
+        <!-- Tucked arms -->
+        <geom name="patient_arm_L" type="capsule" fromto="-0.68 0.24 0.91 -0.12 0.27 0.86" size="0.048" material="mat_teal_drape"/>
+        <geom name="patient_arm_R" type="capsule" fromto="-0.68 -0.24 0.91 -0.12 -0.27 0.86" size="0.048" material="mat_teal_drape"/>
+        <!-- Neck & Head positioned at X = -1.04, Y = 0.0, Z = 0.965 -->
+        <geom name="patient_neck" type="capsule" fromto="-0.82 0 0.945 -0.96 0 0.96" size="0.052" material="mat_skin"/>
+        <geom name="patient_head" type="ellipsoid" pos="-1.04 0 0.97" size="0.105 0.084 0.092" material="mat_skin"/>
+        <!-- Sterile Surgical Fenestrated Drape Collar around Craniotomy -->
+        <geom name="craniotomy_drape_ring" type="cylinder" pos="-1.04 0 1.052" size="0.036 0.004" material="mat_teal_drape"/>
+        <geom name="craniotomy_ti_ring" type="cylinder" pos="-1.04 0 1.057" size="0.018 0.004" material="mat_titanium"/>
+        <!-- Ø22 mm Exposed Cerebral Cortex & Vessels -->
+        <geom name="cortex_patch" type="cylinder" pos="-1.04 0 1.059" size="0.0115 0.003" material="mat_cortex"/>
+        <geom name="cortex_vessel_1" type="capsule" fromto="-1.048 -0.006 1.062 -1.032 0.006 1.062" size="0.0011" material="mat_vessel"/>
+        <geom name="cortex_vessel_2" type="capsule" fromto="-1.046 0.006 1.062 -1.033 -0.005 1.062" size="0.0009" material="mat_vessel"/>
+        <site name="cortex_target_site" pos="-1.04 0 1.062" size="0.004" rgba="0.1 0.9 0.5 0"/>
+      </body>
+
+      <!-- Rigid Mayfield 3-Pin Skull Clamp & Robot Docking Interface -->
+      <body name="mayfield_clamp" pos="0 0 0">
+        <!-- Table-end locking bracket -->
+        <geom name="mf_table_mount" type="box" pos="-0.88 0 0.84" size="0.03 0.12 0.035" material="mat_stainless"/>
+        <geom name="mf_neck_bar" type="capsule" fromto="-0.89 0 0.85 -1.02 0 0.88" size="0.016" material="mat_titanium"/>
+        <!-- Lateral U-arms curving around the cranium -->
+        <geom name="mf_cross_bar" type="capsule" fromto="-1.03 -0.135 0.90 -1.03 0.135 0.90" size="0.013" material="mat_stainless"/>
+        <geom name="mf_arm_L" type="capsule" fromto="-1.03 0.135 0.90 -1.03 0.128 0.98" size="0.012" material="mat_stainless"/>
+        <geom name="mf_arm_R" type="capsule" fromto="-1.03 -0.135 0.90 -1.03 -0.128 0.98" size="0.012" material="mat_stainless"/>
+        <!-- 3 cranial fixation pins & torque knob -->
+        <geom name="mf_pin_L" type="capsule" fromto="-1.03 0.128 0.975 -1.03 0.080 0.975" size="0.005" material="mat_amber"/>
+        <geom name="mf_pin_R1" type="capsule" fromto="-1.01 -0.125 0.975 -1.01 -0.078 0.975" size="0.005" material="mat_amber"/>
+        <geom name="mf_pin_R2" type="capsule" fromto="-1.06 -0.125 0.975 -1.06 -0.078 0.975" size="0.005" material="mat_amber"/>
+        <geom name="mf_torque_knob" type="cylinder" pos="-1.03 -0.152 0.94" size="0.016 0.014" euler="1.5708 0 0" material="mat_amber"/>
+        <!-- Anterior Kinematic Robot-to-Mayfield Docking Receiver Bar (at X = -1.21, Z = 0.90) -->
+        <geom name="mf_dock_arm" type="capsule" fromto="-1.03 0 0.88 -1.21 0 0.90" size="0.016" material="mat_titanium"/>
+        <geom name="mf_dock_bar" type="cylinder" pos="-1.21 0 0.90" size="0.020 0.085" euler="1.5708 0 0" material="mat_amber"/>
+        <site name="mayfield_dock_site" pos="-1.21 0 0.90" size="0.010" rgba="0.9 0.6 0.1 0"/>
+      </body>
+    </body>
+
+    <!-- ================================================================ -->
+    <!-- 2. MOBILE WHEELED FLOOR-STANDING NEUROTHREAD-R1 ROBOT            -->
+    <!-- ================================================================ -->
+    <body name="mobile_robot_base" pos="0 0 0">
+      <joint name="cart_x" type="slide" axis="1 0 0" range="-2.80 -1.35" damping="40"/>
+      <joint name="cart_y" type="slide" axis="0 1 0" range="-1.20 1.20" damping="40"/>
+      <joint name="cart_z" type="slide" axis="0 0 1" range="-0.02 0.05" damping="80"/>
+      <joint name="cart_yaw" type="hinge" axis="0 0 1" range="-1.2 1.2" damping="20"/>
+
+      <!-- Sculpted Mobile Wheeled Cart Chassis (hollowed shell density ~120-350 kg/m3, total ~135 kg) -->
+      <geom name="cart_lower_skirt" type="box" pos="0 0 0.16" size="0.31 0.30 0.08" density="420" material="mat_dark_slate"/>
+      <geom name="cart_mid_column" type="box" pos="-0.03 0 0.68" size="0.27 0.26 0.44" density="140" material="mat_pearl_white" contype="0" conaffinity="0"/>
+      <geom name="cart_front_bezel" type="box" pos="0.22 0 0.66" size="0.05 0.21 0.40" density="140" material="mat_titanium" contype="0" conaffinity="0"/>
+      <geom name="cart_top_collar" type="box" pos="-0.03 0 1.14" size="0.285 0.275 0.035" density="250" material="mat_titanium" contype="0" conaffinity="0"/>
+      <!-- Live Status LED Strip (amber during push-in -> cyan when floor brakes locked) -->
+      <geom name="cart_status_led" type="box" pos="0.265 0 0.68" size="0.012 0.18 0.018" material="mat_amber" contype="0" conaffinity="0"/>
+      <geom name="cart_side_led_L" type="box" pos="-0.03 0.265 0.74" size="0.16 0.006 0.012" material="mat_amber" contype="0" conaffinity="0"/>
+      <geom name="cart_side_led_R" type="box" pos="-0.03 -0.265 0.74" size="0.16 0.006 0.012" material="mat_amber" contype="0" conaffinity="0"/>
+      <!-- Rear Push Handles for OR Staff -->
+      <geom name="cart_handle_bar" type="capsule" fromto="-0.36 -0.18 1.02 -0.36 0.18 1.02" size="0.016" material="mat_stainless"/>
+      <geom name="cart_handle_post_L" type="capsule" fromto="-0.30 0.18 1.02 -0.36 0.18 1.02" size="0.013" material="mat_dark_slate"/>
+      <geom name="cart_handle_post_R" type="capsule" fromto="-0.30 -0.18 1.02 -0.36 -0.18 1.02" size="0.013" material="mat_dark_slate"/>
+      <!-- Integrated Cart Touchscreen Monitor -->
+      <geom name="cart_ui_arm" type="capsule" fromto="-0.24 -0.22 1.08 -0.28 -0.28 1.24" size="0.014" material="mat_titanium"/>
+      <geom name="cart_ui_screen" type="box" pos="-0.30 -0.29 1.27" size="0.014 0.14 0.09" euler="0 0.35 -0.45" material="mat_screen"/>
+
+      <!-- 4 Dual-Wheel Medical Locking Casters (omni glide while unlocked) -->
+      <body name="wheel_fl" pos="0.23 0.24 0.055">
+        <joint name="j_wheel_fl" type="hinge" axis="0 1 0" damping="1"/>
+        <geom name="geom_wheel_fl" type="cylinder" size="0.055 0.025" euler="1.5708 0 0" friction="0.01 0.001 0.001" material="mat_rubber"/>
+        <geom name="hub_wheel_fl" type="cylinder" size="0.030 0.027" euler="1.5708 0 0" material="mat_stainless" contype="0" conaffinity="0"/>
+      </body>
+      <body name="wheel_fr" pos="0.23 -0.24 0.055">
+        <joint name="j_wheel_fr" type="hinge" axis="0 1 0" damping="1"/>
+        <geom name="geom_wheel_fr" type="cylinder" size="0.055 0.025" euler="1.5708 0 0" friction="0.01 0.001 0.001" material="mat_rubber"/>
+        <geom name="hub_wheel_fr" type="cylinder" size="0.030 0.027" euler="1.5708 0 0" material="mat_stainless" contype="0" conaffinity="0"/>
+      </body>
+      <body name="wheel_rl" pos="-0.25 0.24 0.055">
+        <joint name="j_wheel_rl" type="hinge" axis="0 1 0" damping="1"/>
+        <geom name="geom_wheel_rl" type="cylinder" size="0.055 0.025" euler="1.5708 0 0" friction="0.01 0.001 0.001" material="mat_rubber"/>
+        <geom name="hub_wheel_rl" type="cylinder" size="0.030 0.027" euler="1.5708 0 0" material="mat_stainless" contype="0" conaffinity="0"/>
+      </body>
+      <body name="wheel_rr" pos="-0.25 -0.24 0.055">
+        <joint name="j_wheel_rr" type="hinge" axis="0 1 0" damping="1"/>
+        <geom name="geom_wheel_rr" type="cylinder" size="0.055 0.025" euler="1.5708 0 0" friction="0.01 0.001 0.001" material="mat_rubber"/>
+        <geom name="hub_wheel_rr" type="cylinder" size="0.030 0.027" euler="1.5708 0 0" material="mat_stainless" contype="0" conaffinity="0"/>
+      </body>
+
+      <!-- 4 Hydraulic Floor-Lock Brake Jacks (outside casters at ±0.31, ±0.32; Z=0.125 -> pad bottom 0.069m) -->
+      <body name="jack_fl" pos="0.31 0.32 0.125">
+        <joint name="j_jack_fl" type="slide" axis="0 0 1" range="-0.075 0.01" damping="20"/>
+        <geom name="jack_rod_fl" type="cylinder" size="0.016 0.045" material="mat_stainless"/>
+        <geom name="jack_pad_fl" type="cylinder" pos="0 0 -0.048" size="0.032 0.008" material="mat_amber"/>
+      </body>
+      <body name="jack_fr" pos="0.31 -0.32 0.125">
+        <joint name="j_jack_fr" type="slide" axis="0 0 1" range="-0.075 0.01" damping="20"/>
+        <geom name="jack_rod_fr" type="cylinder" size="0.016 0.045" material="mat_stainless"/>
+        <geom name="jack_pad_fr" type="cylinder" pos="0 0 -0.048" size="0.032 0.008" material="mat_amber"/>
+      </body>
+      <body name="jack_rl" pos="-0.31 0.32 0.125">
+        <joint name="j_jack_rl" type="slide" axis="0 0 1" range="-0.075 0.01" damping="20"/>
+        <geom name="jack_rod_rl" type="cylinder" size="0.016 0.045" material="mat_stainless"/>
+        <geom name="jack_pad_rl" type="cylinder" pos="0 0 -0.048" size="0.032 0.008" material="mat_amber"/>
+      </body>
+      <body name="jack_rr" pos="-0.31 -0.32 0.125">
+        <joint name="j_jack_rr" type="slide" axis="0 0 1" range="-0.075 0.01" damping="20"/>
+        <geom name="jack_rod_rr" type="cylinder" size="0.016 0.045" material="mat_stainless"/>
+        <geom name="jack_pad_rr" type="cylinder" pos="0 0 -0.048" size="0.032 0.008" material="mat_amber"/>
+      </body>
+
+      <!-- Forward Mayfield Kinematic Docking Latch (extends +X to rigidly couple cart to OR bed) -->
+      <body name="dock_coupler" pos="0.27 0 0.90">
+        <joint name="j_dock_latch" type="slide" axis="1 0 0" range="-0.01 0.11" damping="30"/>
+        <geom name="dock_beam" type="box" pos="0.02 0 0" size="0.055 0.030 0.022" material="mat_titanium"/>
+        <geom name="dock_jaw" type="box" pos="0.08 0 0" size="0.022 0.055 0.026" material="mat_teal_drape"/>
+      </body>
+
+      <!-- Vertical Telescopic Lift Column (raises/lowers Wire-Bonder Precision Module) -->
+      <body name="macro_lift_stage" pos="-0.02 0 1.24">
+        <joint name="j_macro_z_lift" type="slide" axis="0 0 1" range="-0.32 0.08" damping="40"/>
+        <!-- Lift Mast (telescopes smoothly inside cart housing) & Isolation Sub-Deck -->
+        <geom name="lift_mast" type="box" pos="-0.02 0 -0.18" size="0.14 0.14 0.22" density="250" material="mat_stainless" contype="0" conaffinity="0"/>
+        <geom name="robot_granite_deck" type="box" pos="0.04 0 0.02" size="0.22 0.20 0.016" material="mat_dark_slate"/>
+
+        <!-- ============================================================ -->
+        <!-- WIRE-BONDER PRECISION MODULE: J1 X + J2 Y + J3 Z + CANTILEVER -->
+        <!-- ============================================================ -->
+        <!-- J1: X-Axis Ironless Linear Stage (along table X axis) -->
+        <geom name="j1_bed" type="box" pos="0.02 0 0.048" size="0.16 0.11 0.014" material="mat_dark_slate"/>
+        <geom name="j1_coil" type="box" pos="0.02 0 0.062" size="0.14 0.028 0.004" material="mat_copper"/>
+        <body name="j1_x_stage" pos="0.02 0 0.072">
+          <joint name="j1_x" type="slide" axis="1 0 0" range="-0.06 0.06" damping="20"/>
+          <geom name="j1_carriage" type="box" size="0.11 0.11 0.010" material="mat_titanium"/>
+
+          <!-- J2: Y-Axis Orthogonal Linear Stage -->
+          <body name="j2_y_stage" pos="0 0 0.022">
+            <joint name="j2_y" type="slide" axis="0 1 0" range="-0.06 0.06" damping="20"/>
+            <geom name="j2_bed" type="box" size="0.10 0.14 0.010" material="mat_pearl_white"/>
+            <geom name="j2_coil" type="box" pos="0 0 0.010" size="0.024 0.11 0.004" material="mat_copper"/>
+
+            <!-- J3: Vertical Z-Column + Airpel E16 Counterbalance -->
+            <geom name="j3_col_housing" type="box" pos="-0.03 0 0.14" size="0.065 0.075 0.135" material="mat_pearl_white"/>
+            <geom name="j3_col_spine" type="box" pos="0.015 0 0.14" size="0.032 0.055 0.138" material="mat_dark_slate"/>
+            <geom name="airpel_glass" type="cylinder" pos="-0.02 0.066 0.14" size="0.011 0.068" material="mat_glass" contype="0" conaffinity="0"/>
+            <geom name="airpel_piston" type="cylinder" pos="-0.02 0.066 0.15" size="0.008 0.014" material="mat_dark_slate" contype="0" conaffinity="0"/>
+
+            <body name="j3_z_carriage" pos="0.02 0 0.21">
+              <joint name="j3_z" type="slide" axis="0 0 1" range="-0.06 0.06" damping="20"/>
+              <geom name="j3_saddle" type="box" pos="0.01 0 0" size="0.045 0.062 0.036" material="mat_titanium"/>
+              <!-- 0.54 m Forward Swept Cantilever Boom reaching over patient's head at X = -1.04 m -->
+              <geom name="boom_spine" type="box" pos="0.27 0 0.01" size="0.27 0.040 0.022" material="mat_dark_slate"/>
+              <geom name="boom_fairing" type="box" pos="0.27 0 0.032" size="0.275 0.048 0.016" material="mat_pearl_white"/>
+              <geom name="boom_amber_L" type="box" pos="0.27 0.046 0.021" size="0.26 0.003 0.004" material="mat_amber" contype="0" conaffinity="0"/>
+              <geom name="boom_amber_R" type="box" pos="0.27 -0.046 0.021" size="0.26 0.003 0.004" material="mat_amber" contype="0" conaffinity="0"/>
+
+              <!-- J4: Yaw Rotary Turret (±180 deg) at X_local = +0.52 m (world X = -1.04 m when docked) -->
+              <body name="j4_yaw_body" pos="0.52 0 -0.024">
+                <joint name="j4_yaw" type="hinge" axis="0 0 1" range="-3.1416 3.1416" damping="5"/>
+                <geom name="j4_turret" type="cylinder" size="0.038 0.014" material="mat_titanium"/>
+                <geom name="j4_amber_collar" type="cylinder" pos="0 0 0.006" size="0.040 0.005" material="mat_amber"/>
+                <!-- J5 Pitch U-Clevis Fork -->
+                <geom name="j5_clevis_top" type="box" pos="0 0 -0.020" size="0.044 0.110 0.010" material="mat_titanium"/>
+                <geom name="j5_arm_L" type="box" pos="0 0.050 -0.038" size="0.034 0.011 0.022" material="mat_titanium"/>
+                <geom name="j5_arm_R" type="box" pos="0 -0.050 -0.038" size="0.034 0.011 0.022" material="mat_titanium"/>
+                <geom name="j5_halbach_L" type="cylinder" pos="0 0.060 -0.042" size="0.022 0.008" euler="1.5708 0 0" material="mat_amber"/>
+                <geom name="j5_halbach_R" type="cylinder" pos="0 -0.060 -0.042" size="0.022 0.008" euler="1.5708 0 0" material="mat_amber"/>
+
+                <!-- J5: Pitch Tilt Pivot (±25 deg) carrying 2019 Fig.2 7-Camera Optical Stack -->
+                <body name="j5_pitch_body" pos="0 0 -0.042">
+                  <joint name="j5_pitch" type="hinge" axis="0 1 0" range="-0.45 0.45" damping="4"/>
+                  <geom name="optical_pitch_hub" type="cylinder" size="0.040 0.014" material="mat_dark_slate"/>
+                  <geom name="optical_white_visor" type="cylinder" pos="0 0 -0.045" size="0.045 0.032" material="mat_pearl_white"/>
+                  <geom name="optical_ring_E" type="cylinder" pos="0 0 -0.088" size="0.048 0.012" material="mat_dark_slate"/>
+                  <geom name="sterile_teal_collar" type="cylinder" pos="0 0 -0.075" size="0.026 0.006" material="mat_teal_drape"/>
+
+                  <!-- 7 Cameras (4 Micro E + 2 Stereo G + 1 Wide F) -->
+                  <geom name="cam_w1" type="capsule" fromto="-0.040 0 -0.035 -0.022 0 -0.062" size="0.0095" material="mat_lens_ar"/>
+                  <geom name="cam_s1" type="capsule" fromto="-0.036 0.030 -0.056 -0.018 0.016 -0.082" size="0.0080" material="mat_lens_ar"/>
+                  <geom name="cam_s2" type="capsule" fromto="-0.036 -0.030 -0.056 -0.018 -0.016 -0.082" size="0.0080" material="mat_lens_ar"/>
+                  <geom name="cam_n1" type="capsule" fromto="0.028 0.028 -0.095 0.015 0.015 -0.114" size="0.0065" material="mat_amber"/>
+                  <geom name="cam_n2" type="capsule" fromto="-0.028 0.028 -0.095 -0.015 0.015 -0.114" size="0.0065" material="mat_amber"/>
+                  <geom name="cam_n3" type="capsule" fromto="-0.028 -0.028 -0.095 -0.015 -0.015 -0.114" size="0.0065" material="mat_amber"/>
+                  <geom name="cam_n4" type="capsule" fromto="0.028 -0.028 -0.095 0.015 -0.015 -0.114" size="0.0065" material="mat_amber"/>
+
+                  <!-- Sterile Cartridge & J6 Micro-Needle VCA (Zn) -->
+                  <geom name="sterile_cartridge" type="cylinder" pos="0 0 -0.106" size="0.013 0.012" material="mat_glass"/>
+                  <body name="j6_needle_body" pos="0 0 -0.120">
+                    <joint name="j6_needle" type="slide" axis="0 0 -1" range="-0.005 0.030" damping="2"/>
+                    <geom name="dlc_collar" type="cylinder" pos="0 0 0.004" size="0.0030 0.0045" material="mat_dark_slate"/>
+                    <geom name="w25re_needle" type="capsule" fromto="0 0 0.002 0 0 -0.022" size="0.0009" material="mat_stainless"/>
+                    <geom name="pincher_wire" type="capsule" fromto="0.003 0 0.004 0.0012 0 -0.019" size="0.0005" material="mat_amber"/>
+                    <site name="needle_tip_site" pos="0 0 -0.022" size="0.003" rgba="1 0.2 0.2 0"/>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- ================================================================ -->
+    <!-- 3. AUTHENTIC NEUROSURGICAL OR PERIPHERAL EQUIPMENT               -->
+    <!-- ================================================================ -->
+
+    <!-- A. Primary Neurosurgeon Station & Sterile Mayo Instrument Stand (Right of Bed Y < 0) -->
+    <body name="surgeon_station" pos="-0.85 -0.95 0">
+      <geom name="stool_base" type="cylinder" pos="0 0 0.03" size="0.22 0.03" material="mat_stainless"/>
+      <geom name="stool_post" type="cylinder" pos="0 0 0.28" size="0.03 0.25" material="mat_stainless"/>
+      <geom name="stool_seat" type="cylinder" pos="0 0 0.56" size="0.18 0.035" material="mat_dark_slate"/>
+      <!-- Reference Sterile-Gowned Surgeon Torso & Shoulders (gives true clinical human scale) -->
+      <geom name="surgeon_torso" type="capsule" fromto="0 0 0.62 0 0.08 1.24" size="0.16" material="mat_gown" contype="0" conaffinity="0"/>
+      <geom name="surgeon_head" type="sphere" pos="0 0.12 1.44" size="0.10" material="mat_teal_drape" contype="0" conaffinity="0"/>
+    </body>
+
+    <body name="mayo_stand" pos="-0.45 -0.78 0">
+      <geom name="mayo_base" type="box" pos="0 0 0.025" size="0.22 0.18 0.025" material="mat_stainless"/>
+      <geom name="mayo_post" type="cylinder" pos="0 -0.12 0.48" size="0.018 0.45" material="mat_stainless"/>
+      <geom name="mayo_tray" type="box" pos="0 0.04 0.94" size="0.24 0.17 0.015" material="mat_teal_drape"/>
+      <geom name="mayo_tools" type="box" pos="0 0.04 0.962" size="0.16 0.10 0.008" material="mat_stainless"/>
+    </body>
+
+    <!-- B. Scrub Nurse Back Table (Right Side of OR) -->
+    <body name="scrub_table" pos="0.35 -1.35 0">
+      <geom name="scrub_top" type="box" pos="0 0 0.88" size="0.55 0.28 0.02" material="mat_teal_drape"/>
+      <geom name="scrub_shelf" type="box" pos="0 0 0.28" size="0.52 0.25 0.015" material="mat_stainless"/>
+      <geom name="scrub_leg_1" type="cylinder" pos="-0.50 -0.24 0.44" size="0.018 0.44" material="mat_stainless"/>
+      <geom name="scrub_leg_2" type="cylinder" pos="0.50 -0.24 0.44" size="0.018 0.44" material="mat_stainless"/>
+      <geom name="scrub_leg_3" type="cylinder" pos="-0.50 0.24 0.44" size="0.018 0.44" material="mat_stainless"/>
+      <geom name="scrub_leg_4" type="cylinder" pos="0.50 0.24 0.44" size="0.018 0.44" material="mat_stainless"/>
+      <geom name="scrub_cartridges_box" type="box" pos="-0.18 0 0.92" size="0.12 0.09 0.025" material="mat_pearl_white"/>
+    </body>
+
+    <!-- C. Anesthesia Workstation & Extended Breathing Circuit (Foot-Left X > +0.7, Y > +0.8) -->
+    <body name="anesthesia_station" pos="1.15 1.15 0">
+      <geom name="anes_cabinet" type="box" pos="0 0 0.62" size="0.34 0.30 0.62" material="mat_pearl_white"/>
+      <geom name="anes_drawer_1" type="box" pos="-0.02 -0.29 0.45" size="0.28 0.02 0.12" material="mat_titanium"/>
+      <geom name="anes_drawer_2" type="box" pos="-0.02 -0.29 0.72" size="0.28 0.02 0.12" material="mat_amber"/>
+      <geom name="anes_bellows" type="cylinder" pos="0.18 -0.15 1.38" size="0.075 0.12" material="mat_glass"/>
+      <geom name="anes_monitor" type="box" pos="-0.06 -0.12 1.48" size="0.18 0.03 0.14" euler="0 0 -0.55" material="mat_dark_slate"/>
+      <geom name="anes_monitor_scr" type="box" pos="-0.07 -0.135 1.48" size="0.16 0.01 0.12" euler="0 0 -0.55" material="mat_screen_nav"/>
+      <!-- Extended Airway Tubing routed safely along table left side rail (out of robot head bay) -->
+      <geom name="vent_tube_1" type="capsule" fromto="-0.24 -0.20 1.05 -0.35 -0.68 0.85" size="0.016" material="mat_teal_drape" contype="0" conaffinity="0"/>
+      <geom name="vent_tube_2" type="capsule" fromto="-0.35 -0.68 0.85 -1.45 -0.85 0.85" size="0.016" material="mat_teal_drape" contype="0" conaffinity="0"/>
+      <geom name="vent_tube_3" type="capsule" fromto="-1.45 -0.85 0.85 -2.10 -1.02 0.94" size="0.014" material="mat_teal_drape" contype="0" conaffinity="0"/>
+    </body>
+
+    <!-- D. Intraoperative Vision & OCT Monitoring Console (Pure Vision-Guided / Markerless, zero external IR tower) -->
+    <body name="nav_console" pos="-0.75 1.85 0">
+      <geom name="nav_cart" type="box" pos="0 0 0.56" size="0.28 0.24 0.54" material="mat_dark_slate"/>
+      <geom name="nav_scr_L" type="box" pos="-0.16 -0.18 1.34" size="0.22 0.02 0.14" euler="0 0 0.15" material="mat_screen_nav"/>
+      <geom name="nav_scr_R" type="box" pos="0.24 -0.18 1.34" size="0.22 0.02 0.14" euler="0 0 -0.15" material="mat_screen"/>
+    </body>
+
+    <!-- E. Ceiling-Mounted Dual LED Shadowless Surgical Lamps (Set laterally for clean top-down view) -->
+    <body name="ceiling_lamps" pos="0 0 0" >
+      <geom name="lamp_hub" type="cylinder" pos="-0.30 0 2.68" size="0.08 0.12" material="mat_stainless" contype="0" conaffinity="0"/>
+      <geom name="lamp_arm_1" type="capsule" fromto="-0.30 0 2.58 -0.95 -0.82 2.28" size="0.022" material="mat_pearl_white" contype="0" conaffinity="0"/>
+      <geom name="lamp_head_1" type="cylinder" pos="-0.95 -0.82 2.25" size="0.22 0.03" euler="0.32 0.10 0" material="mat_pearl_white" contype="0" conaffinity="0"/>
+      <geom name="lamp_glow_1" type="cylinder" pos="-0.95 -0.83 2.22" size="0.18 0.008" euler="0.32 0.10 0" material="mat_led_lamp" contype="0" conaffinity="0"/>
+      <geom name="lamp_arm_2" type="capsule" fromto="-0.30 0 2.58 -0.78 0.92 2.30" size="0.022" material="mat_pearl_white" contype="0" conaffinity="0"/>
+      <geom name="lamp_head_2" type="cylinder" pos="-0.78 0.92 2.27" size="0.20 0.03" euler="-0.34 -0.05 0" material="mat_pearl_white" contype="0" conaffinity="0"/>
+      <geom name="lamp_glow_2" type="cylinder" pos="-0.78 0.93 2.24" size="0.16 0.008" euler="-0.34 -0.05 0" material="mat_led_lamp" contype="0" conaffinity="0"/>
+    </body>
+  </worldbody>
+
+  <contact>
+    <pair geom1="or_floor" geom2="jack_pad_fl" friction="1.4 1.4 0.1 0.05 0.05"/>
+    <pair geom1="or_floor" geom2="jack_pad_fr" friction="1.4 1.4 0.1 0.05 0.05"/>
+    <pair geom1="or_floor" geom2="jack_pad_rl" friction="1.4 1.4 0.1 0.05 0.05"/>
+    <pair geom1="or_floor" geom2="jack_pad_rr" friction="1.4 1.4 0.1 0.05 0.05"/>
+  </contact>
+
+  <actuator>
+    <position name="act_cart_x" joint="cart_x" kp="30000" kv="3200"/>
+    <position name="act_cart_y" joint="cart_y" kp="30000" kv="3200"/>
+    <position name="act_cart_yaw" joint="cart_yaw" kp="12000" kv="1300"/>
+
+    <position name="act_wheel_fl" joint="j_wheel_fl" kp="60" kv="8"/>
+    <position name="act_wheel_fr" joint="j_wheel_fr" kp="60" kv="8"/>
+    <position name="act_wheel_rl" joint="j_wheel_rl" kp="60" kv="8"/>
+    <position name="act_wheel_rr" joint="j_wheel_rr" kp="60" kv="8"/>
+
+    <position name="act_jack_fl" joint="j_jack_fl" kp="1200" kv="120"/>
+    <position name="act_jack_fr" joint="j_jack_fr" kp="1200" kv="120"/>
+    <position name="act_jack_rl" joint="j_jack_rl" kp="1200" kv="120"/>
+    <position name="act_jack_rr" joint="j_jack_rr" kp="1200" kv="120"/>
+
+    <position name="act_dock_latch" joint="j_dock_latch" kp="900" kv="90"/>
+    <position name="act_macro_z_lift" joint="j_macro_z_lift" kp="14000" kv="1100"/>
+
+    <position name="act_j1_x" joint="j1_x" kp="1800" kv="140"/>
+    <position name="act_j2_y" joint="j2_y" kp="1800" kv="140"/>
+    <position name="act_j3_z" joint="j3_z" kp="1800" kv="140"/>
+    <position name="act_j4_yaw" joint="j4_yaw" kp="400" kv="35"/>
+    <position name="act_j5_pitch" joint="j5_pitch" kp="400" kv="35"/>
+    <position name="act_j6_needle" joint="j6_needle" kp="500" kv="25"/>
+  </actuator>
+</mujoco>

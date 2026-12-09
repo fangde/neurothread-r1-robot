@@ -1,0 +1,22 @@
+{
+  "mujoco_version": "4.0.0",
+  "sim_duration_s": 18.0,
+  "resolution": "1920x1080",
+  "fps": 30,
+  "total_frames": 540,
+  "threads_picked_switched_implanted": 4,
+  "carrier_slots_u_mm": -17.5,
+  "carrier_slots_v_mm": [
+    -4.2,
+    -1.4,
+    1.4,
+    4.2
+  ],
+  "insertion_depth_mm": 3.5,
+  "final_n1_seating_gap_mm": 0.0,
+  "rcm_error_mean_um": 0.013,
+  "rcm_error_max_um": 0.021,
+  "guidance_mode": "Pure Vision (405/525/650 nm + 1310nm OCT), Zero Optical Markers",
+  "video_path": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/mujoco_thread_pick_switch_1to1/neuralink_pick_switch_1to1_mujoco.mp4",
+  "fig22_path": "/Volumes/KIOXIA/neuralSurrgicalRobot/neurothread_r1_robot/outputs/fig22_mujoco_pick_switch_1to1.png"
+}

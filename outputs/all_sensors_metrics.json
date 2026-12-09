@@ -1,0 +1,22 @@
+{
+  "vision_5cam_multi_wavelength": {
+    "wavelengths_nm": [
+      405,
+      525,
+      630
+    ],
+    "stereo_surface_rms_err_um": 4.11,
+    "arterial_contrast_525nm": 0.363,
+    "arterial_contrast_630nm": 0.101
+  },
+  "oct_m_scan_noise_rms_um": 3.2,
+  "csf_capillary_pull_in_mn": -0.025,
+  "load_cell_peak_mn": 0.52,
+  "impedance_air_kohm": 6190.9,
+  "impedance_csf_kohm": 420.8,
+  "impedance_cortex_kohm": 204.3,
+  "neural_spike_peak_uv": -118.0,
+  "neural_spike_snr_db": 20.22,
+  "encoder_sde_rms_um": 0.14,
+  "ntc_max_temp_c": 37.01
+}
