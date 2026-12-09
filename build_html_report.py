@@ -172,6 +172,7 @@ def build_report() -> str:
     mujoco_m = load_json("macro_micro_platform_design/platform_mujoco_metrics.json")
     motor_spec = load_json("macro_micro_platform_design/drawings_3d_and_motors/motor_selection_parameters.json")
     vision_m = load_json("vision_guided_7cam_sim/vision_7cam_metrics.json")
+    stereo_def = load_json("vision_guided_7cam_sim/stereo_deformation_metrics.json")
     head_bom = load_json("paper_head_1to1/paper_head_1to1_bom.json")
 
     axes: List[Dict[str, Any]] = motor_spec["axes"]
@@ -191,6 +192,7 @@ def build_report() -> str:
         "fig27": rel_asset("outputs/fig27_microdepth_helicoid_vision_guidance.png"),
         "fig28": rel_asset("outputs/fig28_blender_thread_switching_hibana.png"),
         "fig29": rel_asset("outputs/fig29_macro_micro_3d_drawings_and_motor_catalog.png"),
+        "fig30": rel_asset("outputs/fig30_stereo_cortical_deformation_recognition.png"),
         "dwg_plat01": rel_asset("macro_micro_platform_design/drawings/DWG-PLAT-01_Macro_Micro_Platform_Drivetrain.png"),
         "dwg_00": rel_asset("macro_micro_platform_design/drawings_3d_and_motors/sheets/DWG-00_Cover_and_BOM_Index.png"),
         "dwg_m00": rel_asset("macro_micro_platform_design/drawings_3d_and_motors/sheets/DWG-M00_Full_Platform_3D_Assembly.png"),
@@ -208,6 +210,7 @@ def build_report() -> str:
         "plat_bom_json": rel_asset("macro_micro_platform_design/platform_drivetrain_bom.json"),
         "plat_metrics_json": rel_asset("macro_micro_platform_design/platform_mujoco_metrics.json"),
         "vision_json": rel_asset("vision_guided_7cam_sim/vision_7cam_metrics.json"),
+        "stereo_def_json": rel_asset("vision_guided_7cam_sim/stereo_deformation_metrics.json"),
         "head_bom_json": rel_asset("paper_head_1to1/paper_head_1to1_bom.json"),
         "mp4_head_turn": rel_asset("paper_head_1to1/neuralink_paper_head_1to1_turntable.mp4"),
         "mp4_head_brain": rel_asset("head_to_head_design/robot_head_human_brain_mujoco.mp4"),
@@ -216,6 +219,7 @@ def build_report() -> str:
         "mp4_pick_switch": rel_asset("mujoco_thread_pick_switch_1to1/neuralink_pick_switch_1to1_mujoco.mp4"),
         "mp4_plat_mujoco": rel_asset("macro_micro_platform_design/macro_micro_platform_mujoco.mp4"),
         "mp4_7cam": rel_asset("vision_guided_7cam_sim/vision_7cam_guided_sim.mp4"),
+        "mp4_stereo_def": rel_asset("vision_guided_7cam_sim/stereo_deformation_tracking_sim.mp4"),
         "mp4_or_sync": rel_asset("mujoco_or_sim/neurothread_r1_mujoco_or_sync_sim.mp4"),
         "view_plat": rel_asset("macro_micro_platform_design/macro_micro_platform_viewer.html"),
         "view_head": rel_asset("paper_head_1to1/neuralink_paper_head_1to1_viewer.html"),
@@ -929,7 +933,7 @@ tr:hover td {{ background: rgba(56, 189, 248, 0.04); }}
     <li><a class="nav-link" href="#sec2">2. 1:1 论文植丝头与开颅入路</a></li>
     <li><a class="nav-link" href="#sec3">3. 针-丝微尺度取丝换丝工艺</a></li>
     <li><a class="nav-link" href="#sec4">4. 宏微运动平台与末端驱动器</a></li>
-    <li><a class="nav-link" href="#sec5">5. 7 路纯视觉引导系统仿真</a></li>
+    <li><a class="nav-link" href="#sec5">5. 7路纯视觉引导与双目变形识别</a></li>
     <li><a class="nav-link" href="#sec6">6. 7 轴商业电机选型与功耗</a></li>
     <li><a class="nav-link" href="#sec7">7. 1:1 3D 工程图纸集 (9页)</a></li>
     <li><a class="nav-link" href="#sec8">8. 全量工程交付物索引</a></li>
@@ -1151,7 +1155,7 @@ tr:hover td {{ background: rgba(56, 189, 248, 0.04); }}
   <!-- Chapter 5 -->
   <section class="section" id="sec5">
     <div class="sec-head">
-      <h3>5. 7 路纯视觉引导系统仿真（MicroDepth 双目 + HELICoiD 高光谱）</h3>
+      <h3>5. 7 路纯视觉引导与双目皮层变形识别（MicroDepth + HELICoiD）</h3>
       <span>工作距 {vis['working_standoff_mm']} mm · Ø{vis['craniotomy_diameter_mm']} mm 开颅窗 · 全 7 路无遮挡</span>
     </div>
     <div class="callout">
@@ -1189,9 +1193,55 @@ tr:hover td {{ background: rgba(56, 189, 248, 0.04); }}
       <div class="fig-card"><img src="{esc(assets['fig26'])}" alt="7相机可视矩阵" class="zoomable"><div class="fig-cap"><span>图 5-1 · 7 路相机（F / G_L / G_R / E1–E4）可视域与目标遮挡审计矩阵</span></div></div>
       <div class="fig-card"><img src="{esc(assets['fig27'])}" alt="MicroDepth与HELICoiD融合引导" class="zoomable"><div class="fig-cap"><span>图 5-2 · MicroDepth 双目深度重建 + HELICoiD 高光谱避血管靶点规划</span></div></div>
     </div>
-    <div class="video-card" style="margin-top:18px;">
+    <div class="video-card" style="margin-top:18px;margin-bottom:24px;">
       <video controls preload="metadata" src="{esc(assets['mp4_7cam'])}"></video>
       <div class="fig-cap"><span>视频 5-1 · 7 路纯视觉引导穿刺与避血管闭环仿真</span><a href="{esc(assets['mp4_7cam'])}" target="_blank">打开 MP4</a></div>
+    </div>
+
+    <div class="card">
+      <h4>5.3 双目大脑皮层非刚性变形识别与三维形变场重建方法</h4>
+      <p>针对无反光标记、湿润平滑脑皮层易出现孔径问题与针骨遮挡边缘误差的难点，基于 <code>MicroDepth</code> 双目（<code>G_L / G_R</code>，基线 <code>{stereo_def['stereo_baseline_mm']} mm</code>，<code>fx = {stereo_def['focal_length_px_640']} px @ 640×480</code>）提出四阶段无标记三维形变识别与模态解耦方法：</p>
+      <div class="workflow-steps" style="margin-top:12px;">
+        <div class="step-box"><h5>阶段 1 · 525 nm 绿通道血管增强 + 差分双目光流</h5><p>提取血红蛋白高吸收绿通道并施加 CLAHE，对左右目执行开颅皮层掩膜隔离与时间热启动 <code>DISOpticalFlow</code>（<code>8×8</code> 精细块），联合 <code>KLT</code> 血管分叉追踪（前后向误差 <strong>{stereo_def['klt_fb_err_px']} px</strong>），消除长时漂移。</p></div>
+        <div class="step-box"><h5>阶段 2 · 极线约束剔除与双目纹理置信度正则化</h5><p>在已标定右图坐标 <code>u_R = u_L - d_0</code> 采样并求差分视差偏移 <code>Δd = Δu_L - Δu_R</code>；剔除垂直极线视差失配 <code>|Δv_L - Δv_R| ≥ 0.45 px</code> 异常值，并以双目梯度置信度 <code>√(|Gx_L|·|Gx_R|)</code> 归一化卷积向平滑脑实质传播。</p></div>
+        <div class="step-box"><h5>阶段 3 · 空间-模态解耦与软脑膜穿破识别</h5><p>利用外环皮层（<code>r &gt; 3.6 mm</code>）最小二乘仿射平面剥离全局脑移位与呼吸心跳搏动（<code>ΔZ_global</code>），分离针尖局部 Hertzian 压陷碗（识别峰值 <strong>{stereo_def['dimple_peak_est_um']} μm</strong>），并在压陷骤降弹性回弹时以 <strong>{stereo_def['pia_detection_latency_ms']} ms</strong> 延迟检出软脑膜穿破。</p></div>
+        <div class="step-box"><h5>阶段 4 · 谐波卡尔曼前馈与 SGBM 精度对照</h5><p>采用融合 CSF 漂移 + <code>0.25 Hz</code> 呼吸 + <code>1.2 Hz</code> 心跳状态的 6 维谐波卡尔曼滤波器实现 <code>J6</code> 前馈预测（前馈残差 <strong>{stereo_def['kalman_feedforward_rms_um']} μm</strong>），单帧重建 Z 向精度较单帧 SGBM 差分提升 <strong>{stereo_def['precision_gain_vs_sgbm_x']}×</strong>。</p></div>
+      </div>
+      <div class="tbl-wrap" style="margin-top:14px;">
+        <table>
+          <thead><tr><th>对比方法 / 关键指标</th><th>算法机制与条件</th><th class="num">X / Y / Z RMSE (μm)</th><th class="num">总 3D RMSE / 残差</th><th>实测关键性能结论</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>单帧 SGBM 视差差分基准</strong></td>
+              <td><code>StereoSGBM</code> 逐帧独立视差再相减</td>
+              <td class="num">— / — / <strong>{stereo_def['sgbm_diff_dz_rmse_um']}</strong></td>
+              <td class="num">—</td>
+              <td>受 1/16 px 视差量化与平滑块匹配噪声影响大</td>
+            </tr>
+            <tr>
+              <td><strong>本文双目差分三维场景流</strong></td>
+              <td>525 nm 增强 + DIS 差分光流 + 纹理归一化卷积</td>
+              <td class="num">{stereo_def['dx_rmse_um']} / {stereo_def['dy_rmse_um']} / <strong>{stereo_def['dz_rmse_um']}</strong></td>
+              <td class="num"><strong>{stereo_def['3D_rmse_um']} μm</strong></td>
+              <td><span class="badge badge-ok">Z向精度提升 {stereo_def['precision_gain_vs_sgbm_x']}×</span> · 耗时 {stereo_def['runtime_ms_per_frame']} ms/帧 · 追踪 {stereo_def['klt_landmarks_tracked_mean']} 个血管角点</td>
+            </tr>
+            <tr>
+              <td><strong>模态解耦 + 谐波卡尔曼前馈</strong></td>
+              <td>外环仿射分离 + 6维双谐波前馈 + 穿破回弹判据</td>
+              <td class="num">— / — / <strong>{stereo_def['kalman_feedforward_rms_um']}</strong> (预测)</td>
+              <td class="num"><strong>{stereo_def['kalman_feedforward_rms_um']} μm RMS</strong></td>
+              <td><span class="badge badge-info">穿破检出延迟 {stereo_def['pia_detection_latency_ms']} ms</span>（真值 {stereo_def['pia_puncture_gt_s']} s → 检出 {stereo_def['pia_puncture_detected_s']} s）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="fig-card"><img src="{esc(assets['fig30'])}" alt="双目大脑皮层非刚性变形识别与三维形变场重建" class="zoomable"><div class="fig-cap"><span>图 5-3 · 双目差分场景流 3D 形变场、局部压陷解耦、软脑膜穿破检出与精度对照</span></div></div>
+      <div class="video-card">
+        <video controls preload="metadata" src="{esc(assets['mp4_stereo_def'])}"></video>
+        <div class="fig-cap"><span>视频 5-2 · 双目大脑皮层非刚性变形识别与三维形变场实时跟踪（6.0 s）</span><a href="{esc(assets['mp4_stereo_def'])}" target="_blank">打开 MP4</a></div>
+      </div>
     </div>
   </section>
 
@@ -1273,7 +1323,7 @@ tr:hover td {{ background: rgba(56, 189, 248, 0.04); }}
           <li><a href="{esc(assets['view_brain'])}" target="_blank">机器人头部与左 M1 人脑入路 3D 查看器</a></li>
           <li><a href="{esc(assets['view_parts'])}" target="_blank">全结构件 3D 零件目录查看器</a></li>
           <li><a href="{esc(assets['motor_json'])}" target="_blank">motor_selection_parameters.json</a> · <a href="{esc(assets['plat_bom_json'])}" target="_blank">platform_drivetrain_bom.json</a></li>
-          <li><a href="{esc(assets['plat_metrics_json'])}" target="_blank">platform_mujoco_metrics.json</a> · <a href="{esc(assets['vision_json'])}" target="_blank">vision_7cam_metrics.json</a> · <a href="{esc(assets['head_bom_json'])}" target="_blank">paper_head_1to1_bom.json</a></li>
+          <li><a href="{esc(assets['plat_metrics_json'])}" target="_blank">platform_mujoco_metrics.json</a> · <a href="{esc(assets['vision_json'])}" target="_blank">vision_7cam_metrics.json</a> · <a href="{esc(assets['stereo_def_json'])}" target="_blank">stereo_deformation_metrics.json</a> · <a href="{esc(assets['head_bom_json'])}" target="_blank">paper_head_1to1_bom.json</a></li>
         </ul>
       </div>
       <div class="card">
@@ -1281,6 +1331,7 @@ tr:hover td {{ background: rgba(56, 189, 248, 0.04); }}
         <ul>
           <li><a href="{esc(assets['mp4_plat_mujoco'])}" target="_blank">7 轴宏微协同动力学仿真（macro_micro_platform_mujoco.mp4）</a></li>
           <li><a href="{esc(assets['mp4_7cam'])}" target="_blank">7 路纯视觉避血管引导仿真（vision_7cam_guided_sim.mp4）</a></li>
+          <li><a href="{esc(assets['mp4_stereo_def'])}" target="_blank">双目大脑皮层变形识别与 3D 场景流跟踪（stereo_deformation_tracking_sim.mp4）</a></li>
           <li><a href="{esc(assets['mp4_hibana'])}" target="_blank">Hibana Cycles 换丝动画（thread_switching_cycles_hibana.mp4）</a></li>
           <li><a href="{esc(assets['mp4_micro_mujoco'])}" target="_blank">微尺度针-丝-勾 MuJoCo 仿真（needle_thread_micro_mujoco.mp4）</a></li>
           <li><a href="{esc(assets['mp4_pick_switch'])}" target="_blank">1:1 取丝换丝全流程 MuJoCo（neuralink_pick_switch_1to1_mujoco.mp4）</a></li>
